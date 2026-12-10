@@ -96,7 +96,10 @@ python3 /skills/weekly-skill/scripts/screen.py run \
 - v1 attempt 153186：66/100 final。
 - v2 attempt 153584：66/100 final。
 - v2 attempt 153505：JudgeUnavailable，无分，not quota；重评 topic 200。
-- **v3：本轮为待官方评测版本；不虚报 72+。**
+- v3.0.0 attempt 153946：68/100 final。
+- v3.1.0 attempt 154025：69/100 final（当前最好）。
+- v3.2.0 attempt 154131：67.3333/100 final。
+- **目标 72+ 未达到；不虚报。**
 - GitHub：https://github.com/jackhuntcn/bohrium-skills-competition/tree/main/literature-screening-ranking
 
 ## 交付
