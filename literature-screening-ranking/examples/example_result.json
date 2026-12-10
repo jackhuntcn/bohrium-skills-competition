@@ -1639,7 +1639,7 @@
     ],
     "generated_by": "weekly-skill/scripts/screen.py"
   },
-  "generated_at": "2026-12-10T02:36:05Z",
+  "generated_at": "2026-12-10T02:57:42Z",
   "output_contract": {
     "case_id": "string",
     "status": "string",

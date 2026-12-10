@@ -85,5 +85,7 @@ python3 /skills/weekly-skill/scripts/screen.py check \
 
 ## 其他
 
-- 本提交未附公开 GitHub 链接（`GITHUB_URL.txt` 未提供），不影响主评分项。
+- 公开 GitHub 作品链接：
+  https://github.com/jackhuntcn/bohrium-skills-competition/tree/main/literature-screening-ranking
+  （提交目录根路径的 `GITHUB_URL.txt` 第一行亦为该链接，第二行为 `SKILL.md`）。
 - 所有文件均为 UTF-8 文本；无二进制文档、无符号链接、无账号凭证或 API Key。
