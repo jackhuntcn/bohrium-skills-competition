@@ -1,4 +1,4 @@
-# weekly-skill — evidence-grounded literature screening and ranking (v3.1.0)
+# weekly-skill — evidence-grounded literature screening and ranking (v3.2.0)
 
 Text-only skill package: `SKILL.md`, Python 3.8+ standard-library scripts,
 configurable taxonomy/weights, reference rubrics, a synthetic example, and a

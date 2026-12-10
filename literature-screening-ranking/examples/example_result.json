@@ -3207,7 +3207,7 @@
   },
   "method": {
     "name": "evidence-grounded-screening",
-    "version": "3.1.0",
+    "version": "3.2.0",
     "pipeline": [
       "prepare",
       "judge",
@@ -3268,7 +3268,7 @@
     ],
     "generated_by": "weekly-skill/scripts/screen.py"
   },
-  "generated_at": "2026-12-10T11:35:07Z",
+  "generated_at": "2026-12-10T12:21:57Z",
   "conflicts": [
     {
       "type": "venue_conflict",

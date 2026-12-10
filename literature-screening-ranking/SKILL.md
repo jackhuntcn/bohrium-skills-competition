@@ -13,10 +13,77 @@ description: >-
 
 # Evidence-Grounded Literature Screening and Ranking
 
-Version 3.1.0. This skill turns a candidate-paper list into an auditable
+Version 3.2.0. This skill turns a candidate-paper list into an auditable
 screening package: every record gets a decision, every decision gets evidence,
 and the ranking is deterministic and reproducible. It never invents papers,
 metadata, quotes, or human review.
+
+## Required quick path (do this first)
+
+1. Read `/input/case.json`, `/input/task.md`, and any referenced material;
+   read `case.json`'s `output_contract`, `k`, criteria, `case_id`. **Screen
+   every record; never prefilter; never invent.**
+2. **Immediately create a complete provisional result**, then refine if budget
+   remains:
+
+```bash
+python3 /skills/weekly-skill/scripts/screen.py run   --case /input/case.json --input-dir /input   --workdir /app/work --out /app/output/result.json   --report /app/output/report.md --pdf auto
+python3 /skills/weekly-skill/scripts/screen.py check   --case /input/case.json --input-dir /input --result /app/output/result.json
+```
+
+3. The first `run` uses conservative `provisional`/`auto_generated` judgments
+   and forces `status: partial`; that is better than an incomplete result.
+   Auto-filled is **not** confirmed human/relevance truth.
+4. If time remains, copy `/app/work/judgments_template.json`, fill one judgment
+   per cluster, replace `/app/work/judgments.json`, re-run with
+   `--judgments /app/work/judgments.json`, then `check`/`finalize`.
+5. `result.json` minimum:
+
+```json
+{
+  "case_id": "from case.json",
+  "status": "ok | partial | empty | error",
+  "research_question": "...",
+  "scope": {"criteria": [], "time_range": null},
+  "summary": {"k": 10, "coverage_complete": true, "records_input": 0},
+  "k": 10,
+  "ranked_results": [{
+    "rank": 1, "score": 0, "score_breakdown": {}, "tie_group": "T1",
+    "relevance_label": "core | direct | partial | background",
+    "label": "core", "decision": "keep",
+    "relevance_class": "direct | indirect | irrelevant | unclear",
+    "evidence_role": "core_evidence | method_reference | background | none",
+    "cluster_id": "C001", "paper_id": "record-id", "id": "record-id",
+    "record_ids": ["record-id"], "title": "...", "year": 2024,
+    "venue": "...", "doi": "...", "sources": ["..."],
+    "matched_criteria": ["I1"], "violated_criteria": [],
+    "unknown_criteria": [], "criterion_status": {"I1": "matched"},
+    "criterion_evidence": [{"criterion_id": "I1", "supported": true,
+      "evidence": [{"field": "abstract", "quote": "verbatim",
+                    "record_id": "record-id", "criterion_id": "I1",
+                    "supports": ["I1"], "verified": true}]}],
+    "unsupported_criteria": [],
+    "evidence": [{"field": "abstract", "quote": "verbatim",
+                  "record_id": "record-id", "locator": "...",
+                  "verified": true}],
+    "reason": "...", "rationale": "...", "confidence": 0.7,
+    "needs_human": false, "relevance_vector": {}, "key_paper": false,
+    "conflict_flags": [], "review_questions": [], "provenance": []
+  }],
+  "top_k": [], "top_k_expanded": [],
+  "review_queue": [], "excluded": [], "candidates": [],
+  "duplicate_clusters": [], "recall_audit": [], "query_trace": {},
+  "evidence_log": [], "conflicts": [], "change_records": [],
+  "uncertainties": [], "warnings": [], "method": {"k_tie_rule": "..."},
+  "output_contract": {}
+}
+```
+
+6. `exclude` / `pending` need `reason`/`rationale`, `evidence`, `conflict`,
+   `unknown`, `review_questions`, `provenance`, `confidence`; excluded needs
+   `exclusion_reasons`. `candidates` must contain every original record.
+   `core/direct` require verified per-criterion evidence. Unknown `output_contract`
+   fields must be added, not dropped.
 
 ## 1. When to use and when not to use
 

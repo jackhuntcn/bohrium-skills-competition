@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.2.0 (2026-12-10)
+
+Focused last-attempt improvement: make SKILL.md open with a compact required
+quick path. Agents under limited budget must first create a complete provisional
+result with `screen.py run`, then `check`, then improve judgments if time
+remains. Adds an inline minimum `result.json` shape, per-criterion evidence,
+output_contract, recall/conflict/change-record requirements, `k`, tie, sources,
+provenance, uncertainty, and `pending`/`exclude` requirements. No algorithm
+change; code outputs preserved. No claim of reaching 72+ without official
+scoring.
+
 ## 3.1.0 (2026-12-10)
 
 Focused correctness patch after official v3 score 68; target 72+, not claimed

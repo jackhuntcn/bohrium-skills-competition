@@ -58,7 +58,7 @@ except ImportError as _IMPORT_ERROR:  # pragma: no cover - defensive only
     MODULES_AVAILABLE = False
     _IMPORT_MESSAGE = str(_IMPORT_ERROR)
 
-VERSION = "3.1.0"
+VERSION = "3.2.0"
 TAXONOMY = load_taxonomy() if MODULES_AVAILABLE else {}
 WEIGHTS = load_weights() if MODULES_AVAILABLE else {}
 RANKED_TIERS = tuple(ranked_labels(TAXONOMY)) if MODULES_AVAILABLE else \
