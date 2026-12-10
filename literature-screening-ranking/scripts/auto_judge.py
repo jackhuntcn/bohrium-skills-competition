@@ -197,43 +197,81 @@ def select_evidence(cluster, criteria, max_items=3):
     sentences = split_sentences(abstract)
     if len(sentences) < 3 and full_text:
         sentences.extend(split_sentences(full_text[:6000]))
+    field = "abstract" if abstract else "full_text"
+    record_id = cluster.get("canonical_record_id")
     if not sentences:
         title = cluster.get("title") or ""
-        return ([{"field": "title", "quote": title,
-                  "record_id": cluster.get("canonical_record_id")}]
+        return ([{"field": "title", "quote": title, "record_id": record_id}]
                 if title else [])
-    terms = []
-    for criterion in criteria:
-        terms.extend(criterion.get("keywords") or [])
+    essential = [criterion for criterion in criteria
+                 if criterion.get("essential", True)]
+    limit = max(max_items, len(essential))
     scored = []
     for sentence in sentences:
-        score = 0
-        for term in terms:
+        base = 0
+        for term in [term for criterion in criteria
+                     for term in (criterion.get("keywords") or [])]:
             if term_hit(term, sentence):
-                score += 2
+                base += 2
         if EFFECT_RE.search(sentence):
-            score += 4
+            base += 4
         if DESIGN_RE.search(sentence):
-            score += 2
+            base += 2
         if ANIMAL_RE.search(sentence) or CHILD_RE.search(sentence):
-            score += 2  # useful trap evidence
-        score -= min(2, max(0, len(sentence) - 600) // 200)
-        scored.append((score, len(sentence), sentence))
+            base += 2  # useful trap evidence
+        base -= min(2, max(0, len(sentence) - 600) // 200)
+        scored.append((base, len(sentence), sentence))
     scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
     chosen = []
     seen = set()
-    for _, _, sentence in scored:
+
+    def sentence_score(sentence, criterion):
+        score = 0
+        for term in criterion.get("keywords") or []:
+            if term_hit(term, sentence):
+                score += 4
+        if EFFECT_RE.search(sentence):
+            score += 2
+        if DESIGN_RE.search(sentence):
+            score += 1
+        return score
+
+    # First reserve a best sentence for each criterion when one exists.
+    for criterion in criteria:
+        candidates = [(sentence_score(sentence, criterion), len(sentence),
+                       sentence) for sentence in sentences]
+        candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+        if not candidates or candidates[0][0] <= 0:
+            continue
+        sentence = candidates[0][2]
         key = sentence.casefold()
         if key in seen:
             continue
         seen.add(key)
-        chosen.append(sentence)
-        if len(chosen) >= max_items:
+        chosen.append({
+            "field": field,
+            "quote": sentence,
+            "record_id": record_id,
+            "criterion_id": criterion["id"],
+            "supports": [criterion["id"]],
+        })
+        if len(chosen) >= limit:
             break
-    field = "abstract" if abstract else "full_text"
-    return [{"field": field, "quote": sentence,
-             "record_id": cluster.get("canonical_record_id")}
-            for sentence in chosen]
+    # Fill remaining slots with the best overall sentences.
+    if len(chosen) < limit:
+        for _, _, sentence in scored:
+            key = sentence.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            chosen.append({
+                "field": field,
+                "quote": sentence,
+                "record_id": record_id,
+            })
+            if len(chosen) >= limit:
+                break
+    return chosen
 
 
 def judge_cluster(cluster, criteria, question="", time_range="", taxonomy=None):
@@ -372,7 +410,7 @@ def judge_cluster(cluster, criteria, question="", time_range="", taxonomy=None):
     else:
         label = "exclude" if not body_hits_any(criteria, title, body) else "pending"
 
-    evidence = select_evidence(cluster, criteria)
+    evidence = select_evidence(cluster, criteria, max_items=max(3, len(criteria)))
     strength = "none"
     joined = " ".join(item.get("quote", "") for item in evidence)
     if EFFECT_RE.search(joined):

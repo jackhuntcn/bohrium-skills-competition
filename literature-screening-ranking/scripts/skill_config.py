@@ -14,7 +14,7 @@ import os
 from pathlib import Path
 
 DEFAULT_TAXONOMY = {
-    "version": "2.0.0",
+    "version": "3.0.0",
     "labels": {
         "core": {"zh": "核心证据", "decision": "keep",
                  "relevance_class": "direct", "evidence_role": "core_evidence",
@@ -60,7 +60,7 @@ DEFAULT_TAXONOMY = {
 }
 
 DEFAULT_WEIGHTS = {
-    "version": "2.0.0",
+    "version": "3.0.0",
     "k_default": 10,
     "top_k_expand_boundary_ties": True,
     "tier_points": {"core": 45, "direct": 38, "partial": 24,

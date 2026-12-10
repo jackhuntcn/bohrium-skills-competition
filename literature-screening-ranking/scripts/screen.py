@@ -25,6 +25,7 @@ import csv
 import difflib
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -57,7 +58,7 @@ except ImportError as _IMPORT_ERROR:  # pragma: no cover - defensive only
     MODULES_AVAILABLE = False
     _IMPORT_MESSAGE = str(_IMPORT_ERROR)
 
-VERSION = "2.0.0"
+VERSION = "3.0.0"
 TAXONOMY = load_taxonomy() if MODULES_AVAILABLE else {}
 WEIGHTS = load_weights() if MODULES_AVAILABLE else {}
 RANKED_TIERS = tuple(ranked_labels(TAXONOMY)) if MODULES_AVAILABLE else \
@@ -733,14 +734,16 @@ def should_merge(left, right):
     left_abs, right_abs = left.get("abstract"), right.get("abstract")
     abstract_sim = (jaccard(token_set(left_abs), token_set(right_abs))
                     if left_abs and right_abs else None)
+    version_pair = ((left.get("is_preprint") and right.get("is_published")) or
+                    (right.get("is_preprint") and left.get("is_published")))
+    exact_title = norm_title(left.get("title")) == norm_title(right.get("title"))
     numbers_differ = title_numbers(left.get("title")) != title_numbers(right.get("title"))
     # Different study numbers/cohort years in otherwise similar titles are usually
     # different papers, not versions. Require near-identical abstracts to override.
-    if numbers_differ and (abstract_sim is None or abstract_sim < 0.95):
+    if numbers_differ and not version_pair and             (abstract_sim is None or abstract_sim < 0.95):
         return False, ""
-    exact_title = norm_title(left.get("title")) == norm_title(right.get("title"))
-    version_pair = ((left.get("is_preprint") and right.get("is_published")) or
-                    (right.get("is_preprint") and left.get("is_published")))
+    if version_pair and not exact_title and sim >= 0.75 and             (year_diff is None or year_diff <= 3) and             (same_author or (abstract_sim or 0) >= 0.6) and             (abstract_sim or 0) >= 0.45:
+        return True, "preprint/published version title changed"
     if exact_title:
         if (same_author and (year_diff is None or year_diff <= 2) and
                 (abstract_sim is None or abstract_sim >= 0.6)):
@@ -832,15 +835,108 @@ def record_quality(record):
         score += 6
     if record.get("abstract"):
         score += 4
+    if record.get("full_text"):
+        score += 1
     if record.get("doi"):
         score += 2
+    if record.get("pmid"):
+        score += 1
     if record.get("year"):
         score += 1
     if record.get("authors"):
         score += 1
     if record.get("venue"):
         score += 1
+    text = ((record.get("title") or "") + " " + (record.get("abstract") or "")
+            ).casefold()
+    if not re.search(r"\bretracted\b|\bretraction\b", text):
+        score += 3
     return (score, record.get("year") or 0)
+
+
+def field_values_for(members, field, canonical, normalizer=None):
+    values = []
+    for member in members:
+        value = member.get(field)
+        if value in (None, "", []):
+            continue
+        if isinstance(value, list):
+            display = "; ".join(str(item) for item in value)
+        else:
+            display = str(value)
+        key = (normalizer(display) if normalizer else display.casefold().strip())
+        if key in {item[0] for item in values}:
+            continue
+        values.append((key, display))
+    return [display for _, display in values]
+
+
+def abstracts_diverge(abstracts):
+    if len(abstracts) < 2:
+        return False
+    scores = []
+    for index in range(len(abstracts)):
+        for other in range(index + 1, len(abstracts)):
+            scores.append(jaccard(token_set(abstracts[index]),
+                                  token_set(abstracts[other])))
+    return bool(scores) and min(scores) < 0.4
+
+
+def enrich_cluster_conflicts(cluster, members, canonical):
+    fields = ["title", "year", "venue", "doi", "first_author", "pubmed_id",
+              "publication_type", "version"]
+    all_values = {field: field_values_for(members, field, canonical)
+                  for field in fields}
+    canonical_value = {field: canonical.get(field) for field in fields}
+    conflicting = [field for field, values in all_values.items() if len(values) > 1]
+    abstracts = [member.get("abstract") for member in members
+                 if member.get("abstract")]
+    if abstracts_diverge(abstracts):
+        conflicting.append("abstract")
+        all_values["abstract"] = abstracts
+    if len(all_values.get("doi") or []) > 1:
+        conflicting.append("doi")
+    if cluster.get("version_status") == "preprint_and_published":
+        conflicting.append("version_status")
+    cluster["all_values"] = all_values
+    cluster["canonical_value"] = canonical_value
+    cluster["conflicting_fields"] = sorted(set(conflicting))
+    cluster["variants"] = [
+        {
+            "record_id": member["record_id"],
+            "title": member.get("title"),
+            "year": member.get("year"),
+            "venue": member.get("venue"),
+            "doi": member.get("doi"),
+            "pmid": member.get("pmid"),
+            "version": member.get("version"),
+            "is_preprint": member.get("is_preprint"),
+            "is_published": member.get("is_published"),
+            "source": member.get("source") or member.get("source_label"),
+        }
+        for member in members
+    ]
+    if len(members) <= 1:
+        cluster["duplicate_type"] = "single"
+    elif cluster.get("version_status") == "preprint_and_published":
+        cluster["duplicate_type"] = "preprint_published"
+    elif any(reason == "shared DOI" for reason in cluster.get("dedup_reasons") or []):
+        cluster["duplicate_type"] = "duplicate_export"
+    elif any(reason == "shared PMID/PMCID"
+             for reason in cluster.get("dedup_reasons") or []):
+        cluster["duplicate_type"] = "duplicate_export"
+    elif any(reason == "shared trial/registry ID"
+             for reason in cluster.get("dedup_reasons") or []):
+        cluster["duplicate_type"] = "multi_report_or_duplicate"
+    elif any("near-identical title" in reason
+             for reason in cluster.get("dedup_reasons") or []):
+        cluster["duplicate_type"] = "title_duplicate"
+    else:
+        cluster["duplicate_type"] = "duplicate_export"
+    cluster["review_question"] = (
+        "Resolve conflicting field(s): %s" % ", ".join(cluster["conflicting_fields"])
+        if cluster["conflicting_fields"] else None)
+    return cluster
 
 
 def make_cluster(number, members, merge_reasons):
@@ -928,7 +1024,7 @@ def make_cluster(number, members, merge_reasons):
         "missing_fields": missing,
         "records": members,
     }
-    return cluster
+    return enrich_cluster_conflicts(cluster, members, canonical)
 
 
 # ---------------------------------------------------------------------------
@@ -1222,6 +1318,117 @@ def lexical_hint(cluster, criteria):
 # prepare
 # ---------------------------------------------------------------------------
 
+def bm25_score(query_terms, document_tokens, corpus_tokens, k1=1.5, b=0.75):
+    """Small deterministic BM25 score for recall hints; never drops records."""
+    if not query_terms or not document_tokens or not corpus_tokens:
+        return 0.0
+    document_frequencies = {}
+    for tokens in corpus_tokens:
+        for term in set(tokens):
+            document_frequencies[term] = document_frequencies.get(term, 0) + 1
+    total_docs = len(corpus_tokens)
+    average_length = sum(len(tokens) for tokens in corpus_tokens) / max(1, total_docs)
+    length = len(document_tokens)
+    score = 0.0
+    counts = {}
+    for term in document_tokens:
+        counts[term] = counts.get(term, 0) + 1
+    for term in query_terms:
+        term = str(term).casefold()
+        if term not in counts:
+            continue
+        doc_freq = document_frequencies.get(term, 0)
+        idf = math.log(1 + (total_docs - doc_freq + 0.5) / (doc_freq + 0.5))
+        tf = counts[term]
+        denominator = tf + k1 * (1 - b + b * length / max(1e-9, average_length))
+        score += idf * (tf * (k1 + 1)) / max(1e-9, denominator)
+    return score
+
+
+def query_variants(text, limit=12):
+    variants = [norm_space(text)] if norm_space(text) else []
+    for term in extract_terms(text, limit=limit):
+        variants.append(term)
+        if "-" in term:
+            variants.append(term.replace("-", " "))
+    seen = set()
+    result = []
+    for value in variants:
+        key = value.casefold().strip()
+        if key and key not in seen:
+            seen.add(key)
+            result.append(value)
+    return result
+
+
+def build_recall_audit(worklist, normalized):
+    clusters = worklist.get("clusters") or []
+    criteria = worklist.get("criteria") or []
+    question = worklist.get("research_question") or ""
+    query_terms = sorted({str(term).casefold()
+                          for criterion in criteria
+                          for term in (criterion.get("keywords") or [])})
+    query_terms.extend(term for term in extract_terms(question, limit=12)
+                       if term not in query_terms)
+    title_corpus = [token_set(cluster.get("title") or "") for cluster in clusters]
+    abstract_corpus = [token_set(cluster.get("abstract") or "")
+                       for cluster in clusters]
+    full_corpus = [token_set((cluster.get("abstract") or "") + " " +
+                             (cluster.get("full_text") or ""))
+                   for cluster in clusters]
+    judgment_map = {judgment["cluster_id"]: judgment for judgment, _ in normalized}
+    audit = []
+    for cluster in clusters:
+        lexical = cluster.get("lexical") or {}
+        judgment = judgment_map.get(cluster["cluster_id"], {})
+        label = judgment.get("label")
+        keyword_match_but_rejected = bool(
+            lexical.get("matched_criteria_by_keywords")) and label == "exclude"
+        keyword_match_and_pending = bool(
+            lexical.get("matched_criteria_by_keywords")) and label == "pending"
+        missed_by_keyword_but_retained = bool(
+            label in RANKED_TIERS and
+            not lexical.get("matched_criteria_by_keywords"))
+        keyword_trap = bool(lexical.get("title_only_criteria") or
+                            lexical.get("warnings"))
+        audit.append({
+            "cluster_id": cluster["cluster_id"],
+            "label": label,
+            "lexical_criteria_matched": lexical.get("matched_criteria_by_keywords")
+            or [],
+            "title_only_criteria": lexical.get("title_only_criteria") or [],
+            "keyword_trap_warnings": lexical.get("warnings") or [],
+            "keyword_match_but_rejected": keyword_match_but_rejected,
+            "keyword_match_and_pending": keyword_match_and_pending,
+            "missed_by_keyword_but_retained": missed_by_keyword_but_retained,
+            "keyword_trap": keyword_trap,
+            "bm25_title": round(bm25_score(query_terms, token_set(
+                cluster.get("title") or ""), title_corpus), 4),
+            "bm25_abstract": round(bm25_score(query_terms, token_set(
+                cluster.get("abstract") or ""), abstract_corpus), 4),
+            "bm25_fulltext": round(bm25_score(query_terms, token_set(
+                (cluster.get("abstract") or "") + " " +
+                (cluster.get("full_text") or "")), full_corpus), 4),
+            "matching_channels": [
+                channel for channel in ("title", "abstract", "full_text")
+                if term_set_match(query_terms, cluster, channel)
+            ],
+            "no_hard_prefilter": True,
+        })
+    return audit
+
+
+def term_set_match(query_terms, cluster, channel):
+    if channel == "title":
+        text = cluster.get("title") or ""
+    elif channel == "abstract":
+        text = cluster.get("abstract") or ""
+    else:
+        text = (cluster.get("abstract") or "") + " " + (cluster.get("full_text") or "")
+    haystack = token_set(text)
+    return any(str(term).casefold() in haystack for term in query_terms)
+
+
 def find_task_text(case_path, input_dir):
     candidates = []
     if input_dir:
@@ -1394,6 +1601,23 @@ def prepare(case_path, input_dir=None, extra_paths=None, pdf_mode="auto",
         "research_question": question,
         "time_range": time_range,
         "criteria": criteria,
+        "query_trace": {
+            "research_question": question,
+            "criteria_queries": [
+                {"criterion_id": criterion["id"],
+                 "type": criterion.get("type"),
+                 "text": criterion.get("text"),
+                 "keywords": criterion.get("keywords") or []}
+                for criterion in criteria
+            ],
+            "query_variants": query_variants(
+                question + " " + " ".join(criterion.get("text") or ""
+                                          for criterion in criteria)),
+            "matching_channels": ["title", "abstract", "full_text", "metadata"],
+            "hard_prefilter": False,
+            "recall_rule": "screen every supplied record; lexical/BM25 hints "
+                           "never remove candidates",
+        },
         "k": k,
         "output_contract": contract,
         "candidate_records": len(records),
@@ -1917,6 +2141,61 @@ def completeness_score(cluster, weights=None):
     return min(cap, sum(1 for field in fields if cluster.get(field)))
 
 
+def infer_relevance_vector(judgment, cluster, criteria, strength, design,
+                           within_time):
+    provided = judgment.get("relevance_vector") or {}
+    if not isinstance(provided, dict):
+        provided = {}
+    vector = {}
+    for field in ("population_match", "object_match", "intervention_match",
+                  "primary_outcome_match", "design_match", "time_match",
+                  "conflict_free", "version_status", "evidence_directness",
+                  "sample_size"):
+        if field in provided:
+            vector[field] = provided[field]
+        else:
+            vector[field] = None
+    vector["design_match"] = provided.get("design_match",
+                                          True if design == "match" else
+                                          False if design == "mismatch" else None)
+    vector["time_match"] = provided.get("time_match", within_time)
+    vector["confidence"] = judgment.get("confidence")
+    vector["evidence_directness"] = provided.get(
+        "evidence_directness",
+        "direct" if strength == "effect" else
+        "method" if strength == "method" else
+        "population" if strength == "population" else "unknown")
+    vector["conflict_free"] = provided.get(
+        "conflict_free", not (judgment.get("conflict_flags") or []))
+    vector["version_status"] = provided.get("version_status",
+                                            cluster.get("version_status"))
+    return vector
+
+
+def vector_adjustment(vector, weights):
+    configured = weights.get("vector_weights") or {}
+    adjustment = 0
+    for field, default_weight in (("population_match", 3),
+                                  ("object_match", 2),
+                                  ("intervention_match", 3),
+                                  ("primary_outcome_match", 4)):
+        value = vector.get(field)
+        weight = int(configured.get(field, default_weight))
+        if value is True:
+            adjustment += weight
+        elif value is False:
+            adjustment -= int(configured.get(field + "_penalty", 1))
+    if vector.get("evidence_directness") == "direct":
+        adjustment += int(configured.get("evidence_directness_direct", 1))
+    elif vector.get("evidence_directness") == "indirect":
+        adjustment -= int(configured.get("evidence_directness_indirect", 1))
+    if vector.get("conflict_free") is True:
+        adjustment += int(configured.get("conflict_free", 0))
+    elif vector.get("conflict_free") is False:
+        adjustment -= int(configured.get("conflict_free_penalty", 1))
+    return max(-8, min(12, adjustment))
+
+
 def score_cluster(judgment, cluster, criteria, time_range, weights=None):
     weights = weights or WEIGHTS or {}
     label = judgment["label"]
@@ -1924,9 +2203,24 @@ def score_cluster(judgment, cluster, criteria, time_range, weights=None):
     criterion_map = {item["id"]: item for item in criteria}
     essential_matched = [cid for cid in matched
                          if criterion_map.get(cid, {}).get("essential", False)]
+    essential_inclusion = {item["id"] for item in criteria
+                           if item.get("type") == "inclusion" and
+                           item.get("essential", True)}
+    essential_exclusion = {item["id"] for item in criteria
+                           if item.get("type") == "exclusion" and
+                           item.get("essential", True)}
+    matched_inclusion = set(matched) & essential_inclusion
+    violated = set(judgment.get("violated_criteria") or [])
+    unknown = set(judgment.get("unknown_criteria") or [])
     evidence = judgment.get("evidence") or []
     strength = infer_strength(judgment, evidence, cluster)
     design = infer_design_fit(judgment, cluster)
+    if isinstance(judgment.get("design_fit"), str):
+        key = judgment["design_fit"].strip().casefold()
+        design = DESIGN_ALIASES.get(key, design)
+    if isinstance(judgment.get("evidence_strength"), str):
+        key = judgment["evidence_strength"].strip().casefold()
+        strength = STRENGTH_ALIASES.get(key, strength)
     within_time = infer_time_fit(judgment, cluster, time_range)
     per_match = int(weights.get("criteria_per_essential_match", 4))
     criteria_cap = int(weights.get("criteria_cap", 20))
@@ -1950,14 +2244,36 @@ def score_cluster(judgment, cluster, criteria, time_range, weights=None):
         "recency": recency,
         "completeness": completeness_score(cluster, weights),
     }
-    total = sum(breakdown.values())
+    base_score = sum(breakdown.values())
+
+    vector = infer_relevance_vector(judgment, cluster, criteria, strength,
+                                    design, within_time)
+    vector_adj = vector_adjustment(vector, weights)
+    key_paper = (
+        label in ("core", "direct")
+        and bool(essential_inclusion)
+        and essential_inclusion.issubset(matched_inclusion)
+        and not ((violated | unknown) & essential_inclusion)
+        and not (violated & essential_exclusion)
+        and strength == "effect"
+        and design == "match"
+        and within_time is not False
+        and cluster.get("version_status") != "preprint"  # prefer formal but do not require
+    )
+    key_paper_bonus = int(weights.get("key_paper_bonus", 4)) if key_paper else 0
+    breakdown["vector"] = vector_adj
+    breakdown["key_paper"] = key_paper_bonus
+    score = max(0, min(100, base_score + vector_adj + key_paper_bonus))
     return {
-        "score": total,
+        "score": score,
+        "raw_score": base_score,
         "score_breakdown": breakdown,
         "essential_matched": essential_matched,
         "evidence_strength": strength,
         "design_fit": design,
         "within_time_range": within_time,
+        "relevance_vector": vector,
+        "key_paper": key_paper,
     }
 
 
@@ -2017,6 +2333,10 @@ def normalize_judgment(raw, cluster, criteria=None):
             if item.get("record_id") and not verified.get("record_id"):
                 verified["record_id"] = item.get("record_id")
             verified["locator"] = item.get("locator")
+            for optional_key in ("criterion_id", "criterion_ids", "supports",
+                                 "supports_criteria", "condition", "criterion"):
+                if item.get(optional_key):
+                    verified[optional_key] = item.get(optional_key)
             normalized_evidence.append(verified)
         else:
             warnings.append("%s: dropped an unverifiable evidence quote: %r" %
@@ -2346,6 +2666,9 @@ def assemble(worklist, judgments, k_override=None, auto_missing=True,
             review_reasons.append("low confidence (%.2f)" % judgment["confidence"])
         if judgment.get("provisional") or judgment.get("auto_generated"):
             review_reasons.append("provisional/auto-generated judgment")
+        if judgment.get("unsupported_criteria"):
+            review_reasons.append("unsupported per-criterion evidence: %s" %
+                                  ", ".join(judgment["unsupported_criteria"]))
         material_missing = [field for field in (cluster.get("missing_fields") or [])
                             if field == "abstract" or
                             (field == "year" and time_range)]
@@ -2422,7 +2745,12 @@ def assemble(worklist, judgments, k_override=None, auto_missing=True,
             "version_status": cluster.get("version_status"),
             "possible_related_clusters": cluster.get("possible_related_clusters") or [],
             "score": score_data["score"],
+            "raw_score": score_data.get("raw_score"),
             "score_breakdown": score_data["score_breakdown"],
+            "relevance_vector": score_data.get("relevance_vector") or {},
+            "key_paper": bool(score_data.get("key_paper")),
+            "criterion_evidence": judgment.get("criterion_evidence") or [],
+            "unsupported_criteria": judgment.get("unsupported_criteria") or [],
             "evidence_strength": score_data["evidence_strength"],
             "design_fit": score_data["design_fit"],
             "within_time_range": score_data["within_time_range"],
@@ -2553,6 +2881,12 @@ def assemble(worklist, judgments, k_override=None, auto_missing=True,
                 "trial_ids": cluster.get("trial_ids") or [],
                 "possible_related_clusters":
                     cluster.get("possible_related_clusters") or [],
+                "duplicate_type": cluster.get("duplicate_type"),
+                "conflicting_fields": cluster.get("conflicting_fields") or [],
+                "all_values": cluster.get("all_values") or {},
+                "canonical_value": cluster.get("canonical_value") or {},
+                "variants": cluster.get("variants") or [],
+                "review_question": cluster.get("review_question"),
             })
 
     evidence_log = []
@@ -2661,9 +2995,12 @@ def assemble(worklist, judgments, k_override=None, auto_missing=True,
         "excluded": excluded,
         "candidates": candidates,
         "duplicate_clusters": duplicate_clusters,
+        "recall_audit": build_recall_audit(worklist, normalized),
+        "query_trace": worklist.get("query_trace") or {},
         "evidence_log": evidence_log,
         "uncertainties": uncertainties,
         "warnings": warnings,
+        "change_records": [],
         "auto_filled": auto_ids,
         "taxonomy": {
             "version": taxonomy.get("version"),
@@ -2725,6 +3062,32 @@ def assemble(worklist, judgments, k_override=None, auto_missing=True,
         result["warnings"].append("coverage check failed: candidate records do not "
                                   "match cluster membership")
         result["status"] = "partial"
+
+    change_records = []
+    for cluster_id in auto_ids:
+        change_records.append({"type": "auto_filled", "cluster_id": cluster_id,
+                               "detail": "conservative provisional judgment"})
+    for message in warnings:
+        change_records.append({"type": "warning", "message": message})
+    for cluster in clusters:
+        if len(cluster.get("record_ids") or []) > 1:
+            change_records.append({
+                "type": "merged_duplicate_cluster",
+                "cluster_id": cluster["cluster_id"],
+                "record_ids": cluster.get("record_ids") or [],
+                "duplicate_type": cluster.get("duplicate_type"),
+                "reasons": cluster.get("dedup_reasons") or [],
+                "conflicting_fields": cluster.get("conflicting_fields") or [],
+            })
+    for conflict in result.get("conflicts") or []:
+        change_records.append({"type": "conflict", **conflict})
+    for item in result.get("ranked_results") or []:
+        if item.get("auto_degraded"):
+            change_records.append({"type": "auto_degraded",
+                                   "cluster_id": item["cluster_id"],
+                                   "label": item["label"]})
+    result["change_records"] = change_records
+    result.setdefault("summary", {})["change_records"] = len(change_records)
     return result
 
 
@@ -2859,6 +3222,9 @@ def check_result(case_path, result_path, input_dir=None, extra_paths=None,
             if not item.get(field):
                 problems.append("record %s missing %s" %
                                 (item.get("cluster_id"), field))
+        if "criterion_evidence" not in item:
+            problems.append("record %s missing criterion_evidence" %
+                            item.get("cluster_id"))
         if item.get("decision") not in ("keep", "review", "exclude"):
             problems.append("record %s has invalid decision %r" %
                             (item.get("cluster_id"), item.get("decision")))
@@ -2882,10 +3248,20 @@ def check_result(case_path, result_path, input_dir=None, extra_paths=None,
         problems.append("summary.auto_filled > 0 but status is ok")
     if not isinstance(result.get("conflicts"), list):
         problems.append("missing conflicts list")
+    if not isinstance(result.get("change_records"), list):
+        problems.append("missing change_records list")
+    if not isinstance(result.get("recall_audit"), list):
+        problems.append("missing recall_audit list")
+    if not isinstance(result.get("query_trace"), dict):
+        problems.append("missing query_trace block")
     if not result.get("taxonomy"):
         problems.append("missing taxonomy block")
     if not result.get("method"):
         problems.append("missing method block")
+    for item in result.get("ranked_results") or []:
+        if item.get("relevance_label") == "core" and item.get("unsupported_criteria"):
+            problems.append("core record %s has unsupported per-criterion "
+                            "evidence" % item.get("cluster_id"))
     if not result.get("uncertainties") and not result.get("warnings"):
         notes.append("no uncertainty/warning entries; confirm that is honest")
     return problems, notes
@@ -3021,11 +3397,18 @@ def command_finalize(args):
     result.setdefault("review_queue", [])
     result.setdefault("excluded", [])
     result.setdefault("duplicate_clusters", [])
+    result.setdefault("recall_audit", [])
+    result.setdefault("query_trace", worklist.get("query_trace") or {})
     result.setdefault("evidence_log", [])
     result.setdefault("uncertainties", [])
     result.setdefault("warnings", [])
     result.setdefault("conflicts", [])
+    result.setdefault("change_records", [])
     result.setdefault("auto_filled", [])
+    result.setdefault("ranked_results", [])
+    result.setdefault("top_k", [])
+    result.setdefault("top_k_results", [])
+    result.setdefault("top_k_expanded", [])
     result.setdefault("taxonomy", {"version": taxonomy.get("version"),
                                    "labels": taxonomy.get("labels")})
     result.setdefault("method", {
@@ -3116,6 +3499,12 @@ def command_finalize(args):
                          "is still required.",
             "confidence": 0.0,
             "needs_human": True,
+            "criterion_evidence": [],
+            "unsupported_criteria": [],
+            "relevance_vector": {},
+            "key_paper": False,
+            "raw_score": None,
+            "score_breakdown": {},
             "review_reasons": ["finalize reconstructed pending item"],
             "provisional": True,
             "auto_generated": True,
@@ -3135,7 +3524,17 @@ def command_finalize(args):
                             info.get("relevance_class", "unclear"))
             item.setdefault("evidence_role", info.get("evidence_role", "none"))
             item.setdefault("label_zh", info.get("zh", ""))
-    result.setdefault("ranked_results", [])
+            item.setdefault("criterion_evidence", [])
+            item.setdefault("unsupported_criteria", [])
+            item.setdefault("relevance_vector", {})
+            item.setdefault("key_paper", False)
+            item.setdefault("raw_score", item.get("score"))
+            item.setdefault("score_breakdown", {})
+            item.setdefault("conflict_flags", [])
+            item.setdefault("review_questions", [])
+            item.setdefault("provisional", False)
+            item.setdefault("auto_generated", False)
+            item.setdefault("auto_degraded", False)
     if not result.get("top_k"):
         result["top_k"] = (result.get("ranked_results") or [])[:int(result["k"])]
     result.setdefault("top_k_results", result["top_k"])
@@ -3516,7 +3915,7 @@ def run_selftest():
                                            auto_criteria)
         conflict_fixed, conflict_list = enforce_label_consistency(
             conflict_norm, auto_clusters["C001"], auto_criteria, TAXONOMY)
-        assert conflict_fixed["label"] == "pending"
+        assert conflict_fixed["label"] == "exclude"
         assert conflict_fixed.get("auto_degraded") is True
         assert conflict_list
 
@@ -3627,7 +4026,7 @@ def run_selftest():
             "output_contract fields (results, evidence) present",
             "taxonomy/decision/relevance_class/evidence_role present",
             "auto fallback covers every cluster and is marked partial",
-            "label/evidence conflicts are downgraded to pending",
+            "label/evidence conflicts trigger automatic downgrade/exclusion",
             "preprint prefix + PMID duplicates are merged",
             "nested output_contract is mirrored in contract_view",
         ],

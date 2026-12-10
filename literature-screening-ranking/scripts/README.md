@@ -1,4 +1,4 @@
-# Scripts (v2.0.0)
+# Scripts (v3.0.0)
 
 Python 3.8+ standard library only. No network, no model keys, no third-party
 packages. Optional PDF ingestion calls preinstalled `pdftotext`, `pdftoppm` and
@@ -7,7 +7,9 @@ packages. Optional PDF ingestion calls preinstalled `pdftotext`, `pdftoppm` and
 ## Files
 
 - `screen.py` — main engine: `prepare`, `assemble`, `run`, `check`, `finalize`,
-  `selftest`.
+  `selftest`. v3 adds hard eligibility, per-criterion evidence,
+  `relevance_vector`, key-paper scoring, conflict-preserving clusters,
+  `recall_audit`, `query_trace`, `change_records`.
 - `auto_judge.py` — conservative provisional fallback judgments.
 - `contract_adapter.py` — nested `output_contract` mapping and validation.
 - `conflicts.py` — automatic conflict detection and label consistency.

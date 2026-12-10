@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "notice": "Synthetic benchmark only; not official organizer data or scores.",
-  "generated_at": "2026-12-10T05:59:02Z",
+  "generated_at": "2026-12-10T10:43:41Z",
   "case_count": 3,
   "cases": [
     {
@@ -14,6 +14,8 @@
         "precision_at_k": 0.0,
         "unique_precision_at_k": 0.0,
         "unique_studies_in_top_k": 3,
+        "nDCG_at_k": 0.0,
+        "MRR": 0.0,
         "recall_at_k": 0.0,
         "top_k_labels": [
           "pending",
@@ -30,6 +32,8 @@
         "precision_at_k": 0.333,
         "unique_precision_at_k": 0.333,
         "unique_studies_in_top_k": 2,
+        "nDCG_at_k": 1.0,
+        "MRR": 1.0,
         "recall_at_k": 1.0,
         "top_k_labels": [
           "core",
@@ -55,6 +59,8 @@
         "precision_at_k": 0.333,
         "unique_precision_at_k": 0.333,
         "unique_studies_in_top_k": 3,
+        "nDCG_at_k": 1.0,
+        "MRR": 1.0,
         "recall_at_k": 1.0,
         "top_k_labels": [
           "core",
@@ -67,25 +73,35 @@
         "clusters": 6,
         "records_merged": 2,
         "pending": 1,
-        "review_queue": 1,
+        "review_queue": 2,
         "excluded": 2,
         "coverage_complete": true,
         "evidence_verified": true,
-        "label_accuracy": 1.0,
-        "label_precision_relevant": 1.0,
-        "label_recall_relevant": 1.0,
+        "label_accuracy": 0.833,
+        "label_precision_relevant": null,
+        "label_recall_relevant": 0.0,
         "duplicate_records_in_top_k": 0
       },
       "ablations": {
+        "input_order_stability": {
+          "k": 3,
+          "top_k_jaccard": 1.0,
+          "kendall_tau_common": 1.0,
+          "key_rank_original": 1,
+          "key_rank_shuffled": 1,
+          "top_k_overlap": 3
+        },
         "no_dedup_auto": {
-          "precision_at_k": 1.0,
-          "unique_precision_at_k": 0.667,
+          "precision_at_k": 0.667,
+          "unique_precision_at_k": 0.333,
           "unique_studies_in_top_k": 2,
-          "recall_at_k": 1.0,
+          "nDCG_at_k": 0.765,
+          "MRR": 1.0,
+          "recall_at_k": 0.667,
           "top_k_labels": [
             "core",
             "core",
-            "core"
+            "exclude"
           ],
           "key_paper_rank": 1,
           "k": 3,
@@ -107,6 +123,8 @@
             "precision_at_k": 0.333,
             "unique_precision_at_k": 0.333,
             "unique_studies_in_top_k": 3,
+            "nDCG_at_k": 1.0,
+            "MRR": 1.0,
             "recall_at_k": 1.0,
             "top_k_labels": [
               "core",
@@ -119,19 +137,21 @@
             "clusters": 6,
             "records_merged": 2,
             "pending": 1,
-            "review_queue": 1,
+            "review_queue": 2,
             "excluded": 2,
             "coverage_complete": true,
             "evidence_verified": true,
-            "label_accuracy": 1.0,
-            "label_precision_relevant": 1.0,
-            "label_recall_relevant": 1.0,
+            "label_accuracy": 0.833,
+            "label_precision_relevant": null,
+            "label_recall_relevant": 0.0,
             "duplicate_records_in_top_k": 0
           },
           "evidence_first": {
             "precision_at_k": 0.333,
             "unique_precision_at_k": 0.333,
             "unique_studies_in_top_k": 3,
+            "nDCG_at_k": 1.0,
+            "MRR": 1.0,
             "recall_at_k": 1.0,
             "top_k_labels": [
               "core",
@@ -144,19 +164,21 @@
             "clusters": 6,
             "records_merged": 2,
             "pending": 1,
-            "review_queue": 1,
+            "review_queue": 2,
             "excluded": 2,
             "coverage_complete": true,
             "evidence_verified": true,
-            "label_accuracy": 1.0,
-            "label_precision_relevant": 1.0,
-            "label_recall_relevant": 1.0,
+            "label_accuracy": 0.833,
+            "label_precision_relevant": null,
+            "label_recall_relevant": 0.0,
             "duplicate_records_in_top_k": 0
           },
           "conservative_review": {
             "precision_at_k": 0.333,
             "unique_precision_at_k": 0.333,
             "unique_studies_in_top_k": 3,
+            "nDCG_at_k": 1.0,
+            "MRR": 1.0,
             "recall_at_k": 1.0,
             "top_k_labels": [
               "core",
@@ -169,13 +191,13 @@
             "clusters": 6,
             "records_merged": 2,
             "pending": 1,
-            "review_queue": 1,
+            "review_queue": 2,
             "excluded": 2,
             "coverage_complete": true,
             "evidence_verified": true,
-            "label_accuracy": 1.0,
-            "label_precision_relevant": 1.0,
-            "label_recall_relevant": 1.0,
+            "label_accuracy": 0.833,
+            "label_precision_relevant": null,
+            "label_recall_relevant": 0.0,
             "duplicate_records_in_top_k": 0
           }
         }
@@ -191,6 +213,8 @@
         "precision_at_k": 0.667,
         "unique_precision_at_k": 0.667,
         "unique_studies_in_top_k": 3,
+        "nDCG_at_k": 0.765,
+        "MRR": 1.0,
         "recall_at_k": 0.667,
         "top_k_labels": [
           "core",
@@ -207,6 +231,8 @@
         "precision_at_k": 0.667,
         "unique_precision_at_k": 0.667,
         "unique_studies_in_top_k": 3,
+        "nDCG_at_k": 0.92,
+        "MRR": 1.0,
         "recall_at_k": 1.0,
         "top_k_labels": [
           "core",
@@ -233,6 +259,8 @@
         "precision_at_k": 0.667,
         "unique_precision_at_k": 0.667,
         "unique_studies_in_top_k": 3,
+        "nDCG_at_k": 1.0,
+        "MRR": 1.0,
         "recall_at_k": 1.0,
         "top_k_labels": [
           "core",
@@ -245,20 +273,30 @@
         "clusters": 8,
         "records_merged": 1,
         "pending": 1,
-        "review_queue": 1,
+        "review_queue": 3,
         "excluded": 3,
         "coverage_complete": true,
         "evidence_verified": true,
-        "label_accuracy": 1.0,
-        "label_precision_relevant": 1.0,
-        "label_recall_relevant": 1.0,
+        "label_accuracy": 0.75,
+        "label_precision_relevant": null,
+        "label_recall_relevant": 0.0,
         "duplicate_records_in_top_k": 0
       },
       "ablations": {
+        "input_order_stability": {
+          "k": 3,
+          "top_k_jaccard": 1.0,
+          "kendall_tau_common": 1.0,
+          "key_rank_original": 1,
+          "key_rank_shuffled": 1,
+          "top_k_overlap": 3
+        },
         "no_dedup_auto": {
           "precision_at_k": 0.667,
           "unique_precision_at_k": 0.667,
           "unique_studies_in_top_k": 3,
+          "nDCG_at_k": 0.765,
+          "MRR": 1.0,
           "recall_at_k": 0.667,
           "top_k_labels": [
             "core",
@@ -285,6 +323,8 @@
             "precision_at_k": 0.667,
             "unique_precision_at_k": 0.667,
             "unique_studies_in_top_k": 3,
+            "nDCG_at_k": 1.0,
+            "MRR": 1.0,
             "recall_at_k": 1.0,
             "top_k_labels": [
               "core",
@@ -297,19 +337,21 @@
             "clusters": 8,
             "records_merged": 1,
             "pending": 1,
-            "review_queue": 1,
+            "review_queue": 3,
             "excluded": 3,
             "coverage_complete": true,
             "evidence_verified": true,
-            "label_accuracy": 1.0,
-            "label_precision_relevant": 1.0,
-            "label_recall_relevant": 1.0,
+            "label_accuracy": 0.75,
+            "label_precision_relevant": null,
+            "label_recall_relevant": 0.0,
             "duplicate_records_in_top_k": 0
           },
           "evidence_first": {
             "precision_at_k": 0.667,
             "unique_precision_at_k": 0.667,
             "unique_studies_in_top_k": 3,
+            "nDCG_at_k": 1.0,
+            "MRR": 1.0,
             "recall_at_k": 1.0,
             "top_k_labels": [
               "core",
@@ -322,19 +364,21 @@
             "clusters": 8,
             "records_merged": 1,
             "pending": 1,
-            "review_queue": 1,
+            "review_queue": 3,
             "excluded": 3,
             "coverage_complete": true,
             "evidence_verified": true,
-            "label_accuracy": 1.0,
-            "label_precision_relevant": 1.0,
-            "label_recall_relevant": 1.0,
+            "label_accuracy": 0.75,
+            "label_precision_relevant": null,
+            "label_recall_relevant": 0.0,
             "duplicate_records_in_top_k": 0
           },
           "conservative_review": {
             "precision_at_k": 0.667,
             "unique_precision_at_k": 0.667,
             "unique_studies_in_top_k": 3,
+            "nDCG_at_k": 1.0,
+            "MRR": 1.0,
             "recall_at_k": 1.0,
             "top_k_labels": [
               "core",
@@ -347,13 +391,13 @@
             "clusters": 8,
             "records_merged": 1,
             "pending": 1,
-            "review_queue": 1,
+            "review_queue": 3,
             "excluded": 3,
             "coverage_complete": true,
             "evidence_verified": true,
-            "label_accuracy": 1.0,
-            "label_precision_relevant": 1.0,
-            "label_recall_relevant": 1.0,
+            "label_accuracy": 0.75,
+            "label_precision_relevant": null,
+            "label_recall_relevant": 0.0,
             "duplicate_records_in_top_k": 0
           }
         }
@@ -369,6 +413,8 @@
         "precision_at_k": 0.0,
         "unique_precision_at_k": 0.0,
         "unique_studies_in_top_k": 4,
+        "nDCG_at_k": 0.0,
+        "MRR": 0.0,
         "recall_at_k": 0.0,
         "top_k_labels": [
           "background",
@@ -386,6 +432,8 @@
         "precision_at_k": 0.25,
         "unique_precision_at_k": 0.25,
         "unique_studies_in_top_k": 3,
+        "nDCG_at_k": 1.0,
+        "MRR": 1.0,
         "recall_at_k": 1.0,
         "top_k_labels": [
           "core",
@@ -412,6 +460,8 @@
         "precision_at_k": 0.25,
         "unique_precision_at_k": 0.25,
         "unique_studies_in_top_k": 2,
+        "nDCG_at_k": 1.0,
+        "MRR": 1.0,
         "recall_at_k": 1.0,
         "top_k_labels": [
           "core",
@@ -433,10 +483,20 @@
         "duplicate_records_in_top_k": 0
       },
       "ablations": {
+        "input_order_stability": {
+          "k": 4,
+          "top_k_jaccard": 1.0,
+          "kendall_tau_common": 1.0,
+          "key_rank_original": 1,
+          "key_rank_shuffled": 1,
+          "top_k_overlap": 2
+        },
         "no_dedup_auto": {
           "precision_at_k": 1.0,
           "unique_precision_at_k": 0.5,
           "unique_studies_in_top_k": 2,
+          "nDCG_at_k": 1.0,
+          "MRR": 1.0,
           "recall_at_k": 1.0,
           "top_k_labels": [
             "core",
@@ -464,6 +524,8 @@
             "precision_at_k": 0.25,
             "unique_precision_at_k": 0.25,
             "unique_studies_in_top_k": 2,
+            "nDCG_at_k": 1.0,
+            "MRR": 1.0,
             "recall_at_k": 1.0,
             "top_k_labels": [
               "core",
@@ -488,6 +550,8 @@
             "precision_at_k": 0.25,
             "unique_precision_at_k": 0.25,
             "unique_studies_in_top_k": 2,
+            "nDCG_at_k": 1.0,
+            "MRR": 1.0,
             "recall_at_k": 1.0,
             "top_k_labels": [
               "core",
@@ -512,6 +576,8 @@
             "precision_at_k": 0.25,
             "unique_precision_at_k": 0.25,
             "unique_studies_in_top_k": 2,
+            "nDCG_at_k": 1.0,
+            "MRR": 1.0,
             "recall_at_k": 1.0,
             "top_k_labels": [
               "core",
@@ -540,6 +606,8 @@
     "baseline_title_only": {
       "mean_precision_at_k": 0.222,
       "mean_unique_precision_at_k": 0.222,
+      "mean_ndcg_at_k": 0.255,
+      "mean_mrr": 0.333,
       "mean_recall_at_k": 0.222,
       "mean_key_rank": 3.667,
       "mean_review_queue": null
@@ -547,6 +615,8 @@
     "skill_auto": {
       "mean_precision_at_k": 0.417,
       "mean_unique_precision_at_k": 0.417,
+      "mean_ndcg_at_k": 0.973,
+      "mean_mrr": 1.0,
       "mean_recall_at_k": 1.0,
       "mean_key_rank": 1.0,
       "mean_review_queue": 3.667
@@ -554,9 +624,11 @@
     "skill_gold_labels": {
       "mean_precision_at_k": 0.417,
       "mean_unique_precision_at_k": 0.417,
+      "mean_ndcg_at_k": 1.0,
+      "mean_mrr": 1.0,
       "mean_recall_at_k": 1.0,
       "mean_key_rank": 1.0,
-      "mean_review_queue": 1.333
+      "mean_review_queue": 2.333
     }
   }
 }

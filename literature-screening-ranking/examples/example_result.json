@@ -110,7 +110,8 @@
       "background": 1,
       "method_reference": 1
     },
-    "coverage_complete": true
+    "coverage_complete": true,
+    "change_records": 4
   },
   "k": 3,
   "ranked_results": [
@@ -182,15 +183,77 @@
       "auto_degraded": false,
       "version_status": "preprint_and_published",
       "possible_related_clusters": [],
-      "score": 92,
+      "score": 97,
+      "raw_score": 92,
       "score_breakdown": {
         "tier": 45,
         "criteria": 12,
         "evidence": 12,
         "design": 12,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 1,
+        "key_paper": 4
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": true,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "preprint_and_published",
+        "evidence_directness": "direct",
+        "sample_size": null,
+        "confidence": 0.95
+      },
+      "key_paper": true,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I2",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "effect",
       "design_fit": "match",
       "within_time_range": true,
@@ -265,14 +328,48 @@
       "version_status": "published",
       "possible_related_clusters": [],
       "score": 55,
+      "raw_score": 55,
       "score_breakdown": {
         "tier": 24,
         "criteria": 4,
         "evidence": 8,
         "design": 8,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 0,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.75
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+              "record_id": "SYN-005",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "method",
       "design_fit": "acceptable",
       "within_time_range": true,
@@ -340,22 +437,67 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
-      "conflict_flags": [],
-      "review_questions": [],
+      "conflict_flags": [
+        "unsupported_per_criterion_evidence"
+      ],
+      "review_questions": [
+        "Attach a verbatim evidence span and set criterion_id/supports for each essential criterion."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
       "version_status": "published",
       "possible_related_clusters": [],
-      "score": 41,
+      "score": 40,
+      "raw_score": 41,
       "score_breakdown": {
         "tier": 10,
         "criteria": 8,
         "evidence": 8,
         "design": 4,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": -1,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": false,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.8
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+              "record_id": "SYN-003",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": false,
+          "evidence": []
+        }
+      ],
+      "unsupported_criteria": [
+        "I3"
+      ],
       "evidence_strength": "method",
       "design_fit": "weaker",
       "within_time_range": true,
@@ -439,15 +581,77 @@
       "auto_degraded": false,
       "version_status": "preprint_and_published",
       "possible_related_clusters": [],
-      "score": 92,
+      "score": 97,
+      "raw_score": 92,
       "score_breakdown": {
         "tier": 45,
         "criteria": 12,
         "evidence": 12,
         "design": 12,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 1,
+        "key_paper": 4
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": true,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "preprint_and_published",
+        "evidence_directness": "direct",
+        "sample_size": null,
+        "confidence": 0.95
+      },
+      "key_paper": true,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I2",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "effect",
       "design_fit": "match",
       "within_time_range": true,
@@ -522,14 +726,48 @@
       "version_status": "published",
       "possible_related_clusters": [],
       "score": 55,
+      "raw_score": 55,
       "score_breakdown": {
         "tier": 24,
         "criteria": 4,
         "evidence": 8,
         "design": 8,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 0,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.75
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+              "record_id": "SYN-005",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "method",
       "design_fit": "acceptable",
       "within_time_range": true,
@@ -597,22 +835,67 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
-      "conflict_flags": [],
-      "review_questions": [],
+      "conflict_flags": [
+        "unsupported_per_criterion_evidence"
+      ],
+      "review_questions": [
+        "Attach a verbatim evidence span and set criterion_id/supports for each essential criterion."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
       "version_status": "published",
       "possible_related_clusters": [],
-      "score": 41,
+      "score": 40,
+      "raw_score": 41,
       "score_breakdown": {
         "tier": 10,
         "criteria": 8,
         "evidence": 8,
         "design": 4,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": -1,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": false,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.8
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+              "record_id": "SYN-003",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": false,
+          "evidence": []
+        }
+      ],
+      "unsupported_criteria": [
+        "I3"
+      ],
       "evidence_strength": "method",
       "design_fit": "weaker",
       "within_time_range": true,
@@ -696,15 +979,77 @@
       "auto_degraded": false,
       "version_status": "preprint_and_published",
       "possible_related_clusters": [],
-      "score": 92,
+      "score": 97,
+      "raw_score": 92,
       "score_breakdown": {
         "tier": 45,
         "criteria": 12,
         "evidence": 12,
         "design": 12,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 1,
+        "key_paper": 4
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": true,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "preprint_and_published",
+        "evidence_directness": "direct",
+        "sample_size": null,
+        "confidence": 0.95
+      },
+      "key_paper": true,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I2",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "effect",
       "design_fit": "match",
       "within_time_range": true,
@@ -779,14 +1124,48 @@
       "version_status": "published",
       "possible_related_clusters": [],
       "score": 55,
+      "raw_score": 55,
       "score_breakdown": {
         "tier": 24,
         "criteria": 4,
         "evidence": 8,
         "design": 8,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 0,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.75
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+              "record_id": "SYN-005",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "method",
       "design_fit": "acceptable",
       "within_time_range": true,
@@ -854,22 +1233,67 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
-      "conflict_flags": [],
-      "review_questions": [],
+      "conflict_flags": [
+        "unsupported_per_criterion_evidence"
+      ],
+      "review_questions": [
+        "Attach a verbatim evidence span and set criterion_id/supports for each essential criterion."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
       "version_status": "published",
       "possible_related_clusters": [],
-      "score": 41,
+      "score": 40,
+      "raw_score": 41,
       "score_breakdown": {
         "tier": 10,
         "criteria": 8,
         "evidence": 8,
         "design": 4,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": -1,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": false,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.8
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+              "record_id": "SYN-003",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": false,
+          "evidence": []
+        }
+      ],
+      "unsupported_criteria": [
+        "I3"
+      ],
       "evidence_strength": "method",
       "design_fit": "weaker",
       "within_time_range": true,
@@ -953,15 +1377,77 @@
       "auto_degraded": false,
       "version_status": "preprint_and_published",
       "possible_related_clusters": [],
-      "score": 92,
+      "score": 97,
+      "raw_score": 92,
       "score_breakdown": {
         "tier": 45,
         "criteria": 12,
         "evidence": 12,
         "design": 12,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 1,
+        "key_paper": 4
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": true,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "preprint_and_published",
+        "evidence_directness": "direct",
+        "sample_size": null,
+        "confidence": 0.95
+      },
+      "key_paper": true,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I2",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "effect",
       "design_fit": "match",
       "within_time_range": true,
@@ -1036,14 +1522,48 @@
       "version_status": "published",
       "possible_related_clusters": [],
       "score": 55,
+      "raw_score": 55,
       "score_breakdown": {
         "tier": 24,
         "criteria": 4,
         "evidence": 8,
         "design": 8,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 0,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.75
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+              "record_id": "SYN-005",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "method",
       "design_fit": "acceptable",
       "within_time_range": true,
@@ -1111,22 +1631,67 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
-      "conflict_flags": [],
-      "review_questions": [],
+      "conflict_flags": [
+        "unsupported_per_criterion_evidence"
+      ],
+      "review_questions": [
+        "Attach a verbatim evidence span and set criterion_id/supports for each essential criterion."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
       "version_status": "published",
       "possible_related_clusters": [],
-      "score": 41,
+      "score": 40,
+      "raw_score": 41,
       "score_breakdown": {
         "tier": 10,
         "criteria": 8,
         "evidence": 8,
         "design": 4,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": -1,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": false,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.8
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+              "record_id": "SYN-003",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": false,
+          "evidence": []
+        }
+      ],
+      "unsupported_criteria": [
+        "I3"
+      ],
       "evidence_strength": "method",
       "design_fit": "weaker",
       "within_time_range": true,
@@ -1196,22 +1761,67 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
-      "conflict_flags": [],
-      "review_questions": [],
+      "conflict_flags": [
+        "unsupported_per_criterion_evidence"
+      ],
+      "review_questions": [
+        "Attach a verbatim evidence span and set criterion_id/supports for each essential criterion."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
       "version_status": "published",
       "possible_related_clusters": [],
-      "score": 41,
+      "score": 40,
+      "raw_score": 41,
       "score_breakdown": {
         "tier": 10,
         "criteria": 8,
         "evidence": 8,
         "design": 4,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": -1,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": false,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.8
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+              "record_id": "SYN-003",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": false,
+          "evidence": []
+        }
+      ],
+      "unsupported_criteria": [
+        "I3"
+      ],
       "evidence_strength": "method",
       "design_fit": "weaker",
       "within_time_range": true,
@@ -1223,7 +1833,9 @@
         }
       ],
       "review_reasons": [
-        "violated criteria on a retained record"
+        "unsupported per-criterion evidence: I3",
+        "violated criteria on a retained record",
+        "conflict: unsupported_per_criterion_evidence"
       ]
     },
     {
@@ -1276,16 +1888,35 @@
       "auto_degraded": false,
       "version_status": "published",
       "possible_related_clusters": [],
-      "score": 20,
+      "score": 14,
+      "raw_score": 14,
       "score_breakdown": {
         "tier": 0,
         "criteria": 0,
-        "evidence": 8,
+        "evidence": 2,
         "design": 2,
         "recency": 6,
-        "completeness": 4
+        "completeness": 4,
+        "vector": 0,
+        "key_paper": 0
       },
-      "evidence_strength": "method",
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "published",
+        "evidence_directness": "unknown",
+        "sample_size": null,
+        "confidence": 0.3
+      },
+      "key_paper": false,
+      "criterion_evidence": [],
+      "unsupported_criteria": [],
+      "evidence_strength": "title_only",
       "design_fit": "unclear",
       "within_time_range": true,
       "missing_fields": [
@@ -1359,14 +1990,48 @@
       "version_status": "published",
       "possible_related_clusters": [],
       "score": 55,
+      "raw_score": 55,
       "score_breakdown": {
         "tier": 24,
         "criteria": 4,
         "evidence": 8,
         "design": 8,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 0,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.75
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+              "record_id": "SYN-005",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "method",
       "design_fit": "acceptable",
       "within_time_range": true,
@@ -1442,14 +2107,33 @@
       "version_status": "published",
       "possible_related_clusters": [],
       "score": 19,
+      "raw_score": 19,
       "score_breakdown": {
         "tier": 0,
         "criteria": 0,
         "evidence": 8,
         "design": 0,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 0,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": false,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.95
+      },
+      "key_paper": false,
+      "criterion_evidence": [],
+      "unsupported_criteria": [],
       "evidence_strength": "method",
       "design_fit": "mismatch",
       "within_time_range": true,
@@ -1691,9 +2375,311 @@
       ],
       "pmids": [],
       "trial_ids": [],
-      "possible_related_clusters": []
+      "possible_related_clusters": [],
+      "duplicate_type": "preprint_published",
+      "conflicting_fields": [
+        "doi",
+        "publication_type",
+        "venue",
+        "version_status",
+        "year"
+      ],
+      "all_values": {
+        "title": [
+          "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial"
+        ],
+        "year": [
+          "2023",
+          "2022"
+        ],
+        "venue": [
+          "Journal of Synthetic Examples",
+          "medRxiv"
+        ],
+        "doi": [
+          "10.9999/syn.001",
+          "10.1101/2022.01.01.22200001"
+        ],
+        "first_author": [
+          "Example A"
+        ],
+        "pubmed_id": [],
+        "publication_type": [
+          "journal-article",
+          "preprint"
+        ],
+        "version": []
+      },
+      "canonical_value": {
+        "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+        "year": 2023,
+        "venue": "Journal of Synthetic Examples",
+        "doi": "10.9999/syn.001",
+        "first_author": "Example A",
+        "pubmed_id": "",
+        "publication_type": "journal-article",
+        "version": ""
+      },
+      "variants": [
+        {
+          "record_id": "SYN-001",
+          "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+          "year": 2023,
+          "venue": "Journal of Synthetic Examples",
+          "doi": "10.9999/syn.001",
+          "pmid": "",
+          "version": "",
+          "is_preprint": false,
+          "is_published": true,
+          "source": null
+        },
+        {
+          "record_id": "SYN-001-PREPRINT",
+          "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+          "year": 2022,
+          "venue": "medRxiv",
+          "doi": "10.1101/2022.01.01.22200001",
+          "pmid": "",
+          "version": "",
+          "is_preprint": true,
+          "is_published": false,
+          "source": null
+        },
+        {
+          "record_id": "SYN-001-EXPORT2",
+          "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+          "year": 2023,
+          "venue": "Journal of Synthetic Examples",
+          "doi": "10.9999/syn.001",
+          "pmid": "",
+          "version": "",
+          "is_preprint": false,
+          "is_published": true,
+          "source": "Second export"
+        }
+      ],
+      "review_question": "Resolve conflicting field(s): doi, publication_type, venue, version_status, year"
     }
   ],
+  "recall_audit": [
+    {
+      "cluster_id": "C001",
+      "label": "core",
+      "lexical_criteria_matched": [
+        "E2",
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "title_only_criteria": [],
+      "keyword_trap_warnings": [
+        "preprint and published version merged; use the published record as canonical"
+      ],
+      "keyword_match_but_rejected": false,
+      "keyword_match_and_pending": false,
+      "missed_by_keyword_but_retained": false,
+      "keyword_trap": true,
+      "bm25_title": 4.6311,
+      "bm25_abstract": 4.4217,
+      "bm25_fulltext": 4.4217,
+      "matching_channels": [
+        "title",
+        "abstract",
+        "full_text"
+      ],
+      "no_hard_prefilter": true
+    },
+    {
+      "cluster_id": "C002",
+      "label": "exclude",
+      "lexical_criteria_matched": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "title_only_criteria": [],
+      "keyword_trap_warnings": [],
+      "keyword_match_but_rejected": true,
+      "keyword_match_and_pending": false,
+      "missed_by_keyword_but_retained": false,
+      "keyword_trap": false,
+      "bm25_title": 0.4851,
+      "bm25_abstract": 0.7557,
+      "bm25_fulltext": 0.7557,
+      "matching_channels": [
+        "title",
+        "abstract",
+        "full_text"
+      ],
+      "no_hard_prefilter": true
+    },
+    {
+      "cluster_id": "C003",
+      "label": "background",
+      "lexical_criteria_matched": [
+        "E2",
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "title_only_criteria": [],
+      "keyword_trap_warnings": [],
+      "keyword_match_but_rejected": false,
+      "keyword_match_and_pending": false,
+      "missed_by_keyword_but_retained": false,
+      "keyword_trap": false,
+      "bm25_title": 0.1997,
+      "bm25_abstract": 1.8958,
+      "bm25_fulltext": 1.8958,
+      "matching_channels": [
+        "title",
+        "abstract",
+        "full_text"
+      ],
+      "no_hard_prefilter": true
+    },
+    {
+      "cluster_id": "C004",
+      "label": "pending",
+      "lexical_criteria_matched": [
+        "E2",
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "title_only_criteria": [
+        "E2",
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "keyword_trap_warnings": [
+        "title-only match for I1, I2, I3, E2; verify the abstract, not the title keyword",
+        "abstract missing; eligibility may need review"
+      ],
+      "keyword_match_but_rejected": false,
+      "keyword_match_and_pending": true,
+      "missed_by_keyword_but_retained": false,
+      "keyword_trap": true,
+      "bm25_title": 2.6659,
+      "bm25_abstract": 0.0,
+      "bm25_fulltext": 0.0,
+      "matching_channels": [
+        "title"
+      ],
+      "no_hard_prefilter": true
+    },
+    {
+      "cluster_id": "C005",
+      "label": "partial",
+      "lexical_criteria_matched": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "title_only_criteria": [],
+      "keyword_trap_warnings": [],
+      "keyword_match_but_rejected": false,
+      "keyword_match_and_pending": false,
+      "missed_by_keyword_but_retained": false,
+      "keyword_trap": false,
+      "bm25_title": 1.0514,
+      "bm25_abstract": 1.4537,
+      "bm25_fulltext": 1.4537,
+      "matching_channels": [
+        "title",
+        "abstract",
+        "full_text"
+      ],
+      "no_hard_prefilter": true
+    }
+  ],
+  "query_trace": {
+    "research_question": "In adults with condition Z, does intervention X reduce outcome Y compared with usual care?",
+    "criteria_queries": [
+      {
+        "criterion_id": "I1",
+        "type": "inclusion",
+        "text": "Adults (18 years or older) with condition Z",
+        "keywords": [
+          "adults",
+          "years",
+          "older",
+          "condition"
+        ]
+      },
+      {
+        "criterion_id": "I2",
+        "type": "inclusion",
+        "text": "Randomized controlled trial of intervention X versus usual care",
+        "keywords": [
+          "randomized",
+          "controlled",
+          "trial",
+          "intervention",
+          "usual",
+          "care"
+        ]
+      },
+      {
+        "criterion_id": "I3",
+        "type": "inclusion",
+        "text": "Reports outcome Y",
+        "keywords": [
+          "reports",
+          "outcome"
+        ]
+      },
+      {
+        "criterion_id": "E1",
+        "type": "exclusion",
+        "text": "Pediatric or animal population",
+        "keywords": [
+          "pediatric",
+          "animal",
+          "population"
+        ]
+      },
+      {
+        "criterion_id": "E2",
+        "type": "exclusion",
+        "text": "Not a primary randomized study",
+        "keywords": [
+          "primary",
+          "randomized"
+        ]
+      },
+      {
+        "criterion_id": "S1",
+        "type": "scope",
+        "text": "2015-2024",
+        "keywords": []
+      }
+    ],
+    "query_variants": [
+      "In adults with condition Z, does intervention X reduce outcome Y compared with usual care? Adults (18 years or older) with condition Z Randomized controlled trial of intervention X versus usual care Reports outcome Y Pediatric or animal population Not a primary randomized study 2015-2024",
+      "adults",
+      "condition",
+      "does",
+      "intervention",
+      "reduce",
+      "outcome",
+      "compared",
+      "usual",
+      "care",
+      "years",
+      "older",
+      "randomized"
+    ],
+    "matching_channels": [
+      "title",
+      "abstract",
+      "full_text",
+      "metadata"
+    ],
+    "hard_prefilter": false,
+    "recall_rule": "screen every supplied record; lexical/BM25 hints never remove candidates"
+  },
   "evidence_log": [
     {
       "cluster_id": "C001",
@@ -1853,9 +2839,56 @@
     "C004 missing abstract"
   ],
   "warnings": [],
+  "change_records": [
+    {
+      "type": "merged_duplicate_cluster",
+      "cluster_id": "C001",
+      "record_ids": [
+        "SYN-001",
+        "SYN-001-PREPRINT",
+        "SYN-001-EXPORT2"
+      ],
+      "duplicate_type": "preprint_published",
+      "reasons": [
+        "duplicate export or multiple sources",
+        "preprint/published version",
+        "same normalized title",
+        "same title + author/year support",
+        "shared DOI"
+      ],
+      "conflicting_fields": [
+        "doi",
+        "publication_type",
+        "venue",
+        "version_status",
+        "year"
+      ]
+    },
+    {
+      "type": "venue_conflict",
+      "severity": "low",
+      "detail": "multiple venues in one cluster: Journal of Synthetic Examples, medRxiv",
+      "review_question": "Is this a preprint/published version or two different papers with the same title?",
+      "cluster_id": "C001"
+    },
+    {
+      "type": "doi_conflict",
+      "severity": "low",
+      "detail": "multiple DOIs in one cluster: 10.1101/2022.01.01.22200001, 10.9999/syn.001",
+      "review_question": "Confirm the DOI mapping and prefer the published DOI as canonical.",
+      "cluster_id": "C001"
+    },
+    {
+      "type": "version_conflict",
+      "severity": "info",
+      "detail": "preprint and published version are merged",
+      "review_question": "Use the published version as canonical; check whether population/outcome changed.",
+      "cluster_id": "C001"
+    }
+  ],
   "auto_filled": [],
   "taxonomy": {
-    "version": "2.0.0",
+    "version": "3.0.0",
     "labels": {
       "core": {
         "zh": "核心证据",
@@ -1909,7 +2942,7 @@
   },
   "method": {
     "name": "evidence-grounded-screening",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "pipeline": [
       "prepare",
       "judge",
@@ -1970,7 +3003,7 @@
     ],
     "generated_by": "weekly-skill/scripts/screen.py"
   },
-  "generated_at": "2026-12-10T05:58:51Z",
+  "generated_at": "2026-12-10T10:43:41Z",
   "conflicts": [
     {
       "type": "venue_conflict",
@@ -2072,15 +3105,77 @@
         "auto_degraded": false,
         "version_status": "preprint_and_published",
         "possible_related_clusters": [],
-        "score": 92,
+        "score": 97,
+        "raw_score": 92,
         "score_breakdown": {
           "tier": 45,
           "criteria": 12,
           "evidence": 12,
           "design": 12,
           "recency": 6,
-          "completeness": 5
+          "completeness": 5,
+          "vector": 1,
+          "key_paper": 4
         },
+        "relevance_vector": {
+          "population_match": null,
+          "object_match": null,
+          "intervention_match": null,
+          "primary_outcome_match": null,
+          "design_match": true,
+          "time_match": true,
+          "conflict_free": true,
+          "version_status": "preprint_and_published",
+          "evidence_directness": "direct",
+          "sample_size": null,
+          "confidence": 0.95
+        },
+        "key_paper": true,
+        "criterion_evidence": [
+          {
+            "criterion_id": "I1",
+            "supported": true,
+            "evidence": [
+              {
+                "field": "abstract",
+                "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+                "record_id": "SYN-001-EXPORT2",
+                "verified": true,
+                "match": "exact",
+                "locator": null
+              }
+            ]
+          },
+          {
+            "criterion_id": "I2",
+            "supported": true,
+            "evidence": [
+              {
+                "field": "abstract",
+                "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+                "record_id": "SYN-001-EXPORT2",
+                "verified": true,
+                "match": "exact",
+                "locator": null
+              }
+            ]
+          },
+          {
+            "criterion_id": "I3",
+            "supported": true,
+            "evidence": [
+              {
+                "field": "abstract",
+                "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+                "record_id": "SYN-001-EXPORT2",
+                "verified": true,
+                "match": "exact",
+                "locator": null
+              }
+            ]
+          }
+        ],
+        "unsupported_criteria": [],
         "evidence_strength": "effect",
         "design_fit": "match",
         "within_time_range": true,
@@ -2155,14 +3250,48 @@
         "version_status": "published",
         "possible_related_clusters": [],
         "score": 55,
+        "raw_score": 55,
         "score_breakdown": {
           "tier": 24,
           "criteria": 4,
           "evidence": 8,
           "design": 8,
           "recency": 6,
-          "completeness": 5
+          "completeness": 5,
+          "vector": 0,
+          "key_paper": 0
         },
+        "relevance_vector": {
+          "population_match": null,
+          "object_match": null,
+          "intervention_match": null,
+          "primary_outcome_match": null,
+          "design_match": null,
+          "time_match": true,
+          "conflict_free": true,
+          "version_status": "published",
+          "evidence_directness": "method",
+          "sample_size": null,
+          "confidence": 0.75
+        },
+        "key_paper": false,
+        "criterion_evidence": [
+          {
+            "criterion_id": "I1",
+            "supported": true,
+            "evidence": [
+              {
+                "field": "abstract",
+                "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+                "record_id": "SYN-005",
+                "verified": true,
+                "match": "exact",
+                "locator": null
+              }
+            ]
+          }
+        ],
+        "unsupported_criteria": [],
         "evidence_strength": "method",
         "design_fit": "acceptable",
         "within_time_range": true,
@@ -2230,22 +3359,67 @@
         "duplicate_note": "",
         "related_report": null,
         "conflict_note": null,
-        "conflict_flags": [],
-        "review_questions": [],
+        "conflict_flags": [
+          "unsupported_per_criterion_evidence"
+        ],
+        "review_questions": [
+          "Attach a verbatim evidence span and set criterion_id/supports for each essential criterion."
+        ],
         "provisional": false,
         "auto_generated": false,
         "auto_degraded": false,
         "version_status": "published",
         "possible_related_clusters": [],
-        "score": 41,
+        "score": 40,
+        "raw_score": 41,
         "score_breakdown": {
           "tier": 10,
           "criteria": 8,
           "evidence": 8,
           "design": 4,
           "recency": 6,
-          "completeness": 5
+          "completeness": 5,
+          "vector": -1,
+          "key_paper": 0
         },
+        "relevance_vector": {
+          "population_match": null,
+          "object_match": null,
+          "intervention_match": null,
+          "primary_outcome_match": null,
+          "design_match": null,
+          "time_match": true,
+          "conflict_free": false,
+          "version_status": "published",
+          "evidence_directness": "method",
+          "sample_size": null,
+          "confidence": 0.8
+        },
+        "key_paper": false,
+        "criterion_evidence": [
+          {
+            "criterion_id": "I1",
+            "supported": true,
+            "evidence": [
+              {
+                "field": "abstract",
+                "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+                "record_id": "SYN-003",
+                "verified": true,
+                "match": "exact",
+                "locator": null
+              }
+            ]
+          },
+          {
+            "criterion_id": "I3",
+            "supported": false,
+            "evidence": []
+          }
+        ],
+        "unsupported_criteria": [
+          "I3"
+        ],
         "evidence_strength": "method",
         "design_fit": "weaker",
         "within_time_range": true,
@@ -2484,15 +3658,77 @@
       "auto_degraded": false,
       "version_status": "preprint_and_published",
       "possible_related_clusters": [],
-      "score": 92,
+      "score": 97,
+      "raw_score": 92,
       "score_breakdown": {
         "tier": 45,
         "criteria": 12,
         "evidence": 12,
         "design": 12,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 1,
+        "key_paper": 4
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": true,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "preprint_and_published",
+        "evidence_directness": "direct",
+        "sample_size": null,
+        "confidence": 0.95
+      },
+      "key_paper": true,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I2",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "effect",
       "design_fit": "match",
       "within_time_range": true,
@@ -2567,14 +3803,48 @@
       "version_status": "published",
       "possible_related_clusters": [],
       "score": 55,
+      "raw_score": 55,
       "score_breakdown": {
         "tier": 24,
         "criteria": 4,
         "evidence": 8,
         "design": 8,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": 0,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.75
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+              "record_id": "SYN-005",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
       "evidence_strength": "method",
       "design_fit": "acceptable",
       "within_time_range": true,
@@ -2642,22 +3912,67 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
-      "conflict_flags": [],
-      "review_questions": [],
+      "conflict_flags": [
+        "unsupported_per_criterion_evidence"
+      ],
+      "review_questions": [
+        "Attach a verbatim evidence span and set criterion_id/supports for each essential criterion."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
       "version_status": "published",
       "possible_related_clusters": [],
-      "score": 41,
+      "score": 40,
+      "raw_score": 41,
       "score_breakdown": {
         "tier": 10,
         "criteria": 8,
         "evidence": 8,
         "design": 4,
         "recency": 6,
-        "completeness": 5
+        "completeness": 5,
+        "vector": -1,
+        "key_paper": 0
       },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": null,
+        "time_match": true,
+        "conflict_free": false,
+        "version_status": "published",
+        "evidence_directness": "method",
+        "sample_size": null,
+        "confidence": 0.8
+      },
+      "key_paper": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+              "record_id": "SYN-003",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": false,
+          "evidence": []
+        }
+      ],
+      "unsupported_criteria": [
+        "I3"
+      ],
       "evidence_strength": "method",
       "design_fit": "weaker",
       "within_time_range": true,

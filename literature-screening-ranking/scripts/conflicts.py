@@ -163,15 +163,73 @@ def judgment_conflicts(judgment, cluster, criteria, taxonomy=None):
     return conflicts
 
 
+
+
+def evidence_supports_criterion(evidence, criterion):
+    criterion_id = criterion.get("id")
+    explicit = set()
+    if evidence.get("criterion_id"):
+        explicit.add(str(evidence["criterion_id"]))
+    for key in ("criterion_ids", "supports", "supports_criteria", "condition",
+                "criterion"):
+        value = evidence.get(key)
+        if isinstance(value, list):
+            explicit.update(str(item) for item in value)
+        elif value:
+            explicit.add(str(value))
+    if criterion_id and str(criterion_id) in explicit:
+        return True
+    quote = (evidence.get("quote") or evidence.get("text") or "").casefold()
+    if not quote:
+        return False
+    terms = [term.casefold() for term in (criterion.get("keywords") or [])
+             if len(str(term)) >= 3]
+    if any(term in quote for term in terms):
+        return True
+    words = re.findall(r"[a-z][a-z0-9\-]{3,}", quote)
+    criterion_text = (criterion.get("text") or "").casefold()
+    anchors = [word for word in re.findall(r"[a-z][a-z0-9\-]{3,}", criterion_text)
+               if word not in {
+                   "with", "that", "this", "from", "reports", "reported",
+                   "study", "studies", "paper", "article", "review",
+                   "criteria", "criterion", "must", "including", "adults",
+                   "patients", "participants", "population", "outcome",
+                   "intervention", "treatment", "condition", "disease",
+               }]
+    return any(anchor in words for anchor in anchors)
+
+
+def criterion_evidence_audit(judgment, cluster, criteria):
+    evidence = list(judgment.get("evidence") or [])
+    criterion_map = {criterion["id"]: criterion for criterion in criteria}
+    matched = [criterion_id for criterion_id in (judgment.get("matched_criteria") or [])
+               if criterion_id in criterion_map]
+    criterion_evidence = []
+    for criterion_id in matched:
+        criterion = criterion_map[criterion_id]
+        supporting = [item for item in evidence
+                      if evidence_supports_criterion(item, criterion)]
+        criterion_evidence.append({
+            "criterion_id": criterion_id,
+            "supported": bool(supporting),
+            "evidence": supporting,
+        })
+    supported_ids = {item["criterion_id"] for item in criterion_evidence
+                     if item["supported"]}
+    unsupported = [criterion_id for criterion_id in matched
+                   if criterion_id not in supported_ids]
+    return criterion_evidence, unsupported
+
+
 def enforce_label_consistency(judgment, cluster, criteria, taxonomy=None):
-    """Downgrade labels that contradict the recorded evidence.
+    """Downgrade labels that contradict evidence; enforce hard eligibility.
 
     Returns (judgment, conflicts). The judgment is a shallow copy.
     """
     judgment = dict(judgment)
-    conflicts = judgment_conflicts(judgment, cluster, criteria, taxonomy)
     rules = (taxonomy or {}).get("review_rules", {}) if taxonomy else {}
-    label = judgment.get("label")
+    original_label = judgment.get("label")
+    label = original_label
     essential = {criterion["id"] for criterion in criteria
                  if criterion.get("essential", True)}
     essential_inclusion = {criterion["id"] for criterion in criteria
@@ -182,20 +240,53 @@ def enforce_label_consistency(judgment, cluster, criteria, taxonomy=None):
                            criterion.get("essential", True)}
     violated_exclusion = set(judgment.get("violated_criteria") or []) & \
         essential_exclusion
+    violated_inclusion = set(judgment.get("violated_criteria") or []) & \
+        essential_inclusion
     violated_essential = set(judgment.get("violated_criteria") or []) & essential
-    matched_essential = set(judgment.get("matched_criteria") or []) & essential
+    unknown_essential_inclusion = set(judgment.get("unknown_criteria") or []) & \
+        essential_inclusion
     matched_inclusion = set(judgment.get("matched_criteria") or []) & \
         essential_inclusion
     degraded = False
-    if label in ("core", "direct") and violated_essential and \
-            rules.get("downgrade_ranked_on_violated_essential", True):
-        judgment["label"] = "pending"
+
+    if label in ("core", "direct"):
+        if violated_essential:
+            judgment["label"] = "exclude"
+            judgment["needs_human"] = True
+            degraded = True
+        elif unknown_essential_inclusion:
+            judgment["label"] = "pending"
+            judgment["needs_human"] = True
+            degraded = True
+        elif essential_inclusion and matched_inclusion != essential_inclusion:
+            if matched_inclusion:
+                judgment["label"] = "partial"
+            else:
+                judgment["label"] = "pending"
+            judgment["needs_human"] = True
+            degraded = True
+    label = judgment.get("label")
+
+    # Per-criterion verified evidence audit.
+    criterion_evidence, unsupported_criteria = criterion_evidence_audit(
+        judgment, cluster, criteria)
+    judgment["criterion_evidence"] = criterion_evidence
+    judgment["unsupported_criteria"] = unsupported_criteria
+    unsupported_essential = set(unsupported_criteria) & essential_inclusion
+    if label in ("core", "direct") and unsupported_essential and \
+            rules.get("require_per_criterion_evidence", True):
+        if matched_inclusion - unsupported_essential:
+            judgment["label"] = "partial"
+        else:
+            judgment["label"] = "pending"
         judgment["needs_human"] = True
         degraded = True
-    if (label == "exclude" and matched_inclusion and
-            matched_inclusion == essential_inclusion and
-            not violated_exclusion and
-            rules.get("downgrade_exclude_on_matched_essential", True)):
+    label = judgment.get("label")
+
+    if label == "exclude" and matched_inclusion and \
+            matched_inclusion == essential_inclusion and \
+            not violated_exclusion and \
+            rules.get("downgrade_exclude_on_matched_essential", True):
         judgment["label"] = "pending"
         judgment["needs_human"] = True
         degraded = True
@@ -210,11 +301,25 @@ def enforce_label_consistency(judgment, cluster, criteria, taxonomy=None):
         judgment["label"] = "pending"
         judgment["needs_human"] = True
         degraded = True
+
+    conflicts = judgment_conflicts(judgment, cluster, criteria, taxonomy)
+    if unsupported_essential:
+        conflicts.append({
+            "cluster_id": cluster["cluster_id"],
+            "type": "unsupported_per_criterion_evidence",
+            "severity": "medium",
+            "detail": "matched essential criteria lack per-criterion verified "
+                      "evidence: %s" % ", ".join(sorted(unsupported_essential)),
+            "review_question": "Attach a verbatim evidence span and set "
+                               "criterion_id/supports for each essential "
+                               "criterion.",
+        })
     if degraded:
         judgment["auto_degraded"] = True
         existing = judgment.get("rationale") or ""
-        judgment["rationale"] = (existing + " [Auto-downgraded to pending: "
-                                 "label/evidence conflict.]").strip()
+        judgment["rationale"] = (existing + " [Auto-downgraded: label/evidence "
+                                 "conflict or insufficient per-criterion "
+                                 "evidence.]").strip()
     flags = sorted({conflict["type"] for conflict in conflicts})
     if degraded:
         flags.append("auto_downgraded")
@@ -223,7 +328,6 @@ def enforce_label_consistency(judgment, cluster, criteria, taxonomy=None):
                                     for conflict in conflicts
                                     if conflict.get("review_question")]
     return judgment, conflicts
-
 
 def normalized_title(text):
     import unicodedata

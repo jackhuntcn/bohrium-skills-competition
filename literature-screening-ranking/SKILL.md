@@ -13,7 +13,7 @@ description: >-
 
 # Evidence-Grounded Literature Screening and Ranking
 
-Version 2.0.0. This skill turns a candidate-paper list into an auditable
+Version 3.0.0. This skill turns a candidate-paper list into an auditable
 screening package: every record gets a decision, every decision gets evidence,
 and the ranking is deterministic and reproducible. It never invents papers,
 metadata, quotes, or human review.
@@ -188,8 +188,13 @@ Version rules:
 - Detect preprints (arXiv/bioRxiv/medRxiv/Research Square/SSRN/OSF/Preprints.org
   or DOI prefixes 10.48550, 10.1101, 10.21203, ...). Prefer the published
   version as canonical; keep both record IDs in the cluster and note the merge.
+- Preprint/published pairs may merge when titles are reworded if author/year,
+  abstract and version-type evidence corroborate.
 - If versions disagree (different abstract/year/DOI/result), keep the canonical
   decision but surface the conflict and lower confidence.
+- **Conflict-preserving clustering**: duplicate clusters retain `variants`,
+  `all_values`, `canonical_value`, `conflicting_fields`, `duplicate_type`, and
+  `review_question`; conflicting opinions are not deleted as noise.
 - Synthetic duplicate exports or explicitly labeled fixtures are still input
   records: merge them transparently and mark the fixture provenance; do not
   treat them as expected answers.
@@ -227,6 +232,28 @@ list with reasons. Scores are transparent and bounded (0–100); defaults live i
 | Design fit | match 12, acceptable 8, weaker 4, unclear 2, mismatch 0 |
 | Time-window fit | inside 6, unknown 2, outside 0, no range 6 |
 | Metadata completeness | doi/year/venue/abstract/first author 1 each, cap 5 |
+| Multi-dimensional vector refinement | bounded adjustment, clamped total |
+| Key-paper boost | +4 when all essential inclusion criteria match; no essential violation/unknown; verified evidence; `effect`; design match; time not outside; label core/direct |
+
+**V3 scoring**: `score = clamp(raw_components + vector_adjustment + key_paper_bonus,
+0, 100)`. `vector_adjustment` is capped to [-8, +12] and is only active when
+explicit match fields are supplied: `population_match`, `object_match`,
+`intervention_match`, `primary_outcome_match`, plus `evidence_directness` /
+`conflict_free` when provided. `vector_weights` and `key_paper_bonus` are in
+`config/weights.json`. `relevance_vector` also reports `design_match`,
+`time_match`, `sample_size`, `confidence`, `version_status`, `evidence_directness`.
+`raw_score`, `score_breakdown`, `criterion_evidence`, `unsupported_criteria`, and
+`key_paper` remain visible.
+
+**Hard eligibility**: `core`/`direct` require all essential inclusion criteria,
+no violated or unknown essential criteria, and (for `core`/`direct`) an explicit
+`exclude`-level contradiction is not hidden. `core`/`direct` are downgraded to
+`exclude`, `pending`, or `partial` as appropriate; explicit exclusion + matching
+inclusion conflicts are recorded. A `core`/`direct` result requires per-criterion
+verified evidence; use evidence items with `criterion_id` or `supports` listing
+which condition each verbatim quote supports. If only overall verified evidence
+is available, the item may be downgraded and flagged rather than silently treated
+as proven.
 
 Tie-breakers, in order: higher tier, more essential criteria matched, stronger
 evidence, better design fit, newer year, published before preprint, more
@@ -244,9 +271,10 @@ all profiles on the synthetic benchmark for comparison.
 Produce `/app/output/result.json` with at least:
 `case_id`, `status`, `research_question`, `scope`/`criteria`, `summary`,
 `ranked_results`, `top_k`, `top_k_expanded`, `review_queue`, `excluded`,
-`candidates` (all records), `duplicate_clusters`, `evidence_log`, `conflicts`,
-`uncertainties`, `warnings`, `auto_filled`, `taxonomy`, `method`, and every field
-named in the case's `output_contract`. Include both canonical field names and
+`candidates` (all records), `duplicate_clusters`, `recall_audit`, `query_trace`,
+`evidence_log`, `conflicts`, `change_records`, `uncertainties`, `warnings`,
+`auto_filled`, `taxonomy`, `method`, and every field named in the case's
+`output_contract`. Include both canonical field names and
 common aliases (`relevance_label`/`label`, `reason`/`rationale`,
 `paper_id`/`id`). The contract adapter also emits a `contract_view` with nested
 arrays/objects mirroring the contract shape. See

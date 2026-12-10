@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Transparent ranking weights. The tier dominates; evidence and design refine within a tier. Edit and re-run evaluate.py to see the effect.",
   "k_default": 10,
   "top_k_expand_boundary_ties": true,
@@ -92,5 +92,20 @@
         "none": 0
       }
     }
+  },
+  "key_paper_bonus": 4,
+  "vector_weights": {
+    "population_match": 3,
+    "population_match_penalty": 1,
+    "object_match": 2,
+    "object_match_penalty": 1,
+    "intervention_match": 3,
+    "intervention_match_penalty": 1,
+    "primary_outcome_match": 4,
+    "primary_outcome_match_penalty": 1,
+    "evidence_directness_direct": 1,
+    "evidence_directness_indirect": 1,
+    "conflict_free": 0,
+    "conflict_free_penalty": 1
   }
 }

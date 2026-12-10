@@ -43,7 +43,7 @@ Run `python3 scripts/screen.py check --case /input/case.json --result
 - [ ] `result.json` is valid JSON and parses without trailing text.
 - [ ] A human can re-run the same inputs and obtain the same order.
 
-## v2.0 additions
+## v2.0 + v3.0 additions
 
 - [ ] `taxonomy`, `decision`, `relevance_class`, `evidence_role` and `label_zh`
       are present on every decided record.

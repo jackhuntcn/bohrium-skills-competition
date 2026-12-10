@@ -1,4 +1,4 @@
-# result.json schema and output_contract mapping (v2.0.0)
+# result.json schema and output_contract mapping (v3.0.0)
 
 `result.json` is the primary deliverable. It always includes `case_id`, the
 case's `output_contract`, a nested `contract_view` mirroring the contract shape,
@@ -42,13 +42,17 @@ not have to reverse-engineer the shape.
   "duplicate_clusters": [DuplicateCluster],
   "evidence_log": [EvidenceRecord],
   "conflicts": [Conflict],
+  "change_records": [ChangeRecord],
+  "recall_audit": [RecallAudit],
+  "query_trace": {"query_variants": [], "matching_channels": [],
+                  "hard_prefilter": false},
   "uncertainties": ["string"],
   "warnings": ["string"],
   "auto_filled": ["cluster-id"],
-  "taxonomy": {"version": "2.0.0", "labels": {}},
+  "taxonomy": {"version": "3.0.0", "labels": {}},
   "method": {
     "name": "evidence-grounded-screening",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "pipeline": ["prepare", "judge", "assemble", "check"],
     "weights": {"active_profile": "balanced", "tier": {}, "evidence": {}},
     "tie_breakers": ["score", "tier", "essential_criteria", "evidence",
@@ -72,8 +76,10 @@ not have to reverse-engineer the shape.
   "score": 96,
   "score_breakdown": {
     "tier": 45, "criteria": 16, "evidence": 12,
-    "design": 12, "recency": 6, "completeness": 5
+    "design": 12, "recency": 6, "completeness": 5,
+    "vector": 0, "key_paper": 4
   },
+  "raw_score": 96,
   "relevance_label": "core",
   "label": "core",
   "label_zh": "核心证据",
@@ -98,6 +104,21 @@ not have to reverse-engineer the shape.
   "violated_criteria": [],
   "unknown_criteria": [],
   "criterion_status": {"I1": "matched", "I2": "matched"},
+  "criterion_evidence": [
+    {"criterion_id": "I1", "supported": true,
+     "evidence": [{"field": "abstract", "quote": "...",
+                   "criterion_id": "I1", "supports": ["I1"],
+                   "verified": true}]}
+  ],
+  "unsupported_criteria": [],
+  "relevance_vector": {
+    "population_match": true, "object_match": true,
+    "intervention_match": true, "primary_outcome_match": true,
+    "design_match": true, "time_match": true, "confidence": 0.9,
+    "evidence_directness": "direct", "sample_size": 420,
+    "version_status": "preprint_and_published", "conflict_free": true
+  },
+  "key_paper": true,
   "evidence": [{"field": "abstract|full_text|title", "quote": "...",
                 "record_id": "...", "locator": "file:path#page",
                 "verified": true}],
@@ -178,6 +199,61 @@ Every input record, including merged duplicates, appears exactly once:
   "severity": "info | low | medium | high",
   "detail": "human-readable description",
   "review_question": "one-line question for the reviewer"
+}
+```
+
+## ChangeRecord
+
+```json
+{
+  "type": "auto_filled | warning | merged_duplicate_cluster | conflict | auto_degraded",
+  "cluster_id": "C001",
+  "detail": "what changed",
+  "message": "optional",
+  "record_ids": [],
+  "reasons": [],
+  "conflicting_fields": []
+}
+```
+
+## RecallAudit
+
+```json
+{
+  "cluster_id": "C001",
+  "label": "core",
+  "lexical_criteria_matched": ["I1"],
+  "title_only_criteria": [],
+  "keyword_trap_warnings": [],
+  "keyword_match_but_rejected": false,
+  "keyword_match_and_pending": false,
+  "missed_by_keyword_but_retained": false,
+  "keyword_trap": false,
+  "bm25_title": 1.2,
+  "bm25_abstract": 3.4,
+  "bm25_fulltext": 3.4,
+  "matching_channels": ["title", "abstract"],
+  "no_hard_prefilter": true
+}
+```
+
+## DuplicateCluster (v3 conflict-preserving fields)
+
+```json
+{
+  "cluster_id": "C001",
+  "canonical_record_id": "...",
+  "record_ids": ["..."],
+  "duplicate_type": "duplicate_export | preprint_published | title_duplicate | multi_report_or_duplicate",
+  "conflicting_fields": ["abstract", "doi", "year", "venue", "version_status"],
+  "all_values": {"year": ["2022", "2023"], "doi": ["..."], "abstract": ["..."]},
+  "canonical_value": {"year": 2023, "doi": "...", "venue": "..."},
+  "variants": [{"record_id": "...", "title": "...", "year": 2023,
+                "venue": "...", "doi": "...", "is_preprint": false,
+                "is_published": true, "source": "..."}],
+  "review_question": "Which value/version is correct?",
+  "reasons": [],
+  "possible_related_clusters": []
 }
 ```
 

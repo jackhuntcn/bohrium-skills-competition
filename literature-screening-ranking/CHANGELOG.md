@@ -1,5 +1,65 @@
 # Changelog
 
+## 3.0.0 (2026-12-10)
+
+Focused v3 iteration: ranking + clustering/dedup + per-criterion evidence +
+contract hardening + recall audit, while preserving v2 reliability. v2 snapshot
+saved locally as `outputs_v2_best`; GitHub `v2` tag.
+
+### Ranking
+- Hard eligibility filtering for `core/direct`: all essential inclusion,
+  no violated/unknown essential, no hidden contradictions; automatic downgrade.
+- Multi-dimensional `relevance_vector`: `population_match`, `object_match`,
+  `intervention_match`, `primary_outcome_match`, `design_match`, `time_match`,
+  `evidence_directness`, `sample_size`, `confidence`, `version_status`,
+  `conflict_free`.
+- Bounded vector adjustment + `key_paper_bonus`; `score = clamp(raw_components
+  + vector_adjustment + key_paper_bonus, 0, 100)`; `raw_score`,
+  `score_breakdown.vector`, `score_breakdown.key_paper`; key-paper conditions.
+- Per-criterion verified evidence; `criterion_evidence`, `unsupported_criteria`;
+  evidence `criterion_id`, `criterion_ids`, `supports`, `supports_criteria`;
+  `criterion_status`.
+- Better evaluation: nDCG@k, MRR, key-paper rank, unique-study@k,
+  label accuracy, no-dedup, weight profiles; **input-order stability** with
+  Kendall tau, Spearman-ready data, top-k Jaccard, key-paper rank;
+  `kendall_tau`, `stability_check`.
+- Configurable `key_paper_bonus`, `vector_weights`, `require_per_criterion_
+  evidence`, `k_default`, tier/criteria/evidence/design/recency/completeness;
+  `balanced`, `evidence_first`, `conservative_review`.
+
+### Clustering / dedup
+- Conflict-preserving merging; `all_values`, `canonical_value`,
+  `conflicting_fields`, `variants`, `duplicate_type`, `review_question`.
+- `duplicate_export`, `preprint_published`, `title_duplicate`,
+  `multi_report_or_duplicate`, `related_report`, `same_title_different_study`;
+  exact DOI/PMID/PMCID/trial ID; version prefix normalization; preprint+published
+  title rewording; canonical preference published, corrected, retracted checks,
+  full abstract, DOI/PMID, completeness; no silently overwritten conflicts.
+
+### Conflicts
+- `unsupported_per_criterion_evidence`; per-criterion conflicts; hard-eligibility
+  `auto_degraded`; explicit exclusion/inclusion; `criterion_both_matched_and_
+  violated`; conflict-preserving cluster fields; conflict `review_question`.
+
+### Search / recall
+- `query_trace`; query variants; PICO/criterion query breakdown; matching
+  channels; `recall_audit`; deterministic `bm25_score`; BM25 title/abstract/
+  full-text; `missed_by_keyword_but_retained`; `keyword_match_but_rejected`;
+  keyword-trap flags; no hard prefilter; no external database claim.
+
+### Output contract & reliability
+- `change_records`; `recall_audit`; `query_trace`; `contract_view` hardening;
+  per-criterion `criterion_evidence` checks; `unsupported_criteria` checks;
+  conflict + auto-filled + auto-degraded + duplicate audit; `finalize`;
+  `check`; output schema; docs/case study; synthetic benchmark docs.
+
+### Honesty
+- v3 is not presented as reaching 72+ without official per-dimension scoring.
+- Synthetic benchmark results are labeled synthetic; no invented benchmark
+  scores; previous official v1/v2 remain at 66 unless v3 is scored.
+- No credentials, secrets, binary outputs, fabricated papers, or prepared
+  official answers.
+
 ## 2.0.0 (2026-12-10)
 
 Full optimization pass after the first scored submission.

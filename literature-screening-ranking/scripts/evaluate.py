@@ -106,6 +106,15 @@ def metrics_from_ranked(ranked_labels, ranked_ids, gold_total, key_ids,
     correct = sum(1 for label in top_labels if label in RELEVANT)
     precision = correct / max(1, k)
     recall = min(1.0, correct / max(1, gold_total))
+    dcg = sum(1.0 / __import__("math").log2(index + 2)
+              for index, label in enumerate(top_labels[:k])
+              if label in RELEVANT)
+    ideal_hits = min(k, gold_total)
+    idcg = sum(1.0 / __import__("math").log2(index + 2)
+               for index in range(ideal_hits))
+    ndcg = (dcg / idcg) if idcg else 0.0
+    mrr = next((1.0 / index for index, label in enumerate(top_labels, 1)
+                if label in RELEVANT), 0.0)
     unique_precision = None
     unique_studies = None
     if study_keys is not None:
@@ -127,6 +136,8 @@ def metrics_from_ranked(ranked_labels, ranked_ids, gold_total, key_ids,
         "unique_precision_at_k": round(unique_precision, 3)
         if unique_precision is not None else None,
         "unique_studies_in_top_k": unique_studies,
+        "nDCG_at_k": round(ndcg, 3),
+        "MRR": round(mrr, 3),
         "recall_at_k": round(recall, 3),
         "top_k_labels": top_labels,
         "key_paper_rank": key_rank,
@@ -309,6 +320,80 @@ def evaluate_result(result, case, k, extra=None):
     return metrics
 
 
+def kendall_tau(left, right):
+    right_positions = {value: index for index, value in enumerate(right)}
+    common = [value for value in left if value in right_positions]
+    positions = [right_positions[value] for value in common]
+    concordant = 0
+    discordant = 0
+    for index in range(len(positions)):
+        for other in range(index + 1, len(positions)):
+            if positions[index] < positions[other]:
+                concordant += 1
+            elif positions[index] > positions[other]:
+                discordant += 1
+    total = concordant + discordant
+    return round((concordant - discordant) / total, 3) if total else None
+
+
+def cluster_key(cluster):
+    return "|".join(sorted(cluster.get("record_ids") or []))
+
+
+def run_ordered_keys(case_data, k, shuffle=False, seed=13):
+    import random
+    data = dict(case_data)
+    records = list(data.get("candidates") or [])
+    if shuffle:
+        random.Random(seed).shuffle(records)
+    data["candidates"] = records
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="stability-") as tmp:
+        case_path = Path(tmp) / "case.json"
+        case_path.write_text(json.dumps(data, ensure_ascii=False, indent=2),
+                             encoding="utf-8")
+        prepared = screen.prepare(case_path, None, pdf_mode="off")
+        worklist = prepared["worklist"]
+        gold = (data.get("gold") or {}).get("record_labels") or {}
+        judgments = oracle_judgments(worklist, gold)
+        result = screen.assemble(worklist, judgments, auto_missing=False,
+                                 taxonomy=skill_config.load_taxonomy(),
+                                 weights=skill_config.load_weights())
+        cluster_map = {cluster["cluster_id"]: cluster
+                       for cluster in worklist.get("clusters") or []}
+        keys = [cluster_key(cluster_map.get(item["cluster_id"], {}))
+                for item in result.get("ranked_results") or []]
+        key_records = set((data.get("gold") or {}).get("key_records") or [])
+        key_clusters = {cluster_key(cluster)
+                        for cluster in cluster_map.values()
+                        if set(cluster.get("record_ids") or []) & key_records}
+        key_rank = None
+        for index, key in enumerate(keys, 1):
+            if key in key_clusters:
+                key_rank = index
+                break
+        return {"keys": keys, "key_rank": key_rank}
+
+
+def stability_check(case_path, k=None):
+    data = json.loads(Path(case_path).read_text(encoding="utf-8"))
+    k = int(k or data.get("k") or 10)
+    original = run_ordered_keys(data, k, shuffle=False)
+    shuffled = run_ordered_keys(data, k, shuffle=True)
+    original_top = original["keys"][:k]
+    shuffled_top = shuffled["keys"][:k]
+    union = set(original_top) | set(shuffled_top)
+    intersection = set(original_top) & set(shuffled_top)
+    return {
+        "k": k,
+        "top_k_jaccard": round(len(intersection) / len(union), 3) if union else 1.0,
+        "kendall_tau_common": kendall_tau(original["keys"], shuffled["keys"]),
+        "key_rank_original": original["key_rank"],
+        "key_rank_shuffled": shuffled["key_rank"],
+        "top_k_overlap": len(intersection),
+    }
+
+
 def evaluate_case(case_path, profiles=None):
     case = json.loads(Path(case_path).read_text(encoding="utf-8"))
     taxonomy = skill_config.load_taxonomy()
@@ -335,6 +420,7 @@ def evaluate_case(case_path, profiles=None):
     skill_oracle = evaluate_result(oracle_result, case, k)
 
     ablations = {}
+    ablations["input_order_stability"] = stability_check(case_path, k)
     # No-dedup ablation: keep every export row separate.
     original_should_merge = screen.should_merge
     try:
@@ -389,6 +475,8 @@ def summarize(cases):
         summary[source] = {
             "mean_precision_at_k": avg("precision_at_k", source),
             "mean_unique_precision_at_k": avg("unique_precision_at_k", source),
+            "mean_ndcg_at_k": avg("nDCG_at_k", source),
+            "mean_mrr": avg("MRR", source),
             "mean_recall_at_k": avg("recall_at_k", source),
             "mean_key_rank": avg("key_paper_rank", source),
             "mean_review_queue": avg("review_queue", source),
@@ -410,15 +498,16 @@ def render_markdown(report):
     lines.append("")
     lines.append("## Summary (mean over %d synthetic cases)" % report["case_count"])
     lines.append("")
-    lines.append("| Condition | P@k | Unique P@k | Recall@k | Key-paper rank | Review queue |")
-    lines.append("|---|---|---|---|---|---|")
+    lines.append("| Condition | P@k | Unique P@k | nDCG@k | Recall@k | Key-paper rank | Review queue |")
+    lines.append("|---|---|---|---|---|---|---|")
     for source, label in (("baseline_title_only", "Naive title-keyword baseline"),
                           ("skill_auto", "Skill (auto fallback)"),
                           ("skill_gold_labels", "Skill (gold labels, ranking only)")):
         summary = report["summary"][source]
-        lines.append("| %s | %s | %s | %s | %s | %s |" % (
+        lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (
             label, summary["mean_precision_at_k"],
             summary["mean_unique_precision_at_k"],
+            summary["mean_ndcg_at_k"],
             summary["mean_recall_at_k"], summary["mean_key_rank"],
             summary["mean_review_queue"]))
     lines.append("")
@@ -429,15 +518,16 @@ def render_markdown(report):
             case["records"], case["clusters"], case["gold_relevant_clusters"],
             case["k"]))
         lines.append("")
-        lines.append("| Condition | P@k | Unique P@k | R@k | Key rank | Duplicates in top-k | Review |")
-        lines.append("|---|---|---|---|---|---|---|")
+        lines.append("| Condition | P@k | Unique P@k | nDCG | R@k | Key rank | Duplicates in top-k | Review |")
+        lines.append("|---|---|---|---|---|---|---|---|")
         for source, label in (("baseline_title_only", "Title baseline"),
                               ("skill_auto", "Skill auto"),
                               ("skill_gold_labels", "Skill gold labels")):
             metrics = case[source]
-            lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+            lines.append("| %s | %s | %s | %s | %s | %s | %s | %s |" % (
                 label, metrics["precision_at_k"],
                 metrics.get("unique_precision_at_k"),
+                metrics.get("nDCG_at_k"),
                 metrics["recall_at_k"],
                 metrics.get("key_paper_rank"), metrics.get(
                     "duplicate_records_in_top_k", "-"),
