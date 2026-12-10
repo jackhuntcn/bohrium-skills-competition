@@ -13,7 +13,7 @@ description: >-
 
 # Evidence-Grounded Literature Screening and Ranking
 
-Version 3.0.0. This skill turns a candidate-paper list into an auditable
+Version 3.1.0. This skill turns a candidate-paper list into an auditable
 screening package: every record gets a decision, every decision gets evidence,
 and the ranking is deterministic and reproducible. It never invents papers,
 metadata, quotes, or human review.

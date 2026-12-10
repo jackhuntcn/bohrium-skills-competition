@@ -58,7 +58,7 @@ except ImportError as _IMPORT_ERROR:  # pragma: no cover - defensive only
     MODULES_AVAILABLE = False
     _IMPORT_MESSAGE = str(_IMPORT_ERROR)
 
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 TAXONOMY = load_taxonomy() if MODULES_AVAILABLE else {}
 WEIGHTS = load_weights() if MODULES_AVAILABLE else {}
 RANKED_TIERS = tuple(ranked_labels(TAXONOMY)) if MODULES_AVAILABLE else \
@@ -2259,6 +2259,7 @@ def score_cluster(judgment, cluster, criteria, time_range, weights=None):
         and design == "match"
         and within_time is not False
         and cluster.get("version_status") != "preprint"  # prefer formal but do not require
+        and not judgment.get("material_conflict")
     )
     key_paper_bonus = int(weights.get("key_paper_bonus", 4)) if key_paper else 0
     breakdown["vector"] = vector_adj
@@ -2637,9 +2638,38 @@ def assemble(worklist, judgments, k_override=None, auto_missing=True,
         all_conflicts = detect_conflicts(
             clusters, [judgment for judgment, _ in normalized], criteria,
             taxonomy)
-    provisional_ids = [judgment["cluster_id"] for judgment, _ in normalized
-                       if judgment.get("auto_generated") or
-                       judgment.get("provisional")]
+        conflicts_by_cluster = {}
+        for conflict in all_conflicts:
+            conflicts_by_cluster.setdefault(conflict.get("cluster_id"), []).append(
+                conflict)
+        rebuilt_normalized = []
+        for judgment, cluster in normalized:
+            cluster_conflicts = conflicts_by_cluster.get(
+                cluster["cluster_id"], [])
+            judgment = dict(judgment)
+            judgment["conflict_flags"] = sorted(
+                set(judgment.get("conflict_flags") or []) |
+                {conflict["type"] for conflict in cluster_conflicts})
+            judgment["review_questions"] = sorted(
+                {question for question in (judgment.get("review_questions") or [])
+                 if question} |
+                {conflict.get("review_question") for conflict in cluster_conflicts
+                 if conflict.get("review_question")})
+            material_conflict = (
+                any(conflict.get("severity") in ("high", "medium")
+                    for conflict in cluster_conflicts)
+                or "unsupported_per_criterion_evidence" in
+                judgment["conflict_flags"]
+            )
+            judgment["material_conflict"] = material_conflict
+            relevance_vector = dict(judgment.get("relevance_vector") or {})
+            relevance_vector["conflict_free"] = not material_conflict
+            judgment["relevance_vector"] = relevance_vector
+            rebuilt_normalized.append((judgment, cluster))
+        normalized = rebuilt_normalized
+    provisional_ids = [
+        judgment["cluster_id"] for judgment, _ in normalized
+        if judgment.get("auto_generated") or judgment.get("provisional")]
     if provisional_ids:
         auto_ids = sorted(set(auto_ids) | set(provisional_ids))
         warnings.append("provisional/auto-generated judgments present: %s" %
@@ -2749,6 +2779,7 @@ def assemble(worklist, judgments, k_override=None, auto_missing=True,
             "score_breakdown": score_data["score_breakdown"],
             "relevance_vector": score_data.get("relevance_vector") or {},
             "key_paper": bool(score_data.get("key_paper")),
+            "material_conflict": bool(judgment.get("material_conflict")),
             "criterion_evidence": judgment.get("criterion_evidence") or [],
             "unsupported_criteria": judgment.get("unsupported_criteria") or [],
             "evidence_strength": score_data["evidence_strength"],

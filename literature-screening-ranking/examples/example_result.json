@@ -177,7 +177,11 @@
         "venue_conflict",
         "version_conflict"
       ],
-      "review_questions": [],
+      "review_questions": [
+        "Confirm the DOI mapping and prefer the published DOI as canonical.",
+        "Is this a preprint/published version or two different papers with the same title?",
+        "Use the published version as canonical; check whether population/outcome changed."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
@@ -209,6 +213,7 @@
         "confidence": 0.95
       },
       "key_paper": true,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -217,6 +222,14 @@
             {
               "field": "abstract",
               "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            },
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
               "record_id": "SYN-001-EXPORT2",
               "verified": true,
               "match": "exact",
@@ -353,6 +366,7 @@
         "confidence": 0.75
       },
       "key_paper": false,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -474,6 +488,7 @@
         "confidence": 0.8
       },
       "key_paper": false,
+      "material_conflict": true,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -575,7 +590,11 @@
         "venue_conflict",
         "version_conflict"
       ],
-      "review_questions": [],
+      "review_questions": [
+        "Confirm the DOI mapping and prefer the published DOI as canonical.",
+        "Is this a preprint/published version or two different papers with the same title?",
+        "Use the published version as canonical; check whether population/outcome changed."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
@@ -607,6 +626,7 @@
         "confidence": 0.95
       },
       "key_paper": true,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -615,6 +635,14 @@
             {
               "field": "abstract",
               "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            },
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
               "record_id": "SYN-001-EXPORT2",
               "verified": true,
               "match": "exact",
@@ -751,6 +779,7 @@
         "confidence": 0.75
       },
       "key_paper": false,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -872,6 +901,7 @@
         "confidence": 0.8
       },
       "key_paper": false,
+      "material_conflict": true,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -973,7 +1003,11 @@
         "venue_conflict",
         "version_conflict"
       ],
-      "review_questions": [],
+      "review_questions": [
+        "Confirm the DOI mapping and prefer the published DOI as canonical.",
+        "Is this a preprint/published version or two different papers with the same title?",
+        "Use the published version as canonical; check whether population/outcome changed."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
@@ -1005,6 +1039,7 @@
         "confidence": 0.95
       },
       "key_paper": true,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -1013,6 +1048,14 @@
             {
               "field": "abstract",
               "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            },
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
               "record_id": "SYN-001-EXPORT2",
               "verified": true,
               "match": "exact",
@@ -1149,6 +1192,7 @@
         "confidence": 0.75
       },
       "key_paper": false,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -1270,6 +1314,7 @@
         "confidence": 0.8
       },
       "key_paper": false,
+      "material_conflict": true,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -1371,7 +1416,11 @@
         "venue_conflict",
         "version_conflict"
       ],
-      "review_questions": [],
+      "review_questions": [
+        "Confirm the DOI mapping and prefer the published DOI as canonical.",
+        "Is this a preprint/published version or two different papers with the same title?",
+        "Use the published version as canonical; check whether population/outcome changed."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
@@ -1403,6 +1452,7 @@
         "confidence": 0.95
       },
       "key_paper": true,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -1411,6 +1461,14 @@
             {
               "field": "abstract",
               "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            },
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
               "record_id": "SYN-001-EXPORT2",
               "verified": true,
               "match": "exact",
@@ -1547,6 +1605,7 @@
         "confidence": 0.75
       },
       "key_paper": false,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -1668,6 +1727,7 @@
         "confidence": 0.8
       },
       "key_paper": false,
+      "material_conflict": true,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -1707,6 +1767,182 @@
     }
   ],
   "review_queue": [
+    {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "id": "SYN-001-EXPORT2",
+      "record_ids": [
+        "SYN-001",
+        "SYN-001-PREPRINT",
+        "SYN-001-EXPORT2"
+      ],
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2023,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "sources": [
+        "Second export"
+      ],
+      "pmids": [],
+      "trial_ids": [],
+      "relevance_label": "core",
+      "label": "core",
+      "label_zh": "核心证据",
+      "decision": "review",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
+      "matched_criteria": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "violated_criteria": [],
+      "unknown_criteria": [],
+      "criterion_status": {},
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "rationale": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "confidence": 0.95,
+      "needs_human": false,
+      "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
+      "related_report": null,
+      "conflict_note": null,
+      "conflict_flags": [
+        "doi_conflict",
+        "venue_conflict",
+        "version_conflict"
+      ],
+      "review_questions": [
+        "Confirm the DOI mapping and prefer the published DOI as canonical.",
+        "Is this a preprint/published version or two different papers with the same title?",
+        "Use the published version as canonical; check whether population/outcome changed."
+      ],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
+      "version_status": "preprint_and_published",
+      "possible_related_clusters": [],
+      "score": 97,
+      "raw_score": 92,
+      "score_breakdown": {
+        "tier": 45,
+        "criteria": 12,
+        "evidence": 12,
+        "design": 12,
+        "recency": 6,
+        "completeness": 5,
+        "vector": 1,
+        "key_paper": 4
+      },
+      "relevance_vector": {
+        "population_match": null,
+        "object_match": null,
+        "intervention_match": null,
+        "primary_outcome_match": null,
+        "design_match": true,
+        "time_match": true,
+        "conflict_free": true,
+        "version_status": "preprint_and_published",
+        "evidence_directness": "direct",
+        "sample_size": null,
+        "confidence": 0.95
+      },
+      "key_paper": true,
+      "material_conflict": false,
+      "criterion_evidence": [
+        {
+          "criterion_id": "I1",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            },
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I2",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "criterion_id": "I3",
+          "supported": true,
+          "evidence": [
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "unsupported_criteria": [],
+      "evidence_strength": "effect",
+      "design_fit": "match",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[0]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[1]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[2]"
+        }
+      ],
+      "review_reasons": [
+        "conflict: doi_conflict",
+        "conflict: venue_conflict",
+        "conflict: version_conflict"
+      ]
+    },
     {
       "cluster_id": "C003",
       "paper_id": "SYN-003",
@@ -1798,6 +2034,7 @@
         "confidence": 0.8
       },
       "key_paper": false,
+      "material_conflict": true,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -1914,6 +2151,7 @@
         "confidence": 0.3
       },
       "key_paper": false,
+      "material_conflict": false,
       "criterion_evidence": [],
       "unsupported_criteria": [],
       "evidence_strength": "title_only",
@@ -2015,6 +2253,7 @@
         "confidence": 0.75
       },
       "key_paper": false,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -2132,6 +2371,7 @@
         "confidence": 0.95
       },
       "key_paper": false,
+      "material_conflict": false,
       "criterion_evidence": [],
       "unsupported_criteria": [],
       "evidence_strength": "method",
@@ -2749,6 +2989,31 @@
       ]
     },
     {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "label": "core",
+      "relevance_class": "direct",
+      "decision": "review",
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
       "cluster_id": "C003",
       "paper_id": "SYN-003",
       "label": "background",
@@ -2942,7 +3207,7 @@
   },
   "method": {
     "name": "evidence-grounded-screening",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "pipeline": [
       "prepare",
       "judge",
@@ -3003,7 +3268,7 @@
     ],
     "generated_by": "weekly-skill/scripts/screen.py"
   },
-  "generated_at": "2026-12-10T10:43:41Z",
+  "generated_at": "2026-12-10T11:35:07Z",
   "conflicts": [
     {
       "type": "venue_conflict",
@@ -3099,7 +3364,11 @@
           "venue_conflict",
           "version_conflict"
         ],
-        "review_questions": [],
+        "review_questions": [
+          "Confirm the DOI mapping and prefer the published DOI as canonical.",
+          "Is this a preprint/published version or two different papers with the same title?",
+          "Use the published version as canonical; check whether population/outcome changed."
+        ],
         "provisional": false,
         "auto_generated": false,
         "auto_degraded": false,
@@ -3131,6 +3400,7 @@
           "confidence": 0.95
         },
         "key_paper": true,
+        "material_conflict": false,
         "criterion_evidence": [
           {
             "criterion_id": "I1",
@@ -3139,6 +3409,14 @@
               {
                 "field": "abstract",
                 "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+                "record_id": "SYN-001-EXPORT2",
+                "verified": true,
+                "match": "exact",
+                "locator": null
+              },
+              {
+                "field": "abstract",
+                "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
                 "record_id": "SYN-001-EXPORT2",
                 "verified": true,
                 "match": "exact",
@@ -3275,6 +3553,7 @@
           "confidence": 0.75
         },
         "key_paper": false,
+        "material_conflict": false,
         "criterion_evidence": [
           {
             "criterion_id": "I1",
@@ -3396,6 +3675,7 @@
           "confidence": 0.8
         },
         "key_paper": false,
+        "material_conflict": true,
         "criterion_evidence": [
           {
             "criterion_id": "I1",
@@ -3496,6 +3776,31 @@
             "field": "abstract",
             "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
             "record_id": "SYN-003",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ]
+      },
+      {
+        "cluster_id": "C001",
+        "paper_id": "SYN-001-EXPORT2",
+        "label": "core",
+        "relevance_class": "direct",
+        "decision": "review",
+        "evidence": [
+          {
+            "field": "abstract",
+            "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+            "record_id": "SYN-001-EXPORT2",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          },
+          {
+            "field": "abstract",
+            "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+            "record_id": "SYN-001-EXPORT2",
             "verified": true,
             "match": "exact",
             "locator": null
@@ -3652,7 +3957,11 @@
         "venue_conflict",
         "version_conflict"
       ],
-      "review_questions": [],
+      "review_questions": [
+        "Confirm the DOI mapping and prefer the published DOI as canonical.",
+        "Is this a preprint/published version or two different papers with the same title?",
+        "Use the published version as canonical; check whether population/outcome changed."
+      ],
       "provisional": false,
       "auto_generated": false,
       "auto_degraded": false,
@@ -3684,6 +3993,7 @@
         "confidence": 0.95
       },
       "key_paper": true,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -3692,6 +4002,14 @@
             {
               "field": "abstract",
               "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+              "record_id": "SYN-001-EXPORT2",
+              "verified": true,
+              "match": "exact",
+              "locator": null
+            },
+            {
+              "field": "abstract",
+              "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
               "record_id": "SYN-001-EXPORT2",
               "verified": true,
               "match": "exact",
@@ -3828,6 +4146,7 @@
         "confidence": 0.75
       },
       "key_paper": false,
+      "material_conflict": false,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -3949,6 +4268,7 @@
         "confidence": 0.8
       },
       "key_paper": false,
+      "material_conflict": true,
       "criterion_evidence": [
         {
           "criterion_id": "I1",
@@ -4049,6 +4369,31 @@
           "field": "abstract",
           "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
           "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "label": "core",
+      "relevance_class": "direct",
+      "decision": "review",
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
           "verified": true,
           "match": "exact",
           "locator": null

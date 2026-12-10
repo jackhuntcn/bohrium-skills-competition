@@ -111,7 +111,11 @@ def judgment_conflicts(judgment, cluster, criteria, taxonomy=None):
     matched_essential = set(judgment.get("matched_criteria") or []) & essential
     matched_inclusion = set(judgment.get("matched_criteria") or []) & \
         essential_inclusion
-    unknown_essential = set(judgment.get("unknown_criteria") or []) & essential
+    violated_inclusion = set(judgment.get("violated_criteria") or []) & \
+        essential_inclusion
+    unknown_essential = (
+        set(judgment.get("unknown_criteria") or []) & essential) | \
+        (essential_inclusion - matched_inclusion - violated_inclusion)
     combined = set(judgment.get("matched_criteria") or []) & \
         set(judgment.get("violated_criteria") or [])
     if label in ("core", "direct") and violated_essential:
@@ -165,6 +169,16 @@ def judgment_conflicts(judgment, cluster, criteria, taxonomy=None):
 
 
 
+def _term_matches(term, quote):
+    term = str(term or "").casefold().strip()
+    if not term:
+        return False
+    if re.fullmatch(r"[a-z0-9][a-z0-9\-]*", term):
+        return re.search(r"(?<![a-z0-9])" + re.escape(term) +
+                         r"(?![a-z0-9])", quote) is not None
+    return term in quote
+
+
 def evidence_supports_criterion(evidence, criterion):
     criterion_id = criterion.get("id")
     explicit = set()
@@ -182,21 +196,13 @@ def evidence_supports_criterion(evidence, criterion):
     quote = (evidence.get("quote") or evidence.get("text") or "").casefold()
     if not quote:
         return False
-    terms = [term.casefold() for term in (criterion.get("keywords") or [])
-             if len(str(term)) >= 3]
-    if any(term in quote for term in terms):
-        return True
-    words = re.findall(r"[a-z][a-z0-9\-]{3,}", quote)
     criterion_text = (criterion.get("text") or "").casefold()
-    anchors = [word for word in re.findall(r"[a-z][a-z0-9\-]{3,}", criterion_text)
-               if word not in {
-                   "with", "that", "this", "from", "reports", "reported",
-                   "study", "studies", "paper", "article", "review",
-                   "criteria", "criterion", "must", "including", "adults",
-                   "patients", "participants", "population", "outcome",
-                   "intervention", "treatment", "condition", "disease",
-               }]
-    return any(anchor in words for anchor in anchors)
+    terms = [str(term).casefold() for term in (criterion.get("keywords") or [])
+             if str(term).strip()]
+    terms.extend(re.findall(r"[a-z][a-z0-9\-]{3,}", criterion_text))
+    terms.extend(re.findall(r"(?<![a-z])[a-z](?![a-z])", criterion_text))
+    terms.extend(re.findall(r"\d+(?:\.\d+)?", criterion_text))
+    return any(_term_matches(term, quote) for term in terms)
 
 
 def criterion_evidence_audit(judgment, cluster, criteria):
@@ -243,10 +249,13 @@ def enforce_label_consistency(judgment, cluster, criteria, taxonomy=None):
     violated_inclusion = set(judgment.get("violated_criteria") or []) & \
         essential_inclusion
     violated_essential = set(judgment.get("violated_criteria") or []) & essential
-    unknown_essential_inclusion = set(judgment.get("unknown_criteria") or []) & \
-        essential_inclusion
     matched_inclusion = set(judgment.get("matched_criteria") or []) & \
         essential_inclusion
+    unresolved_essential_inclusion = (
+        essential_inclusion - matched_inclusion - violated_inclusion)
+    unknown_essential_inclusion = (
+        set(judgment.get("unknown_criteria") or []) & essential_inclusion) | \
+        unresolved_essential_inclusion
     degraded = False
 
     if label in ("core", "direct"):

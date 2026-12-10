@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.1.0 (2026-12-10)
+
+Focused correctness patch after official v3 score 68; target 72+, not claimed
+unless official scoring returns it. Previous v3.0.0 outputs saved in
+`outputs_v3_best`, `playground-arm-v3-best.zip`, and GitHub `v3`.
+
+### Fixed
+- Complete unresolved essential inclusion tracking; `unknown_essential` also
+  includes essential IDs that are not in matched/violated lists.
+- Per-criterion evidence matching: single-letter outcomes, numeric values,
+  normalized terms, `criterion_id`, `criterion_ids`, `supports`, `supports_criteria`.
+- `material_conflict` detection over cluster, judgment, version, duplicate,
+  same-title and evidence conflicts.
+- `key_paper` requires `not material_conflict`; `relevance_vector.conflict_free`
+  reflects actual material conflicts.
+- `key_paper` only when no essential violation/unknown, verified per-criterion
+  evidence, direct evidence, matching design, inclusion coverage, time not
+  excluded, formal version if available.
+- Local regression on conflict-preserving cluster, key-paper, per-criterion
+  evidence, selftest, evaluation, check, scale, PDF.
+
+### Release
+- Version 3.1.0.
+
 ## 3.0.0 (2026-12-10)
 
 Focused v3 iteration: ranking + clustering/dedup + per-criterion evidence +

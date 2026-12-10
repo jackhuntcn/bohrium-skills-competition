@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "notice": "Synthetic benchmark only; not official organizer data or scores.",
-  "generated_at": "2026-12-10T10:43:41Z",
+  "generated_at": "2026-12-10T11:35:08Z",
   "case_count": 3,
   "cases": [
     {
@@ -93,17 +93,17 @@
         },
         "no_dedup_auto": {
           "precision_at_k": 0.667,
-          "unique_precision_at_k": 0.333,
-          "unique_studies_in_top_k": 2,
-          "nDCG_at_k": 0.765,
-          "MRR": 1.0,
+          "unique_precision_at_k": 0.667,
+          "unique_studies_in_top_k": 3,
+          "nDCG_at_k": 0.531,
+          "MRR": 0.5,
           "recall_at_k": 0.667,
           "top_k_labels": [
+            "exclude",
             "core",
-            "core",
-            "exclude"
+            "core"
           ],
-          "key_paper_rank": 1,
+          "key_paper_rank": 3,
           "k": 3,
           "records_input": 8,
           "clusters": 8,
@@ -116,7 +116,7 @@
           "label_accuracy": 0.625,
           "label_precision_relevant": 0.75,
           "label_recall_relevant": 1.0,
-          "duplicate_records_in_top_k": 1
+          "duplicate_records_in_top_k": 0
         },
         "weight_profiles_oracle": {
           "balanced": {
@@ -273,7 +273,7 @@
         "clusters": 8,
         "records_merged": 1,
         "pending": 1,
-        "review_queue": 3,
+        "review_queue": 4,
         "excluded": 3,
         "coverage_complete": true,
         "evidence_verified": true,
@@ -337,7 +337,7 @@
             "clusters": 8,
             "records_merged": 1,
             "pending": 1,
-            "review_queue": 3,
+            "review_queue": 4,
             "excluded": 3,
             "coverage_complete": true,
             "evidence_verified": true,
@@ -364,7 +364,7 @@
             "clusters": 8,
             "records_merged": 1,
             "pending": 1,
-            "review_queue": 3,
+            "review_queue": 4,
             "excluded": 3,
             "coverage_complete": true,
             "evidence_verified": true,
@@ -391,7 +391,7 @@
             "clusters": 8,
             "records_merged": 1,
             "pending": 1,
-            "review_queue": 3,
+            "review_queue": 4,
             "excluded": 3,
             "coverage_complete": true,
             "evidence_verified": true,
@@ -473,7 +473,7 @@
         "clusters": 7,
         "records_merged": 3,
         "pending": 2,
-        "review_queue": 2,
+        "review_queue": 3,
         "excluded": 3,
         "coverage_complete": true,
         "evidence_verified": true,
@@ -504,7 +504,7 @@
             "core",
             "core"
           ],
-          "key_paper_rank": 1,
+          "key_paper_rank": 2,
           "k": 4,
           "records_input": 10,
           "clusters": 10,
@@ -537,7 +537,7 @@
             "clusters": 7,
             "records_merged": 3,
             "pending": 2,
-            "review_queue": 2,
+            "review_queue": 3,
             "excluded": 3,
             "coverage_complete": true,
             "evidence_verified": true,
@@ -563,7 +563,7 @@
             "clusters": 7,
             "records_merged": 3,
             "pending": 2,
-            "review_queue": 2,
+            "review_queue": 3,
             "excluded": 3,
             "coverage_complete": true,
             "evidence_verified": true,
@@ -589,7 +589,7 @@
             "clusters": 7,
             "records_merged": 3,
             "pending": 2,
-            "review_queue": 2,
+            "review_queue": 3,
             "excluded": 3,
             "coverage_complete": true,
             "evidence_verified": true,
@@ -628,7 +628,7 @@
       "mean_mrr": 1.0,
       "mean_recall_at_k": 1.0,
       "mean_key_rank": 1.0,
-      "mean_review_queue": 2.333
+      "mean_review_queue": 3.0
     }
   }
 }
