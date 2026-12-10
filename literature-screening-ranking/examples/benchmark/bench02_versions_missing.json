@@ -1,0 +1,172 @@
+{
+  "synthetic_example": true,
+  "notice": "SYNTHETIC benchmark case. All papers, authors, journals, DOIs and results are fictitious and must not be cited as scientific evidence. This is not an official organizer case.",
+  "case_id": "BENCH02-versions-missing",
+  "research_question": "In older adults with condition Q, does program P improve functional outcome F compared with usual care?",
+  "inclusion_criteria": [
+    "Older adults aged 65 years or older with condition Q",
+    "Cohort or randomized study of program P",
+    "Reports functional outcome F"
+  ],
+  "exclusion_criteria": [
+    "Children or adolescents",
+    "Protocol, comment, or editorial"
+  ],
+  "time_range": "2010-2024",
+  "k": 3,
+  "output_contract": {
+    "required": [
+      "case_id",
+      "results",
+      "status"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string"
+      },
+      "results": {
+        "type": "array"
+      },
+      "status": {
+        "type": "string"
+      }
+    }
+  },
+  "candidates": [
+    {
+      "record_id": "B2-01",
+      "title": "Program P in older adults with condition Q: a prospective cohort study",
+      "abstract": "We enrolled 610 older adults aged 65 years or older with condition Q. Program P was associated with improved functional outcome F at 12 months (mean difference 4.2 points; 95% CI 1.8-6.6).",
+      "authors": [
+        "Synthetic Author G"
+      ],
+      "year": 2022,
+      "journal": "Synthetic Journal of Aging Examples",
+      "doi": "10.9999/bench02.1",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B2-02",
+      "title": "Program P for functional outcome F in older adults with condition Q: long-term follow-up",
+      "abstract": "This follow-up report of the original cohort enrolled older adults aged 65 years or older with condition Q. Program P remained associated with functional outcome F at 24 months (mean difference 3.5 points; 95% CI 1.0-6.0).",
+      "authors": [
+        "Synthetic Author G"
+      ],
+      "year": 2023,
+      "journal": "Synthetic Journal of Aging Examples",
+      "doi": "10.9999/bench02.2",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B2-03a",
+      "title": "Preprint: Program P versus usual care in older adults with condition Q: a randomized trial",
+      "abstract": "We randomized 300 older adults aged 65 years or older with condition Q to program P or usual care. Functional outcome F improved by 5.1 points (95% CI 2.0-8.2).",
+      "authors": [
+        "Synthetic Author H"
+      ],
+      "year": 2021,
+      "journal": "Research Square",
+      "doi": "10.21203/rs.3.rs-000002/v1",
+      "publication_type": "preprint",
+      "source": "Research Square"
+    },
+    {
+      "record_id": "B2-03b",
+      "title": "Program P versus usual care in older adults with condition Q: a randomized trial",
+      "abstract": "We randomized 300 older adults aged 65 years or older with condition Q to program P or usual care. Functional outcome F improved by 5.1 points (95% CI 2.0-8.2; p=0.002).",
+      "authors": [
+        "Synthetic Author H"
+      ],
+      "year": 2022,
+      "journal": "Synthetic Journal of Aging Examples",
+      "doi": "10.9999/bench02.3",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B2-04",
+      "title": "Program P for functional outcome F in older adults with condition Q: a cohort study",
+      "abstract": "",
+      "authors": [
+        "Synthetic Author I"
+      ],
+      "year": null,
+      "journal": "Synthetic Journal of Aging Examples",
+      "doi": "10.9999/bench02.4",
+      "publication_type": "journal-article",
+      "source": "Scopus"
+    },
+    {
+      "record_id": "B2-05",
+      "title": "Program P for functional outcome F in older adults with condition Q: a pediatric cohort study",
+      "abstract": "Children and adolescents with condition Q received program P in a cohort study; functional outcome F improved.",
+      "authors": [
+        "Synthetic Author J"
+      ],
+      "year": 2020,
+      "journal": "Synthetic Journal of Child Examples",
+      "doi": "10.9999/bench02.5",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B2-06",
+      "title": "Program P for functional outcome F in older adults with condition Q: study protocol",
+      "abstract": "This study protocol describes a planned cohort study of program P in older adults with condition Q and will measure functional outcome F.",
+      "authors": [
+        "Synthetic Author K"
+      ],
+      "year": 2024,
+      "journal": "Synthetic Protocols",
+      "doi": "10.9999/bench02.6",
+      "publication_type": "protocol",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B2-07",
+      "title": "Program P for functional outcome F in older adults with condition Q: a cohort study",
+      "abstract": "Older adults aged 65 years or older with condition Q received program P in a cohort study; outcome G improved, but functional outcome F was not measured.",
+      "authors": [
+        "Synthetic Author L"
+      ],
+      "year": 2019,
+      "journal": "Synthetic Journal of Aging Examples",
+      "doi": "10.9999/bench02.7",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B2-08",
+      "title": "Program P for functional outcome F in older adults with condition Q: commentary",
+      "abstract": "This commentary discusses the potential role of program P for older adults with condition Q and calls for future studies of functional outcome F.",
+      "authors": [
+        "Synthetic Author M"
+      ],
+      "year": 2023,
+      "journal": "Synthetic Commentary",
+      "doi": "10.9999/bench02.8",
+      "publication_type": "comment",
+      "source": "PubMed"
+    }
+  ],
+  "gold": {
+    "record_labels": {
+      "B2-01": "core",
+      "B2-02": "background",
+      "B2-03a": "core",
+      "B2-03b": "core",
+      "B2-04": "pending",
+      "B2-05": "exclude",
+      "B2-06": "exclude",
+      "B2-07": "partial",
+      "B2-08": "exclude"
+    },
+    "key_records": [
+      "B2-01",
+      "B2-03b"
+    ],
+    "notes": "B2-02 is a follow-up report of the same cohort and should not be double-counted as an independent core study. B2-03a/b are preprint and published versions of one trial. B2-04 has missing abstract/year. B2-05 is pediatric, B2-06 is a protocol, B2-08 is commentary."
+  }
+}

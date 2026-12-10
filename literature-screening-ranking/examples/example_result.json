@@ -70,7 +70,7 @@
         "id": "S1",
         "type": "scope",
         "text": "2015-2024",
-        "essential": true,
+        "essential": false,
         "source_path": "time_range",
         "keywords": []
       }
@@ -96,6 +96,20 @@
     "top_k_boundary_expanded": false,
     "duplicate_clusters": 1,
     "records_merged": 2,
+    "auto_filled": 0,
+    "conflicts": 3,
+    "relevance_classes": {
+      "direct": 1,
+      "irrelevant": 1,
+      "indirect": 2,
+      "unclear": 1
+    },
+    "evidence_roles": {
+      "core_evidence": 1,
+      "none": 2,
+      "background": 1,
+      "method_reference": 1
+    },
     "coverage_complete": true
   },
   "k": 3,
@@ -116,8 +130,14 @@
       "sources": [
         "Second export"
       ],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "core",
       "label": "core",
+      "label_zh": "核心证据",
+      "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
       "matched_criteria": [
         "I1",
         "I2",
@@ -125,6 +145,7 @@
       ],
       "violated_criteria": [],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -150,7 +171,17 @@
       "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [
+        "doi_conflict",
+        "venue_conflict",
+        "version_conflict"
+      ],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "preprint_and_published",
+      "possible_related_clusters": [],
       "score": 92,
       "score_breakdown": {
         "tier": 45,
@@ -179,8 +210,7 @@
         }
       ],
       "rank": 1,
-      "tie_group": "T1",
-      "decision": "keep"
+      "tie_group": "T1"
     },
     {
       "cluster_id": "C005",
@@ -194,8 +224,14 @@
       "venue": "Journal of Synthetic Examples",
       "doi": "10.9999/syn.005",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "partial",
       "label": "partial",
+      "label_zh": "间接相关",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "method_reference",
       "matched_criteria": [
         "I1"
       ],
@@ -203,6 +239,7 @@
         "I3"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -220,7 +257,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 55,
       "score_breakdown": {
         "tier": 24,
@@ -241,8 +284,7 @@
         }
       ],
       "rank": 2,
-      "tie_group": "T2",
-      "decision": "keep"
+      "tie_group": "T2"
     },
     {
       "cluster_id": "C003",
@@ -256,8 +298,14 @@
       "venue": "Synthetic Reviews",
       "doi": "10.9999/syn.003",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "background",
       "label": "background",
+      "label_zh": "背景资料",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "background",
       "matched_criteria": [
         "I1",
         "I3"
@@ -266,6 +314,7 @@
         "E2"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "title",
@@ -291,7 +340,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 41,
       "score_breakdown": {
         "tier": 10,
@@ -312,8 +367,7 @@
         }
       ],
       "rank": 3,
-      "tie_group": "T3",
-      "decision": "keep"
+      "tie_group": "T3"
     }
   ],
   "top_k": [
@@ -333,8 +387,14 @@
       "sources": [
         "Second export"
       ],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "core",
       "label": "core",
+      "label_zh": "核心证据",
+      "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
       "matched_criteria": [
         "I1",
         "I2",
@@ -342,6 +402,7 @@
       ],
       "violated_criteria": [],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -367,7 +428,17 @@
       "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [
+        "doi_conflict",
+        "venue_conflict",
+        "version_conflict"
+      ],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "preprint_and_published",
+      "possible_related_clusters": [],
       "score": 92,
       "score_breakdown": {
         "tier": 45,
@@ -396,8 +467,7 @@
         }
       ],
       "rank": 1,
-      "tie_group": "T1",
-      "decision": "keep"
+      "tie_group": "T1"
     },
     {
       "cluster_id": "C005",
@@ -411,8 +481,14 @@
       "venue": "Journal of Synthetic Examples",
       "doi": "10.9999/syn.005",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "partial",
       "label": "partial",
+      "label_zh": "间接相关",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "method_reference",
       "matched_criteria": [
         "I1"
       ],
@@ -420,6 +496,7 @@
         "I3"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -437,7 +514,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 55,
       "score_breakdown": {
         "tier": 24,
@@ -458,8 +541,7 @@
         }
       ],
       "rank": 2,
-      "tie_group": "T2",
-      "decision": "keep"
+      "tie_group": "T2"
     },
     {
       "cluster_id": "C003",
@@ -473,8 +555,14 @@
       "venue": "Synthetic Reviews",
       "doi": "10.9999/syn.003",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "background",
       "label": "background",
+      "label_zh": "背景资料",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "background",
       "matched_criteria": [
         "I1",
         "I3"
@@ -483,6 +571,7 @@
         "E2"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "title",
@@ -508,7 +597,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 41,
       "score_breakdown": {
         "tier": 10,
@@ -529,8 +624,7 @@
         }
       ],
       "rank": 3,
-      "tie_group": "T3",
-      "decision": "keep"
+      "tie_group": "T3"
     }
   ],
   "top_k_results": [
@@ -550,8 +644,14 @@
       "sources": [
         "Second export"
       ],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "core",
       "label": "core",
+      "label_zh": "核心证据",
+      "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
       "matched_criteria": [
         "I1",
         "I2",
@@ -559,6 +659,7 @@
       ],
       "violated_criteria": [],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -584,7 +685,17 @@
       "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [
+        "doi_conflict",
+        "venue_conflict",
+        "version_conflict"
+      ],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "preprint_and_published",
+      "possible_related_clusters": [],
       "score": 92,
       "score_breakdown": {
         "tier": 45,
@@ -613,8 +724,7 @@
         }
       ],
       "rank": 1,
-      "tie_group": "T1",
-      "decision": "keep"
+      "tie_group": "T1"
     },
     {
       "cluster_id": "C005",
@@ -628,8 +738,14 @@
       "venue": "Journal of Synthetic Examples",
       "doi": "10.9999/syn.005",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "partial",
       "label": "partial",
+      "label_zh": "间接相关",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "method_reference",
       "matched_criteria": [
         "I1"
       ],
@@ -637,6 +753,7 @@
         "I3"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -654,7 +771,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 55,
       "score_breakdown": {
         "tier": 24,
@@ -675,8 +798,7 @@
         }
       ],
       "rank": 2,
-      "tie_group": "T2",
-      "decision": "keep"
+      "tie_group": "T2"
     },
     {
       "cluster_id": "C003",
@@ -690,8 +812,14 @@
       "venue": "Synthetic Reviews",
       "doi": "10.9999/syn.003",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "background",
       "label": "background",
+      "label_zh": "背景资料",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "background",
       "matched_criteria": [
         "I1",
         "I3"
@@ -700,6 +828,7 @@
         "E2"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "title",
@@ -725,7 +854,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 41,
       "score_breakdown": {
         "tier": 10,
@@ -746,8 +881,7 @@
         }
       ],
       "rank": 3,
-      "tie_group": "T3",
-      "decision": "keep"
+      "tie_group": "T3"
     }
   ],
   "top_k_expanded": [
@@ -767,8 +901,14 @@
       "sources": [
         "Second export"
       ],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "core",
       "label": "core",
+      "label_zh": "核心证据",
+      "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
       "matched_criteria": [
         "I1",
         "I2",
@@ -776,6 +916,7 @@
       ],
       "violated_criteria": [],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -801,7 +942,17 @@
       "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [
+        "doi_conflict",
+        "venue_conflict",
+        "version_conflict"
+      ],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "preprint_and_published",
+      "possible_related_clusters": [],
       "score": 92,
       "score_breakdown": {
         "tier": 45,
@@ -830,8 +981,7 @@
         }
       ],
       "rank": 1,
-      "tie_group": "T1",
-      "decision": "keep"
+      "tie_group": "T1"
     },
     {
       "cluster_id": "C005",
@@ -845,8 +995,14 @@
       "venue": "Journal of Synthetic Examples",
       "doi": "10.9999/syn.005",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "partial",
       "label": "partial",
+      "label_zh": "间接相关",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "method_reference",
       "matched_criteria": [
         "I1"
       ],
@@ -854,6 +1010,7 @@
         "I3"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -871,7 +1028,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 55,
       "score_breakdown": {
         "tier": 24,
@@ -892,8 +1055,7 @@
         }
       ],
       "rank": 2,
-      "tie_group": "T2",
-      "decision": "keep"
+      "tie_group": "T2"
     },
     {
       "cluster_id": "C003",
@@ -907,8 +1069,14 @@
       "venue": "Synthetic Reviews",
       "doi": "10.9999/syn.003",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "background",
       "label": "background",
+      "label_zh": "背景资料",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "background",
       "matched_criteria": [
         "I1",
         "I3"
@@ -917,6 +1085,7 @@
         "E2"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "title",
@@ -942,7 +1111,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 41,
       "score_breakdown": {
         "tier": 10,
@@ -963,8 +1138,7 @@
         }
       ],
       "rank": 3,
-      "tie_group": "T3",
-      "decision": "keep"
+      "tie_group": "T3"
     }
   ],
   "review_queue": [
@@ -980,8 +1154,14 @@
       "venue": "Synthetic Reviews",
       "doi": "10.9999/syn.003",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "background",
       "label": "background",
+      "label_zh": "背景资料",
+      "decision": "review",
+      "relevance_class": "indirect",
+      "evidence_role": "background",
       "matched_criteria": [
         "I1",
         "I3"
@@ -990,6 +1170,7 @@
         "E2"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "title",
@@ -1015,7 +1196,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 41,
       "score_breakdown": {
         "tier": 10,
@@ -1035,7 +1222,6 @@
           "path": "candidates[4]"
         }
       ],
-      "decision": "review",
       "review_reasons": [
         "violated criteria on a retained record"
       ]
@@ -1052,13 +1238,20 @@
       "venue": "Journal of Synthetic Examples",
       "doi": "10.9999/syn.004",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "pending",
       "label": "pending",
+      "label_zh": "待定",
+      "decision": "review",
+      "relevance_class": "unclear",
+      "evidence_role": "none",
       "matched_criteria": [],
       "violated_criteria": [],
       "unknown_criteria": [
         "I2"
       ],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "title",
@@ -1076,7 +1269,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 20,
       "score_breakdown": {
         "tier": 0,
@@ -1098,7 +1297,6 @@
           "path": "candidates[5]"
         }
       ],
-      "decision": "review",
       "provisional_label": "pending",
       "review_reasons": [
         "label pending",
@@ -1120,8 +1318,14 @@
       "venue": "Journal of Synthetic Examples",
       "doi": "10.9999/syn.005",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "partial",
       "label": "partial",
+      "label_zh": "间接相关",
+      "decision": "review",
+      "relevance_class": "indirect",
+      "evidence_role": "method_reference",
       "matched_criteria": [
         "I1"
       ],
@@ -1129,6 +1333,7 @@
         "I3"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -1146,7 +1351,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 55,
       "score_breakdown": {
         "tier": 24,
@@ -1166,7 +1377,6 @@
           "path": "candidates[6]"
         }
       ],
-      "decision": "review",
       "review_reasons": [
         "violated criteria on a retained record"
       ]
@@ -1185,13 +1395,20 @@
       "venue": "Journal of Synthetic Animal Models",
       "doi": "10.9999/syn.002",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "exclude",
       "label": "exclude",
+      "label_zh": "排除",
+      "decision": "exclude",
+      "relevance_class": "irrelevant",
+      "evidence_role": "none",
       "matched_criteria": [],
       "violated_criteria": [
         "E1"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "title",
@@ -1217,7 +1434,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 19,
       "score_breakdown": {
         "tier": 0,
@@ -1237,7 +1460,6 @@
           "path": "candidates[3]"
         }
       ],
-      "decision": "exclude",
       "exclusion_reasons": [
         "Keyword trap: correct intervention and outcome terms, but the object is a mouse model, not adults; explicit exclusion E1.",
         "violated: E1"
@@ -1264,10 +1486,15 @@
       "is_canonical": false,
       "relevance_label": "core",
       "label": "core",
+      "label_zh": "核心证据",
       "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
       "duplicate_of": "SYN-001-EXPORT2",
       "version_status": "published",
-      "missing_fields": []
+      "missing_fields": [],
+      "pmid": "",
+      "trial_ids": []
     },
     {
       "record_id": "SYN-001-PREPRINT",
@@ -1287,10 +1514,15 @@
       "is_canonical": false,
       "relevance_label": "core",
       "label": "core",
+      "label_zh": "核心证据",
       "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
       "duplicate_of": "SYN-001-EXPORT2",
       "version_status": "preprint",
-      "missing_fields": []
+      "missing_fields": [],
+      "pmid": "",
+      "trial_ids": []
     },
     {
       "record_id": "SYN-001-EXPORT2",
@@ -1310,10 +1542,15 @@
       "is_canonical": true,
       "relevance_label": "core",
       "label": "core",
+      "label_zh": "核心证据",
       "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
       "duplicate_of": null,
       "version_status": "published",
-      "missing_fields": []
+      "missing_fields": [],
+      "pmid": "",
+      "trial_ids": []
     },
     {
       "record_id": "SYN-002",
@@ -1333,10 +1570,15 @@
       "is_canonical": true,
       "relevance_label": "exclude",
       "label": "exclude",
+      "label_zh": "排除",
       "decision": "exclude",
+      "relevance_class": "irrelevant",
+      "evidence_role": "none",
       "duplicate_of": null,
       "version_status": "published",
-      "missing_fields": []
+      "missing_fields": [],
+      "pmid": "",
+      "trial_ids": []
     },
     {
       "record_id": "SYN-003",
@@ -1356,10 +1598,15 @@
       "is_canonical": true,
       "relevance_label": "background",
       "label": "background",
+      "label_zh": "背景资料",
       "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "background",
       "duplicate_of": null,
       "version_status": "published",
-      "missing_fields": []
+      "missing_fields": [],
+      "pmid": "",
+      "trial_ids": []
     },
     {
       "record_id": "SYN-004",
@@ -1379,12 +1626,17 @@
       "is_canonical": true,
       "relevance_label": "pending",
       "label": "pending",
+      "label_zh": "待定",
       "decision": "review",
+      "relevance_class": "unclear",
+      "evidence_role": "none",
       "duplicate_of": null,
       "version_status": "published",
       "missing_fields": [
         "abstract"
-      ]
+      ],
+      "pmid": "",
+      "trial_ids": []
     },
     {
       "record_id": "SYN-005",
@@ -1404,10 +1656,15 @@
       "is_canonical": true,
       "relevance_label": "partial",
       "label": "partial",
+      "label_zh": "间接相关",
       "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "method_reference",
       "duplicate_of": null,
       "version_status": "published",
-      "missing_fields": []
+      "missing_fields": [],
+      "pmid": "",
+      "trial_ids": []
     }
   ],
   "duplicate_clusters": [
@@ -1431,7 +1688,10 @@
       "doi_list": [
         "10.1101/2022.01.01.22200001",
         "10.9999/syn.001"
-      ]
+      ],
+      "pmids": [],
+      "trial_ids": [],
+      "possible_related_clusters": []
     }
   ],
   "evidence_log": [
@@ -1439,6 +1699,8 @@
       "cluster_id": "C001",
       "paper_id": "SYN-001-EXPORT2",
       "label": "core",
+      "relevance_class": "direct",
+      "decision": "keep",
       "evidence": [
         {
           "field": "abstract",
@@ -1462,6 +1724,8 @@
       "cluster_id": "C005",
       "paper_id": "SYN-005",
       "label": "partial",
+      "relevance_class": "indirect",
+      "decision": "keep",
       "evidence": [
         {
           "field": "abstract",
@@ -1477,6 +1741,8 @@
       "cluster_id": "C003",
       "paper_id": "SYN-003",
       "label": "background",
+      "relevance_class": "indirect",
+      "decision": "keep",
       "evidence": [
         {
           "field": "title",
@@ -1500,6 +1766,8 @@
       "cluster_id": "C003",
       "paper_id": "SYN-003",
       "label": "background",
+      "relevance_class": "indirect",
+      "decision": "review",
       "evidence": [
         {
           "field": "title",
@@ -1523,6 +1791,8 @@
       "cluster_id": "C004",
       "paper_id": "SYN-004",
       "label": "pending",
+      "relevance_class": "unclear",
+      "decision": "review",
       "evidence": [
         {
           "field": "title",
@@ -1538,6 +1808,8 @@
       "cluster_id": "C005",
       "paper_id": "SYN-005",
       "label": "partial",
+      "relevance_class": "indirect",
+      "decision": "review",
       "evidence": [
         {
           "field": "abstract",
@@ -1553,6 +1825,8 @@
       "cluster_id": "C002",
       "paper_id": "SYN-002",
       "label": "exclude",
+      "relevance_class": "irrelevant",
+      "decision": "exclude",
       "evidence": [
         {
           "field": "title",
@@ -1579,9 +1853,63 @@
     "C004 missing abstract"
   ],
   "warnings": [],
+  "auto_filled": [],
+  "taxonomy": {
+    "version": "2.0.0",
+    "labels": {
+      "core": {
+        "zh": "核心证据",
+        "decision": "keep",
+        "relevance_class": "direct",
+        "evidence_role": "core_evidence",
+        "ranked": true,
+        "tier": 0
+      },
+      "direct": {
+        "zh": "直接相关",
+        "decision": "keep",
+        "relevance_class": "direct",
+        "evidence_role": "core_evidence",
+        "ranked": true,
+        "tier": 1
+      },
+      "partial": {
+        "zh": "间接相关",
+        "decision": "keep",
+        "relevance_class": "indirect",
+        "evidence_role": "method_reference",
+        "ranked": true,
+        "tier": 2
+      },
+      "background": {
+        "zh": "背景资料",
+        "decision": "keep",
+        "relevance_class": "indirect",
+        "evidence_role": "background",
+        "ranked": true,
+        "tier": 3
+      },
+      "pending": {
+        "zh": "待定",
+        "decision": "review",
+        "relevance_class": "unclear",
+        "evidence_role": "none",
+        "ranked": false,
+        "tier": 4
+      },
+      "exclude": {
+        "zh": "排除",
+        "decision": "exclude",
+        "relevance_class": "irrelevant",
+        "evidence_role": "none",
+        "ranked": false,
+        "tier": 5
+      }
+    }
+  },
   "method": {
     "name": "evidence-grounded-screening",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "pipeline": [
       "prepare",
       "judge",
@@ -1589,6 +1917,7 @@
       "check"
     ],
     "weights": {
+      "active_profile": "balanced",
       "tier": {
         "core": 45,
         "direct": 38,
@@ -1616,7 +1945,8 @@
       "recency": {
         "inside": 6,
         "unknown": 2,
-        "outside": 0
+        "outside": 0,
+        "no_range": 6
       },
       "completeness_cap": 5
     },
@@ -1635,17 +1965,456 @@
       "one decision per study cluster",
       "missing abstract -> pending unless title clearly fails",
       "explicit exclusion outranks vague inclusion",
-      "keyword-trap checks are mandatory"
+      "keyword-trap checks are mandatory",
+      "auto-filled judgments are provisional and force status=partial"
     ],
     "generated_by": "weekly-skill/scripts/screen.py"
   },
-  "generated_at": "2026-12-10T02:57:42Z",
+  "generated_at": "2026-12-10T05:58:51Z",
+  "conflicts": [
+    {
+      "type": "venue_conflict",
+      "severity": "low",
+      "detail": "multiple venues in one cluster: Journal of Synthetic Examples, medRxiv",
+      "review_question": "Is this a preprint/published version or two different papers with the same title?",
+      "cluster_id": "C001"
+    },
+    {
+      "type": "doi_conflict",
+      "severity": "low",
+      "detail": "multiple DOIs in one cluster: 10.1101/2022.01.01.22200001, 10.9999/syn.001",
+      "review_question": "Confirm the DOI mapping and prefer the published DOI as canonical.",
+      "cluster_id": "C001"
+    },
+    {
+      "type": "version_conflict",
+      "severity": "info",
+      "detail": "preprint and published version are merged",
+      "review_question": "Use the published version as canonical; check whether population/outcome changed.",
+      "cluster_id": "C001"
+    }
+  ],
   "output_contract": {
     "case_id": "string",
     "status": "string",
     "results": "ranked list",
     "evidence": "list of evidence records"
   },
+  "contract_view": {
+    "case_id": "EXAMPLE-synthetic-001",
+    "status": "ok",
+    "results": [
+      {
+        "cluster_id": "C001",
+        "paper_id": "SYN-001-EXPORT2",
+        "id": "SYN-001-EXPORT2",
+        "record_ids": [
+          "SYN-001",
+          "SYN-001-PREPRINT",
+          "SYN-001-EXPORT2"
+        ],
+        "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+        "year": 2023,
+        "venue": "Journal of Synthetic Examples",
+        "doi": "10.9999/syn.001",
+        "sources": [
+          "Second export"
+        ],
+        "pmids": [],
+        "trial_ids": [],
+        "relevance_label": "core",
+        "label": "core",
+        "label_zh": "核心证据",
+        "decision": "keep",
+        "relevance_class": "direct",
+        "evidence_role": "core_evidence",
+        "matched_criteria": [
+          "I1",
+          "I2",
+          "I3"
+        ],
+        "violated_criteria": [],
+        "unknown_criteria": [],
+        "criterion_status": {},
+        "evidence": [
+          {
+            "field": "abstract",
+            "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+            "record_id": "SYN-001-EXPORT2",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          },
+          {
+            "field": "abstract",
+            "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+            "record_id": "SYN-001-EXPORT2",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ],
+        "reason": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+        "rationale": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+        "confidence": 0.95,
+        "needs_human": false,
+        "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
+        "related_report": null,
+        "conflict_note": null,
+        "conflict_flags": [
+          "doi_conflict",
+          "venue_conflict",
+          "version_conflict"
+        ],
+        "review_questions": [],
+        "provisional": false,
+        "auto_generated": false,
+        "auto_degraded": false,
+        "version_status": "preprint_and_published",
+        "possible_related_clusters": [],
+        "score": 92,
+        "score_breakdown": {
+          "tier": 45,
+          "criteria": 12,
+          "evidence": 12,
+          "design": 12,
+          "recency": 6,
+          "completeness": 5
+        },
+        "evidence_strength": "effect",
+        "design_fit": "match",
+        "within_time_range": true,
+        "missing_fields": [],
+        "provenance": [
+          {
+            "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+            "path": "candidates[0]"
+          },
+          {
+            "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+            "path": "candidates[1]"
+          },
+          {
+            "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+            "path": "candidates[2]"
+          }
+        ],
+        "rank": 1,
+        "tie_group": "T1"
+      },
+      {
+        "cluster_id": "C005",
+        "paper_id": "SYN-005",
+        "id": "SYN-005",
+        "record_ids": [
+          "SYN-005"
+        ],
+        "title": "Intervention X and a different outcome W in adults with condition Z",
+        "year": 2018,
+        "venue": "Journal of Synthetic Examples",
+        "doi": "10.9999/syn.005",
+        "sources": [],
+        "pmids": [],
+        "trial_ids": [],
+        "relevance_label": "partial",
+        "label": "partial",
+        "label_zh": "间接相关",
+        "decision": "keep",
+        "relevance_class": "indirect",
+        "evidence_role": "method_reference",
+        "matched_criteria": [
+          "I1"
+        ],
+        "violated_criteria": [
+          "I3"
+        ],
+        "unknown_criteria": [],
+        "criterion_status": {},
+        "evidence": [
+          {
+            "field": "abstract",
+            "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+            "record_id": "SYN-005",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ],
+        "reason": "Right population and intervention, but outcome Y was not measured; indirect only.",
+        "rationale": "Right population and intervention, but outcome Y was not measured; indirect only.",
+        "confidence": 0.75,
+        "needs_human": false,
+        "duplicate_note": "",
+        "related_report": null,
+        "conflict_note": null,
+        "conflict_flags": [],
+        "review_questions": [],
+        "provisional": false,
+        "auto_generated": false,
+        "auto_degraded": false,
+        "version_status": "published",
+        "possible_related_clusters": [],
+        "score": 55,
+        "score_breakdown": {
+          "tier": 24,
+          "criteria": 4,
+          "evidence": 8,
+          "design": 8,
+          "recency": 6,
+          "completeness": 5
+        },
+        "evidence_strength": "method",
+        "design_fit": "acceptable",
+        "within_time_range": true,
+        "missing_fields": [],
+        "provenance": [
+          {
+            "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+            "path": "candidates[6]"
+          }
+        ],
+        "rank": 2,
+        "tie_group": "T2"
+      },
+      {
+        "cluster_id": "C003",
+        "paper_id": "SYN-003",
+        "id": "SYN-003",
+        "record_ids": [
+          "SYN-003"
+        ],
+        "title": "Intervention X for condition Z: a systematic review and meta-analysis",
+        "year": 2020,
+        "venue": "Synthetic Reviews",
+        "doi": "10.9999/syn.003",
+        "sources": [],
+        "pmids": [],
+        "trial_ids": [],
+        "relevance_label": "background",
+        "label": "background",
+        "label_zh": "背景资料",
+        "decision": "keep",
+        "relevance_class": "indirect",
+        "evidence_role": "background",
+        "matched_criteria": [
+          "I1",
+          "I3"
+        ],
+        "violated_criteria": [
+          "E2"
+        ],
+        "unknown_criteria": [],
+        "criterion_status": {},
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "a systematic review and meta-analysis",
+            "record_id": "SYN-003",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          },
+          {
+            "field": "abstract",
+            "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+            "record_id": "SYN-003",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ],
+        "reason": "Review of the right question is useful background but is not a primary randomized study (E2).",
+        "rationale": "Review of the right question is useful background but is not a primary randomized study (E2).",
+        "confidence": 0.8,
+        "needs_human": false,
+        "duplicate_note": "",
+        "related_report": null,
+        "conflict_note": null,
+        "conflict_flags": [],
+        "review_questions": [],
+        "provisional": false,
+        "auto_generated": false,
+        "auto_degraded": false,
+        "version_status": "published",
+        "possible_related_clusters": [],
+        "score": 41,
+        "score_breakdown": {
+          "tier": 10,
+          "criteria": 8,
+          "evidence": 8,
+          "design": 4,
+          "recency": 6,
+          "completeness": 5
+        },
+        "evidence_strength": "method",
+        "design_fit": "weaker",
+        "within_time_range": true,
+        "missing_fields": [],
+        "provenance": [
+          {
+            "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+            "path": "candidates[4]"
+          }
+        ],
+        "rank": 3,
+        "tie_group": "T3"
+      }
+    ],
+    "evidence": [
+      {
+        "cluster_id": "C001",
+        "paper_id": "SYN-001-EXPORT2",
+        "label": "core",
+        "relevance_class": "direct",
+        "decision": "keep",
+        "evidence": [
+          {
+            "field": "abstract",
+            "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+            "record_id": "SYN-001-EXPORT2",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          },
+          {
+            "field": "abstract",
+            "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+            "record_id": "SYN-001-EXPORT2",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ]
+      },
+      {
+        "cluster_id": "C005",
+        "paper_id": "SYN-005",
+        "label": "partial",
+        "relevance_class": "indirect",
+        "decision": "keep",
+        "evidence": [
+          {
+            "field": "abstract",
+            "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+            "record_id": "SYN-005",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ]
+      },
+      {
+        "cluster_id": "C003",
+        "paper_id": "SYN-003",
+        "label": "background",
+        "relevance_class": "indirect",
+        "decision": "keep",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "a systematic review and meta-analysis",
+            "record_id": "SYN-003",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          },
+          {
+            "field": "abstract",
+            "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+            "record_id": "SYN-003",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ]
+      },
+      {
+        "cluster_id": "C003",
+        "paper_id": "SYN-003",
+        "label": "background",
+        "relevance_class": "indirect",
+        "decision": "review",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "a systematic review and meta-analysis",
+            "record_id": "SYN-003",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          },
+          {
+            "field": "abstract",
+            "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+            "record_id": "SYN-003",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ]
+      },
+      {
+        "cluster_id": "C004",
+        "paper_id": "SYN-004",
+        "label": "pending",
+        "relevance_class": "unclear",
+        "decision": "review",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+            "record_id": "SYN-004",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ]
+      },
+      {
+        "cluster_id": "C005",
+        "paper_id": "SYN-005",
+        "label": "partial",
+        "relevance_class": "indirect",
+        "decision": "review",
+        "evidence": [
+          {
+            "field": "abstract",
+            "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+            "record_id": "SYN-005",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ]
+      },
+      {
+        "cluster_id": "C002",
+        "paper_id": "SYN-002",
+        "label": "exclude",
+        "relevance_class": "irrelevant",
+        "decision": "exclude",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Intervention X for outcome Y in a mouse model of condition Z",
+            "record_id": "SYN-002",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          },
+          {
+            "field": "abstract",
+            "quote": "Mice with condition Z received intervention X.",
+            "record_id": "SYN-002",
+            "verified": true,
+            "match": "exact",
+            "locator": null
+          }
+        ]
+      }
+    ]
+  },
+  "output_contract_resolved": true,
   "results": [
     {
       "cluster_id": "C001",
@@ -1663,8 +2432,14 @@
       "sources": [
         "Second export"
       ],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "core",
       "label": "core",
+      "label_zh": "核心证据",
+      "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
       "matched_criteria": [
         "I1",
         "I2",
@@ -1672,6 +2447,7 @@
       ],
       "violated_criteria": [],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -1697,7 +2473,17 @@
       "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [
+        "doi_conflict",
+        "venue_conflict",
+        "version_conflict"
+      ],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "preprint_and_published",
+      "possible_related_clusters": [],
       "score": 92,
       "score_breakdown": {
         "tier": 45,
@@ -1726,8 +2512,7 @@
         }
       ],
       "rank": 1,
-      "tie_group": "T1",
-      "decision": "keep"
+      "tie_group": "T1"
     },
     {
       "cluster_id": "C005",
@@ -1741,8 +2526,14 @@
       "venue": "Journal of Synthetic Examples",
       "doi": "10.9999/syn.005",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "partial",
       "label": "partial",
+      "label_zh": "间接相关",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "method_reference",
       "matched_criteria": [
         "I1"
       ],
@@ -1750,6 +2541,7 @@
         "I3"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "abstract",
@@ -1767,7 +2559,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 55,
       "score_breakdown": {
         "tier": 24,
@@ -1788,8 +2586,7 @@
         }
       ],
       "rank": 2,
-      "tie_group": "T2",
-      "decision": "keep"
+      "tie_group": "T2"
     },
     {
       "cluster_id": "C003",
@@ -1803,8 +2600,14 @@
       "venue": "Synthetic Reviews",
       "doi": "10.9999/syn.003",
       "sources": [],
+      "pmids": [],
+      "trial_ids": [],
       "relevance_label": "background",
       "label": "background",
+      "label_zh": "背景资料",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "background",
       "matched_criteria": [
         "I1",
         "I3"
@@ -1813,6 +2616,7 @@
         "E2"
       ],
       "unknown_criteria": [],
+      "criterion_status": {},
       "evidence": [
         {
           "field": "title",
@@ -1838,7 +2642,13 @@
       "duplicate_note": "",
       "related_report": null,
       "conflict_note": null,
+      "conflict_flags": [],
+      "review_questions": [],
+      "provisional": false,
+      "auto_generated": false,
+      "auto_degraded": false,
       "version_status": "published",
+      "possible_related_clusters": [],
       "score": 41,
       "score_breakdown": {
         "tier": 10,
@@ -1859,8 +2669,7 @@
         }
       ],
       "rank": 3,
-      "tie_group": "T3",
-      "decision": "keep"
+      "tie_group": "T3"
     }
   ],
   "evidence": [
@@ -1868,6 +2677,8 @@
       "cluster_id": "C001",
       "paper_id": "SYN-001-EXPORT2",
       "label": "core",
+      "relevance_class": "direct",
+      "decision": "keep",
       "evidence": [
         {
           "field": "abstract",
@@ -1891,6 +2702,8 @@
       "cluster_id": "C005",
       "paper_id": "SYN-005",
       "label": "partial",
+      "relevance_class": "indirect",
+      "decision": "keep",
       "evidence": [
         {
           "field": "abstract",
@@ -1906,6 +2719,8 @@
       "cluster_id": "C003",
       "paper_id": "SYN-003",
       "label": "background",
+      "relevance_class": "indirect",
+      "decision": "keep",
       "evidence": [
         {
           "field": "title",
@@ -1929,6 +2744,8 @@
       "cluster_id": "C003",
       "paper_id": "SYN-003",
       "label": "background",
+      "relevance_class": "indirect",
+      "decision": "review",
       "evidence": [
         {
           "field": "title",
@@ -1952,6 +2769,8 @@
       "cluster_id": "C004",
       "paper_id": "SYN-004",
       "label": "pending",
+      "relevance_class": "unclear",
+      "decision": "review",
       "evidence": [
         {
           "field": "title",
@@ -1967,6 +2786,8 @@
       "cluster_id": "C005",
       "paper_id": "SYN-005",
       "label": "partial",
+      "relevance_class": "indirect",
+      "decision": "review",
       "evidence": [
         {
           "field": "abstract",
@@ -1982,6 +2803,8 @@
       "cluster_id": "C002",
       "paper_id": "SYN-002",
       "label": "exclude",
+      "relevance_class": "irrelevant",
+      "decision": "exclude",
       "evidence": [
         {
           "field": "title",

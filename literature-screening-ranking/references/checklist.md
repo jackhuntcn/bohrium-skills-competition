@@ -42,3 +42,25 @@ Run `python3 scripts/screen.py check --case /input/case.json --result
 - [ ] `uncertainties`, `warnings`, `method`, and provenance are present.
 - [ ] `result.json` is valid JSON and parses without trailing text.
 - [ ] A human can re-run the same inputs and obtain the same order.
+
+## v2.0 additions
+
+- [ ] `taxonomy`, `decision`, `relevance_class`, `evidence_role` and `label_zh`
+      are present on every decided record.
+- [ ] `conflicts` is a list; material conflicts have a `review_question` and the
+      affected ranked item has `needs_human: true`.
+- [ ] Auto-filled/provisional judgments are listed in `auto_filled` and the
+      result status is `partial`, not `ok`.
+- [ ] `contract_view` exists and mirrors the case's `output_contract` (including
+      nested arrays/objects); required fields are non-null.
+- [ ] `top_k` has exactly k items; `top_k_expanded` is reported separately.
+- [ ] If PDFs were used, each record has a real file/page locator and
+      `full_text`; extraction failures are `pending` with a warning.
+- [ ] `duplicate_clusters` accounts for DOI/PMID/trial ID, version prefixes,
+      preprint/published pairs and duplicate exports; same-title different
+      studies are flagged, not silently merged.
+- [ ] The synthetic benchmark (`python3 scripts/evaluate.py`) still runs and its
+      markdown/json are regenerated; never label its numbers as official.
+- [ ] `python3 scripts/screen.py selftest` passes.
+- [ ] `python3 scripts/screen.py check` / `finalize` passes on the final
+      `result.json`.

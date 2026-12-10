@@ -1,63 +1,69 @@
-# screen.py
+# Scripts (v2.0.0)
 
-Version 1.0.0. Python 3.8+ standard library only. No network access, no
-third-party packages, no model calls. Source: authored for this skill; the
-algorithm and weights are documented in `../SKILL.md` and
-`../references/rubric.md`.
+Python 3.8+ standard library only. No network, no model keys, no third-party
+packages. Optional PDF ingestion calls preinstalled `pdftotext`, `pdftoppm` and
+`tesseract` when available.
 
-## Install / path
+## Files
 
-The script is plain Python; copy it with the skill directory. At evaluation time
-the skill is expected at `/skills/weekly-skill`, so the canonical path is:
+- `screen.py` — main engine: `prepare`, `assemble`, `run`, `check`, `finalize`,
+  `selftest`.
+- `auto_judge.py` — conservative provisional fallback judgments.
+- `contract_adapter.py` — nested `output_contract` mapping and validation.
+- `conflicts.py` — automatic conflict detection and label consistency.
+- `pdf_ingest.py` — optional PDF/OCR ingestion with page locators.
+- `evaluate.py` — synthetic benchmark, title-keyword baseline, ablations.
+- `skill_config.py` — loads `../config/weights.json` and `taxonomy.json`.
+
+## Canonical invocation
 
 ```bash
-python3 /skills/weekly-skill/scripts/screen.py --help
+python3 /skills/weekly-skill/scripts/screen.py run \
+  --case /input/case.json --input-dir /input \
+  --workdir /app/work --out /app/output/result.json \
+  --report /app/output/report.md --pdf auto
 ```
 
-If the skill is mounted elsewhere, use the absolute path to this file. No
-`pip install` is required.
+### run
 
-## Commands
+One command: prepare (JSON/JSONL/CSV/TSV references, optional PDFs), write
+worklist/judgment-sheet/JSON+CSV templates/compact worklist, load an existing
+`judgments.json` if present, auto-fill missing clusters conservatively, assemble
+and rank, honor the output contract, write `result.json`/`report.md`, and run the
+self-check. Auto-filled judgments are marked `provisional`, listed in
+`auto_filled`, and force `status: partial`. `--no-auto` keeps missing judgments
+as `pending`.
 
 ### prepare
 
 ```bash
-python3 screen.py prepare \
-  --case /input/case.json \
-  --input-dir /input \
-  --workdir /app/work
+python3 screen.py prepare --case /input/case.json --input-dir /input \
+  --workdir /app/work --pdf auto
 ```
 
-Reads the case JSON and any referenced/adjacent JSON, JSONL, CSV, or TSV
-exports. Normalizes bibliographic aliases, assigns stable record IDs, clusters
-duplicates and preprint/published versions, extracts criteria and the research
-question, emits a worklist, a human-readable summary, and a judgments template.
-
-Outputs under `--workdir`:
-- `worklist.json` — clusters, all records, criteria, output_contract, k, warnings;
-- `judgments_template.json` — one row per cluster to fill in;
-- `worklist.md` — compact human view.
+Outputs: `worklist.json`, `worklist_compact.json`, `worklist.md`,
+`judgment_sheet.md`, `judgments_template.json`, `judgments_template.csv`.
+`--extra FILE` reads additional JSON/JSONL/CSV/TSV records. `--pdf auto|on|off`
+controls PDF ingestion: `auto` ingests PDFs only when no JSON records are found.
 
 ### assemble
 
 ```bash
-python3 screen.py assemble \
-  --case /input/case.json \
-  --worklist /app/work/worklist.json \
-  --judgments /app/work/judgments.json \
-  --out /app/output/result.json \
-  --report /app/output/report.md
+python3 screen.py assemble --case /input/case.json \
+  --worklist /app/work/worklist.json --judgments /app/work/judgments.json \
+  --out /app/output/result.json --report /app/output/report.md
 ```
 
-Verifies every evidence quote against supplied title/abstract text, drops
-unverifiable quotes with a warning, computes the documented score, ranks with
-deterministic tie-breakers, enforces full record coverage, and writes
-`result.json`. Missing judgments become `pending`, never a guessed label.
-`--k N` overrides the case's k.
+Verifies every evidence quote against supplied title/abstract/full text, drops
+unverifiable quotes with a warning, computes transparent scores, ranks with
+deterministic tie-breakers, enforces full record coverage, detects conflicts,
+and writes `result.json` with a nested `contract_view`. Missing judgments are
+auto-filled unless `--strict-missing` is passed. `--k N` overrides the case k;
+`--profile balanced|evidence_first|conservative_review` selects weights.
 
-The judgments file is either a list or an object with a `judgments` list. Each
-item needs `cluster_id` and `label`; the other fields are strongly recommended
-(see `../references/output-schema.md` and the template).
+Judgments can be JSON (list or `{"judgments": [...]}`) or CSV. Each item needs
+`cluster_id` and `label`; see `judgments_template.csv` and
+`../references/output-schema.md`.
 
 ### check
 
@@ -66,10 +72,21 @@ python3 screen.py check --case /input/case.json --input-dir /input \
   --result /app/output/result.json
 ```
 
-Reads only; prints `PASS`/`FAIL` with concrete problems: coverage mismatch,
-rank sequence/score order, non-ranked labels in the ranking, unverified
-evidence, missing reasons, missing output_contract fields, absent method block.
-Exit code 1 on failure.
+Read-only. Prints `PASS`/`FAIL` with coverage, rank/score order, taxonomy fields,
+evidence verification, decision reasons, conflicts, contract view, auto-fill
+status and method block. Exit code 1 on failure.
+
+### finalize
+
+```bash
+python3 screen.py finalize --case /input/case.json \
+  --result /app/output/result.json --input-dir /input
+```
+
+Repairs a partial or hand-written result: fills `case_id`, scope, summary, k,
+top-k, taxonomy, method, conflicts, candidate audit, and pending review items;
+re-applies the contract view; runs `check`. It cannot invent semantic labels and
+marks reconstructed items provisional/partial.
 
 ### selftest
 
@@ -77,28 +94,42 @@ Exit code 1 on failure.
 python3 screen.py selftest
 ```
 
-Rebuilds the bundled synthetic example, asserts 7 records -> 5 clusters, checks
-that the core RCT ranks first, the keyword-trap record is excluded, the
-missing-abstract record is pending, the empty case returns `empty`, and an
-all-tie case gets unique ranks plus top-k boundary expansion. Also writes
+Rebuilds the synthetic example and asserts: 7 records -> 5 clusters; preprint +
+published + duplicate export merge; core RCT first; keyword-trap excluded;
+missing-abstract pending; empty case; all-tie ranking and k-boundary expansion;
+taxonomy/contract/conflict fields; auto fallback coverage; label/evidence
+downgrade; preprint-prefix + PMID merge; nested contract view. Also writes
 `../examples/example_result.json`.
+
+## evaluate.py
+
+```bash
+python3 evaluate.py --out ../examples/evaluation.json \
+  --markdown ../examples/evaluation.md
+```
+
+Runs the three synthetic benchmark cases and compares a title-keyword baseline,
+auto fallback, gold-label ranking, no-dedup ablation, and weight profiles.
+Reports precision@k, unique-study precision@k, recall@k, key-paper rank, label
+accuracy, duplicate extras, review queue and coverage. Synthetic only; never
+claim these as official organizer scores.
 
 ## Failure behavior
 
-- Unreadable case file: discovery warning, empty worklist, `status: empty`
-  unless a partial result can be assembled; the agent must report the error.
-- Missing abstract/year: no exclusion by default; the record is pending with an
-  uncertainty entry when the judgment says so.
-- Unverifiable quote: dropped and logged; result status becomes `partial` if a
-  judgment was affected.
-- Unknown output_contract field: set to `null` with a warning; the agent must
-  fill it from the canonical block.
+- Unreadable case file: warning, empty worklist, honest `empty`/`error`; `run`
+  writes an error artifact with the exact message.
+- Missing abstract/year: no exclusion by default; pending/review when the
+  judgment says the decision depends on it.
+- Unverifiable quote: dropped and logged; the affected result becomes `partial`.
+- Unknown `output_contract` field: `null` + warning and a best-effort
+  `contract_view`; the Agent fills it from the canonical block.
 - No candidate records: `status: empty`, empty ranked list, no fabrication.
+- PDF extraction failure: warning + pending; never fall back to the filename.
+- Auto-filled judgments: explicitly marked; `status: partial`.
 
 ## Limits
 
-The script does not read PDFs or full text and does not call databases. It
-verifies quotes only against the supplied title/abstract (and any abstract
-fields found in the case file). Semantic relevance judgments are made by the
-executing agent using the rubric; the script makes them auditable and
-reproducible, not automatic.
+The scripts do not read live databases or claim global recall. They verify
+quotes only against supplied title/abstract/full text. Semantic relevance
+judgments are made by the executing Agent using the rubric; the scripts make them
+auditable, consistent and reproducible.

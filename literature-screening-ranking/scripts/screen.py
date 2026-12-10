@@ -33,20 +33,50 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.0.0"
-RANKED_TIERS = ("core", "direct", "partial", "background")
-ALL_LABELS = RANKED_TIERS + ("pending", "exclude")
-TIER_RANK = {name: i for i, name in enumerate(RANKED_TIERS)}
-TIER_POINTS = {"core": 45, "direct": 38, "partial": 24, "background": 10,
-               "pending": 0, "exclude": 0}
+try:
+    from skill_config import (
+        all_labels as config_all_labels,
+        label_info,
+        label_tier,
+        load_taxonomy,
+        load_weights,
+        normalize_label as config_normalize_label,
+        ranked_labels,
+        review_rules,
+    )
+    from auto_judge import auto_fill, judge_cluster
+    from contract_adapter import apply_contract, check_contract
+    from conflicts import (
+        apply_conflicts,
+        detect_conflicts,
+        enforce_label_consistency,
+    )
+    from pdf_ingest import ingest_pdfs
+    MODULES_AVAILABLE = True
+except ImportError as _IMPORT_ERROR:  # pragma: no cover - defensive only
+    MODULES_AVAILABLE = False
+    _IMPORT_MESSAGE = str(_IMPORT_ERROR)
+
+VERSION = "2.0.0"
+TAXONOMY = load_taxonomy() if MODULES_AVAILABLE else {}
+WEIGHTS = load_weights() if MODULES_AVAILABLE else {}
+RANKED_TIERS = tuple(ranked_labels(TAXONOMY)) if MODULES_AVAILABLE else \
+    ("core", "direct", "partial", "background")
+ALL_LABELS = tuple(config_all_labels(TAXONOMY)) if MODULES_AVAILABLE else \
+    ("core", "direct", "partial", "background", "pending", "exclude")
+TIER_RANK = {label: label_tier(label, TAXONOMY) if MODULES_AVAILABLE else index
+             for index, label in enumerate(ALL_LABELS)}
+TIER_POINTS = (WEIGHTS.get("tier_points") if MODULES_AVAILABLE else None) or {
+    "core": 45, "direct": 38, "partial": 24, "background": 10,
+    "pending": 0, "exclude": 0}
 EVIDENCE_RANK = {"effect": 0, "method": 1, "population": 2,
                  "title_only": 3, "none": 4}
-EVIDENCE_POINTS = {"effect": 12, "method": 8, "population": 6,
-                   "title_only": 2, "none": 0}
+EVIDENCE_POINTS = (WEIGHTS.get("evidence_points") if MODULES_AVAILABLE else None) or {
+    "effect": 12, "method": 8, "population": 6, "title_only": 2, "none": 0}
 DESIGN_RANK = {"match": 0, "acceptable": 1, "weaker": 2, "unclear": 3,
                "mismatch": 4}
-DESIGN_POINTS = {"match": 12, "acceptable": 8, "weaker": 4,
-                 "unclear": 2, "mismatch": 0}
+DESIGN_POINTS = (WEIGHTS.get("design_points") if MODULES_AVAILABLE else None) or {
+    "match": 12, "acceptable": 8, "weaker": 4, "unclear": 2, "mismatch": 0}
 
 STOPWORDS = {
     "the", "and", "for", "with", "from", "that", "this", "these", "those",
@@ -199,10 +229,49 @@ def norm_space(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+VERSION_PREFIX_RE = re.compile(
+    r"^\s*[\[\(]?\s*(?:preprint|medrxiv|biorxiv|research\s+square|ssrn|"
+    r"arxiv|chemrxiv|osf\s+preprints|accepted\s+manuscript|"
+    r"author\s+manuscript|early\s+view|online\s+ahead\s+of\s+print|"
+    r"uncorrected\s+proof)\s*[\]\)]?\s*[:：.\-–]?\s*", re.I)
+VERSION_SUFFIX_RE = re.compile(
+    r"\s*[\[\(]?\s*(?:preprint|accepted\s+manuscript|author\s+manuscript|"
+    r"early\s+view|online\s+ahead\s+of\s+print)\s*[\]\)]?\s*$", re.I)
+VERSION_MARK_RE = re.compile(r"\b(?:version|ver\.?|v)\s*\d+(?:\.\d+)*\b", re.I)
+
+
 def norm_title(text):
     text = unicodedata.normalize("NFKC", as_text(text)).casefold()
+    text = VERSION_PREFIX_RE.sub(" ", text)
+    text = VERSION_SUFFIX_RE.sub(" ", text)
+    text = VERSION_MARK_RE.sub(" ", text)
     text = re.sub(r"[^\w\u4e00-\u9fff]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+TRIAL_ID_RE = re.compile(
+    r"\b(?:NCT\d{8}|ISRCTN\d{6,}|ChiCTR[\-\w]+|ACTRN\d{10,}|"
+    r"EudraCT\s*\d{4}\-\d{6}\-\d{2}|DRKS\d{8}|UMIN\d{9})\b", re.I)
+
+
+def record_pmids(record):
+    values = set()
+    for key in ("pmid", "pubmed_id", "pmcid"):
+        raw = record.get(key)
+        if raw:
+            for value in re.split(r"[,;\s]+", as_text(raw)):
+                value = value.strip().lower()
+                if value and value != "0":
+                    values.add(value)
+    return values
+
+
+def record_trial_ids(record):
+    text = " ".join([record.get("title") or "",
+                     record.get("abstract") or "",
+                     record.get("full_text") or ""])
+    return {match.group(0).upper().replace(" ", "")
+            for match in TRIAL_ID_RE.finditer(text)}
 
 
 def norm_doi(text):
@@ -586,6 +655,8 @@ def canonicalize_records(raw_records):
         publication_type = norm_space(pick_field(normalized, TYPE_KEYS))
         version = norm_space(pick_field(normalized, VERSION_KEYS))
         pmid = as_text(normalized.get("pmid") or normalized.get("pubmedid") or "")
+        pubmed_id = as_text(normalized.get("pubmedid") or pmid)
+        pmcid = as_text(normalized.get("pmcid") or "")
         record = {
             "record_id": record_id,
             "title": title,
@@ -600,12 +671,15 @@ def canonicalize_records(raw_records):
             "publication_type": publication_type,
             "version": version,
             "pmid": pmid,
+            "pubmed_id": pubmed_id,
+            "pmcid": pmcid,
             "source_label": locator.get("source_label") if isinstance(locator, dict) else "",
             "locator": locator,
             "raw": raw,
         }
         record["is_preprint"] = is_preprint(record)
         record["is_published"] = is_published(record)
+        record["trial_ids"] = sorted(record_trial_ids(record))
         record["missing_fields"] = [
             field for field in ("year", "venue", "doi", "first_author")
             if not record.get(field)
@@ -644,6 +718,10 @@ def should_merge(left, right):
     left_doi, right_doi = left.get("doi"), right.get("doi")
     if left_doi and right_doi and left_doi == right_doi:
         return True, "shared DOI"
+    if record_pmids(left) & record_pmids(right):
+        return True, "shared PMID/PMCID"
+    if set(left.get("trial_ids") or []) & set(right.get("trial_ids") or []):
+        return True, "shared trial/registry ID"
     sim = title_similarity(left.get("title"), right.get("title"))
     if sim <= 0:
         return False, ""
@@ -705,7 +783,47 @@ def build_clusters(records):
                            for left, right, reason in merge_reasons
                            if left in index_set and right in index_set]
         clusters.append(make_cluster(number, members, cluster_reasons))
+    attach_related_reports(clusters)
     return clusters
+
+
+def attach_related_reports(clusters):
+    """Link plausible same-study reports that were kept separate.
+
+    We do not merge these automatically: a shared author/year and partially
+    overlapping abstracts can also be different papers. The link triggers a
+    review question instead.
+    """
+    for cluster in clusters:
+        cluster["possible_related_clusters"] = []
+    for left_index, left in enumerate(clusters):
+        for right in clusters[left_index + 1:]:
+            left_author = (left.get("first_author") or "").casefold()
+            right_author = (right.get("first_author") or "").casefold()
+            same_author = bool(left_author) and left_author == right_author
+            shared_trials = (set(left.get("trial_ids") or []) &
+                             set(right.get("trial_ids") or []))
+            left_year, right_year = left.get("year"), right.get("year")
+            year_near = (left_year and right_year and
+                         abs(left_year - right_year) <= 2)
+            left_abs, right_abs = left.get("abstract"), right.get("abstract")
+            abstract_sim = (jaccard(token_set(left_abs), token_set(right_abs))
+                            if left_abs and right_abs else 0.0)
+            title_sim = title_similarity(left.get("title"), right.get("title"))
+            related = False
+            if shared_trials:
+                related = True
+            elif (same_author and year_near and abstract_sim >= 0.55 and
+                  title_sim < 0.92):
+                related = True
+            if related:
+                left.setdefault("possible_related_clusters", []).append(
+                    right["cluster_id"])
+                right.setdefault("possible_related_clusters", []).append(
+                    left["cluster_id"])
+    for cluster in clusters:
+        cluster["possible_related_clusters"] = sorted(
+            set(cluster.get("possible_related_clusters") or []))[:5]
 
 
 def record_quality(record):
@@ -792,6 +910,11 @@ def make_cluster(number, members, merge_reasons):
         "venue": canonical.get("venue") or "",
         "doi": canonical.get("doi") or "",
         "doi_list": sorted(dois),
+        "pmids": sorted({pmid for member in members
+                         for pmid in record_pmids(member)}),
+        "trial_ids": sorted({trial for member in members
+                             for trial in (member.get("trial_ids") or [])}),
+        "possible_related_clusters": [],
         "sources": sorted({member.get("source") or member.get("source_label")
                            for member in members
                            if member.get("source") or member.get("source_label")}),
@@ -822,6 +945,8 @@ def add_criterion(items, text, ctype, provided_id=None, essential=True,
             return
     prefix = {"inclusion": "I", "exclusion": "E", "scope": "S"}.get(ctype, "S")
     count = sum(1 for item in items if item["type"] == ctype) + 1
+    if ctype == "scope":
+        essential = False
     items.append({
         "id": as_text(provided_id) if provided_id else "%s%d" % (prefix, count),
         "type": ctype,
@@ -1141,7 +1266,8 @@ def question_from_task(text):
     return norm_space(lines[0])[:500] if lines else ""
 
 
-def prepare(case_path, input_dir=None):
+def prepare(case_path, input_dir=None, extra_paths=None, pdf_mode="auto",
+            workdir=None):
     case_path = str(case_path) if case_path else ""
     case = {}
     warnings = []
@@ -1157,6 +1283,35 @@ def prepare(case_path, input_dir=None):
     raw_records, source_files, discovery_warnings = discover_records(
         case, case_path, input_dir)
     warnings.extend(discovery_warnings)
+    pdf_info = None
+    if MODULES_AVAILABLE and pdf_mode in ("on", "auto") and input_dir and \
+            Path(input_dir).is_dir():
+        pdfs = list(Path(input_dir).rglob("*.pdf"))
+        if pdfs and (pdf_mode == "on" or not raw_records):
+            pdf_workdir = Path(workdir) if workdir else \
+                Path(tempfile.gettempdir()) / "weekly-skill-pdf"
+            pdf_info = ingest_pdfs(input_dir, pdf_workdir)
+            warnings.extend(pdf_info.get("warnings") or [])
+            if pdf_info.get("record_count"):
+                for index, record in enumerate(read_json(pdf_info["path"])):
+                    raw_records.append((record, {
+                        "file": pdf_info["path"], "path": "pdf_records[%d]" % index}))
+                source_files.append(pdf_info["path"])
+    for extra in extra_paths or []:
+        extra = str(extra)
+        if not Path(extra).exists():
+            warnings.append("extra records file not found: %s" % extra)
+            continue
+        loaded = load_records_from_file(extra, Path(extra).parent)
+        for record, locator in loaded:
+            raw_records.append((record, locator))
+        if loaded:
+            source_files.append(str(Path(extra).resolve()))
+            warnings.append("read extra records: %s (%d record(s))" %
+                            (extra, len(loaded)))
+    if raw_records:
+        warnings = [warning for warning in warnings
+                    if warning != "no candidate records discovered"]
     records = canonicalize_records(raw_records)
     clusters = build_clusters(records)
     criteria, question, time_range = collect_criteria(case)
@@ -1246,14 +1401,18 @@ def prepare(case_path, input_dir=None):
         "clusters": clusters,
         "records": record_audit,
         "warnings": warnings,
+        "pdf_ingest": pdf_info,
+        "taxonomy": TAXONOMY if MODULES_AVAILABLE else {},
+        "weights": WEIGHTS if MODULES_AVAILABLE else {},
         "judgment_schema": {
             "cluster_id": "string",
             "label": "core | direct | partial | background | pending | exclude",
             "matched_criteria": ["I1"],
             "violated_criteria": ["E1"],
             "unknown_criteria": ["I2"],
-            "evidence": [{"field": "title|abstract", "quote": "verbatim span",
-                          "record_id": "optional"}],
+            "criterion_status": {"I1": "matched|violated|unknown|clear"},
+            "evidence": [{"field": "title|abstract|full_text",
+                          "quote": "verbatim span", "record_id": "optional"}],
             "evidence_strength": "effect | method | population | title_only | none",
             "design_fit": "match | acceptable | weaker | unclear | mismatch",
             "within_time_range": "true | false | null",
@@ -1274,6 +1433,7 @@ def prepare(case_path, input_dir=None):
                 "matched_criteria": [],
                 "violated_criteria": [],
                 "unknown_criteria": [],
+                "criterion_status": {},
                 "evidence": [],
                 "evidence_strength": None,
                 "design_fit": None,
@@ -1284,6 +1444,8 @@ def prepare(case_path, input_dir=None):
                 "duplicate_note": "",
                 "related_report": "",
                 "conflict_note": "",
+                "provisional": False,
+                "auto_generated": False,
             }
             for cluster in clusters
         ],
@@ -1344,25 +1506,183 @@ def render_worklist_markdown(worklist):
     return "\n".join(lines)
 
 
+def render_judgment_sheet(worklist, abstract_limit=3000):
+    lines = []
+    lines.append("# Judgment sheet: %s" % worklist.get("case_id"))
+    lines.append("")
+    lines.append("One block per study cluster. Mark each essential criterion as "
+                 "`matched`, `violated` or `unknown`, then choose a label. Every "
+                 "quote must be copied verbatim from the title/abstract/full text.")
+    lines.append("")
+    criteria = worklist.get("criteria") or []
+    if criteria:
+        lines.append("## Criteria")
+        lines.append("")
+        for criterion in criteria:
+            lines.append("- **%s** [%s, %s] %s" % (
+                criterion.get("id"), criterion.get("type"),
+                "essential" if criterion.get("essential") else "desirable",
+                criterion.get("text")))
+        lines.append("")
+    for cluster in worklist.get("clusters") or []:
+        lines.append("## %s — %s" % (cluster["cluster_id"],
+                                     cluster.get("title") or "(untitled)"))
+        lines.append("")
+        lines.append("- Canonical record: `%s`" % cluster.get("canonical_record_id"))
+        lines.append("- Record IDs: %s" % ", ".join(cluster.get("record_ids") or []))
+        lines.append("- Year: %s | Venue: %s | DOI: %s" % (
+            cluster.get("year") or "?",
+            cluster.get("venue") or "?",
+            cluster.get("doi") or "?"))
+        lines.append("- Sources: %s" % (", ".join(cluster.get("sources") or []) or "?"))
+        lines.append("- Version status: %s | Missing: %s" % (
+            cluster.get("version_status") or "?",
+            ", ".join(cluster.get("missing_fields") or []) or "-"))
+        if cluster.get("dedup_reasons"):
+            lines.append("- Merge reasons: %s" %
+                         ", ".join(cluster.get("dedup_reasons") or []))
+        if cluster.get("possible_related_clusters"):
+            lines.append("- Possible related reports: %s" %
+                         ", ".join(cluster.get("possible_related_clusters") or []))
+        lines.append("")
+        abstract = (cluster.get("abstract") or "").strip()
+        if abstract:
+            lines.append("**Abstract:** %s" % abstract[:abstract_limit])
+        elif cluster.get("full_text"):
+            lines.append("**Full text (excerpt):** %s" %
+                         cluster["full_text"][:abstract_limit])
+        else:
+            lines.append("**Abstract:** (missing; title-only evidence)")
+        lines.append("")
+        lines.append("**Criterion checklist:**")
+        lines.append("")
+        for criterion in criteria:
+            lines.append("- [ ] %s (%s): matched / violated / unknown" % (
+                criterion.get("id"), criterion.get("text")))
+        lines.append("")
+        lines.append("**Keyword-trap checks:**")
+        lines.append("")
+        lines.append("- [ ] Same object/population (not animal/child/other disease)?")
+        lines.append("- [ ] Eligible design (not review/protocol/comment)?")
+        lines.append("- [ ] Outcome is the one the question asks about?")
+        lines.append("- [ ] Inside the time window?")
+        lines.append("- [ ] Version/duplicate handled, not double-counted?")
+        lines.append("")
+        evidence = select_sheet_evidence(cluster)
+        if evidence:
+            lines.append("**Candidate evidence sentences (verify verbatim):**")
+            lines.append("")
+            for sentence in evidence:
+                lines.append("- \"%s\"" % sentence)
+            lines.append("")
+        lines.append("**Judgment:** label=___ | matched=___ | violated=___ | "
+                     "unknown=___ | strength=___ | design=___ | confidence=___")
+        lines.append("")
+    lines.append("## Next step")
+    lines.append("")
+    lines.append("Copy `judgments_template.json` to `judgments.json`, fill one "
+                 "entry per cluster, then run `screen.py assemble` (or "
+                 "`screen.py run` to auto-fill anything you leave blank).")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def select_sheet_evidence(cluster, limit=5):
+    text = cluster.get("abstract") or cluster.get("full_text") or ""
+    sentences = re.split(r"(?<=[.!?。！？;；])\s+", text)
+    scored = []
+    for sentence in sentences:
+        sentence = sentence.strip()
+        if len(sentence) < 20:
+            continue
+        score = 0
+        if re.search(r"\d+(\.\d+)?\s*%|95\s*%?\s*ci|p\s*[<=]\s*0?\.\d|"
+                     r"reduced|increased|improved|hazard ratio|odds ratio",
+                     sentence, re.I):
+            score += 3
+        if re.search(r"randomi[sz]ed|trial|cohort|participants|patients|"
+                     r"adults|children", sentence, re.I):
+            score += 2
+        scored.append((score, len(sentence), sentence))
+    scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    result = []
+    for _, _, sentence in scored:
+        if sentence not in result:
+            result.append(sentence)
+        if len(result) >= limit:
+            break
+    return result
+
+
+def render_template_csv(template):
+    rows = ["cluster_id,label,matched_criteria,violated_criteria,unknown_criteria,"
+            "criterion_status,evidence,evidence_strength,design_fit,"
+            "within_time_range,rationale,confidence,needs_human,duplicate_note,"
+            "related_report,conflict_note"]
+    for item in template.get("judgments") or []:
+        rows.append("%s,,,,,,,,,,,,,,,," % item.get("cluster_id"))
+    return "\n".join(rows) + "\n"
+
+
+def compact_worklist(worklist, limit=1200):
+    compact = {
+        "case_id": worklist.get("case_id"),
+        "research_question": worklist.get("research_question"),
+        "time_range": worklist.get("time_range"),
+        "criteria": worklist.get("criteria"),
+        "k": worklist.get("k"),
+        "output_contract": worklist.get("output_contract"),
+        "candidate_records": worklist.get("candidate_records"),
+        "cluster_count": worklist.get("cluster_count"),
+        "clusters": [],
+        "warnings": worklist.get("warnings"),
+    }
+    for cluster in worklist.get("clusters") or []:
+        item = dict(cluster)
+        item["abstract"] = (cluster.get("abstract") or "")[:limit]
+        item["full_text"] = (cluster.get("full_text") or "")[:limit]
+        item["records"] = [
+            dict(record,
+                 abstract=(record.get("abstract") or "")[:limit],
+                 full_text=(record.get("full_text") or "")[:limit])
+            for record in cluster.get("records") or []
+        ]
+        compact["clusters"].append(item)
+    return compact
+
+
 def command_prepare(args):
-    result = prepare(args.case, args.input_dir)
+    extra = getattr(args, "extra", None) or []
+    result = prepare(args.case, args.input_dir, extra_paths=extra,
+                     pdf_mode=getattr(args, "pdf", "auto"),
+                     workdir=args.workdir)
     workdir = Path(args.workdir)
     workdir.mkdir(parents=True, exist_ok=True)
     worklist_path = workdir / "worklist.json"
     template_path = workdir / "judgments_template.json"
     markdown_path = workdir / "worklist.md"
+    sheet_path = workdir / "judgment_sheet.md"
+    csv_path = workdir / "judgments_template.csv"
+    compact_path = workdir / "worklist_compact.json"
     write_json(worklist_path, result["worklist"])
     write_json(template_path, result["template"])
+    write_json(compact_path, compact_worklist(result["worklist"]))
     write_text(markdown_path, render_worklist_markdown(result["worklist"]))
+    write_text(sheet_path, render_judgment_sheet(result["worklist"]))
+    write_text(csv_path, render_template_csv(result["template"]))
     print(json.dumps({
         "status": "ok",
         "case_id": result["case_id"],
         "records": result["worklist"]["candidate_records"],
         "clusters": result["worklist"]["cluster_count"],
         "criteria": len(result["worklist"]["criteria"]),
+        "pdf_ingest": result["worklist"].get("pdf_ingest"),
         "worklist": str(worklist_path),
-        "judgments_template": str(template_path),
+        "worklist_compact": str(compact_path),
         "worklist_markdown": str(markdown_path),
+        "judgment_sheet": str(sheet_path),
+        "judgments_template": str(template_path),
+        "judgments_template_csv": str(csv_path),
         "warnings": result["worklist"]["warnings"],
     }, ensure_ascii=False, indent=2))
 
@@ -1405,11 +1725,75 @@ DESIGN_ALIASES = {
 def normalize_label(value):
     if value is None:
         return None
+    if MODULES_AVAILABLE:
+        label = config_normalize_label(value, TAXONOMY)
+        if label:
+            return label
     key = norm_key(value)
     return LABEL_ALIASES.get(key, LABEL_ALIASES.get(as_text(value).strip().lower()))
 
 
+def parse_bool(value):
+    if isinstance(value, bool):
+        return value
+    lowered = str(value or "").strip().casefold()
+    if lowered in ("true", "yes", "1", "y"):
+        return True
+    if lowered in ("false", "no", "0", "n"):
+        return False
+    return None
+
+
+def parse_list(value):
+    if isinstance(value, list):
+        return value
+    if not value:
+        return []
+    return [part.strip() for part in re.split(r"[,;，；|]+", str(value))
+            if part.strip()]
+
+
 def load_judgments(path):
+    if str(path).lower().endswith(".csv"):
+        rows = []
+        with open(path, "r", encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle)
+            for row in reader:
+                if not row.get("cluster_id"):
+                    continue
+                evidence = row.get("evidence") or ""
+                evidence_items = []
+                for piece in re.split(r"\s*\|\|\s*|\s*;\s*", evidence):
+                    piece = piece.strip().strip('"')
+                    if piece:
+                        evidence_items.append({"field": "abstract",
+                                               "quote": piece})
+                criterion_status = {}
+                raw_status = (row.get("criterion_status") or "").strip()
+                if raw_status.startswith("{"):
+                    try:
+                        criterion_status = json.loads(raw_status)
+                    except ValueError:
+                        criterion_status = {}
+                rows.append({
+                    "cluster_id": row.get("cluster_id"),
+                    "label": row.get("label") or None,
+                    "matched_criteria": parse_list(row.get("matched_criteria")),
+                    "violated_criteria": parse_list(row.get("violated_criteria")),
+                    "unknown_criteria": parse_list(row.get("unknown_criteria")),
+                    "criterion_status": criterion_status,
+                    "evidence": evidence_items,
+                    "evidence_strength": row.get("evidence_strength") or None,
+                    "design_fit": row.get("design_fit") or None,
+                    "within_time_range": parse_bool(row.get("within_time_range")),
+                    "rationale": row.get("rationale") or "",
+                    "confidence": row.get("confidence") or None,
+                    "needs_human": parse_bool(row.get("needs_human")),
+                    "duplicate_note": row.get("duplicate_note") or "",
+                    "related_report": row.get("related_report") or "",
+                    "conflict_note": row.get("conflict_note") or "",
+                })
+        return rows
     data = read_json(path)
     if isinstance(data, list):
         return data
@@ -1525,12 +1909,16 @@ def infer_time_fit(judgment, cluster, time_range):
     return None
 
 
-def completeness_score(cluster):
-    return sum(1 for field in ("doi", "year", "venue", "abstract", "first_author")
-               if cluster.get(field))
+def completeness_score(cluster, weights=None):
+    weights = weights or WEIGHTS or {}
+    fields = weights.get("completeness_fields") or [
+        "doi", "year", "venue", "abstract", "first_author"]
+    cap = int(weights.get("completeness_cap", 5))
+    return min(cap, sum(1 for field in fields if cluster.get(field)))
 
 
-def score_cluster(judgment, cluster, criteria, time_range):
+def score_cluster(judgment, cluster, criteria, time_range, weights=None):
+    weights = weights or WEIGHTS or {}
     label = judgment["label"]
     matched = judgment.get("matched_criteria") or []
     criterion_map = {item["id"]: item for item in criteria}
@@ -1540,16 +1928,28 @@ def score_cluster(judgment, cluster, criteria, time_range):
     strength = infer_strength(judgment, evidence, cluster)
     design = infer_design_fit(judgment, cluster)
     within_time = infer_time_fit(judgment, cluster, time_range)
-    breakdown = {
-        "tier": TIER_POINTS.get(label, 0),
-        "criteria": min(20, 4 * len(essential_matched)),
-        "evidence": EVIDENCE_POINTS.get(strength, 0),
-        "design": DESIGN_POINTS.get(design, 0),
-        "recency": 6 if within_time is True else (0 if within_time is False else 2),
-        "completeness": min(5, completeness_score(cluster)),
-    }
+    per_match = int(weights.get("criteria_per_essential_match", 4))
+    criteria_cap = int(weights.get("criteria_cap", 20))
+    recency_points = weights.get("recency_points") or {
+        "inside": 6, "unknown": 2, "outside": 0, "no_range": 6}
     if not time_range:
-        breakdown["recency"] = 6
+        recency = int(recency_points.get("no_range", 6))
+    elif within_time is True:
+        recency = int(recency_points.get("inside", 6))
+    elif within_time is False:
+        recency = int(recency_points.get("outside", 0))
+    else:
+        recency = int(recency_points.get("unknown", 2))
+    breakdown = {
+        "tier": int((weights.get("tier_points") or TIER_POINTS).get(label, 0)),
+        "criteria": min(criteria_cap, per_match * len(essential_matched)),
+        "evidence": int((weights.get("evidence_points") or EVIDENCE_POINTS)
+                        .get(strength, 0)),
+        "design": int((weights.get("design_points") or DESIGN_POINTS)
+                      .get(design, 0)),
+        "recency": recency,
+        "completeness": completeness_score(cluster, weights),
+    }
     total = sum(breakdown.values())
     return {
         "score": total,
@@ -1561,7 +1961,7 @@ def score_cluster(judgment, cluster, criteria, time_range):
     }
 
 
-def normalize_judgment(raw, cluster):
+def normalize_judgment(raw, cluster, criteria=None):
     label = normalize_label(raw.get("label"))
     matched = raw.get("matched_criteria") or []
     violated = raw.get("violated_criteria") or []
@@ -1572,6 +1972,33 @@ def normalize_judgment(raw, cluster):
         violated = [part.strip() for part in re.split(r"[,;，；\s]+", violated) if part.strip()]
     if isinstance(unknown, str):
         unknown = [part.strip() for part in re.split(r"[,;，；\s]+", unknown) if part.strip()]
+    criterion_status = raw.get("criterion_status") or {}
+    if isinstance(criterion_status, dict):
+        criterion_types = {item["id"]: item.get("type", "scope")
+                           for item in (criteria or [])}
+
+        def add_unique(bucket, value):
+            if value and value not in bucket:
+                bucket.append(value)
+
+        matched_set = {"matched", "pass", "passed", "included", "yes",
+                       "supported", "present"}
+        violated_set = {"violated", "fail", "failed", "excluded", "no",
+                        "triggered", "present"}
+        unknown_set = {"unknown", "unclear", "unresolved", "missing",
+                       "notreported", "not_reported"}
+        for criterion_id, status in criterion_status.items():
+            key = norm_key(status)
+            ctype = criterion_types.get(criterion_id)
+            if key in matched_set:
+                if ctype == "exclusion":
+                    add_unique(violated, criterion_id)
+                else:
+                    add_unique(matched, criterion_id)
+            elif key in violated_set:
+                add_unique(violated, criterion_id)
+            elif key in unknown_set:
+                add_unique(unknown, criterion_id)
     evidence = raw.get("evidence") or []
     if isinstance(evidence, str):
         evidence = [{"field": "abstract", "quote": evidence}]
@@ -1610,6 +2037,7 @@ def normalize_judgment(raw, cluster):
         "matched_criteria": matched,
         "violated_criteria": violated,
         "unknown_criteria": unknown,
+        "criterion_status": criterion_status,
         "evidence": normalized_evidence,
         "evidence_strength": raw.get("evidence_strength"),
         "design_fit": raw.get("design_fit"),
@@ -1624,6 +2052,9 @@ def normalize_judgment(raw, cluster):
         "conflict_note": norm_space(
             raw.get("conflict") or raw.get("conflict_note") or
             raw.get("conflicts") or ""),
+        "provisional": bool(raw.get("provisional")),
+        "auto_generated": bool(raw.get("auto_generated")),
+        "override": bool(raw.get("override")),
         "warnings": warnings,
     }
 
@@ -1804,7 +2235,10 @@ def build_report(result):
     return "\n".join(lines)
 
 
-def assemble(worklist, judgments, k_override=None):
+def assemble(worklist, judgments, k_override=None, auto_missing=True,
+             taxonomy=None, weights=None):
+    taxonomy = taxonomy or TAXONOMY or {}
+    weights = weights or WEIGHTS or {}
     clusters = worklist["clusters"]
     criteria = worklist.get("criteria") or []
     time_range = worklist.get("time_range") or ""
@@ -1821,8 +2255,21 @@ def assemble(worklist, judgments, k_override=None):
             continue
         judgment_map[cluster_id] = raw
 
+    auto_ids = []
+    if auto_missing and MODULES_AVAILABLE:
+        existing = list(judgment_map.values())
+        filled, auto_count, auto_ids = auto_fill(worklist, existing, taxonomy)
+        for raw in filled:
+            cluster_id = as_text(raw.get("cluster_id"))
+            if cluster_id and cluster_id not in judgment_map:
+                judgment_map[cluster_id] = raw
+        if auto_count:
+            warnings.append("auto-filled %d missing judgment(s): %s" %
+                            (auto_count, ", ".join(auto_ids[:20])))
+
     normalized = []
     missing_judgments = 0
+    all_conflicts = []
     for cluster in clusters:
         raw = judgment_map.get(cluster["cluster_id"])
         if raw is None:
@@ -1837,7 +2284,7 @@ def assemble(worklist, judgments, k_override=None):
             }
             warnings.append("missing judgment for %s; marked pending" %
                             cluster["cluster_id"])
-        judgment = normalize_judgment(raw, cluster)
+        judgment = normalize_judgment(raw, cluster, criteria)
         warnings.extend(judgment.get("warnings") or [])
         if not judgment.get("evidence") and cluster.get("title"):
             judgment["evidence"] = [{
@@ -1857,22 +2304,48 @@ def assemble(worklist, judgments, k_override=None):
                             cluster["cluster_id"])
         if judgment["label"] not in ALL_LABELS:
             judgment["label"] = "pending"
+        if MODULES_AVAILABLE and not judgment.get("override"):
+            judgment, conflicts = enforce_label_consistency(
+                judgment, cluster, criteria, taxonomy)
+            all_conflicts.extend(conflicts)
+            if judgment.get("auto_degraded"):
+                warnings.append("%s: label downgraded to pending by the "
+                                "consistency check" % cluster["cluster_id"])
         normalized.append((judgment, cluster))
 
+    if MODULES_AVAILABLE:
+        all_conflicts = detect_conflicts(
+            clusters, [judgment for judgment, _ in normalized], criteria,
+            taxonomy)
+    provisional_ids = [judgment["cluster_id"] for judgment, _ in normalized
+                       if judgment.get("auto_generated") or
+                       judgment.get("provisional")]
+    if provisional_ids:
+        auto_ids = sorted(set(auto_ids) | set(provisional_ids))
+        warnings.append("provisional/auto-generated judgments present: %s" %
+                        ", ".join(provisional_ids[:20]))
+
     essential_ids = {item["id"] for item in criteria if item.get("essential")}
+    rules = review_rules(taxonomy) if MODULES_AVAILABLE else {}
+    confidence_threshold = rules.get("always_review_if_confidence_below", 0.5)
     ranked = []
     review = []
     excluded = []
     for judgment, cluster in normalized:
-        score_data = score_cluster(judgment, cluster, criteria, time_range)
+        score_data = score_cluster(judgment, cluster, criteria, time_range,
+                                   weights)
         label = judgment["label"]
+        info = label_info(label, taxonomy) if MODULES_AVAILABLE else {}
         review_reasons = []
         if label == "pending":
             review_reasons.append("label pending")
         if judgment.get("needs_human"):
             review_reasons.append("flagged for human review")
-        if judgment.get("confidence") is not None and judgment["confidence"] < 0.5:
+        if judgment.get("confidence") is not None and \
+                judgment["confidence"] < confidence_threshold:
             review_reasons.append("low confidence (%.2f)" % judgment["confidence"])
+        if judgment.get("provisional") or judgment.get("auto_generated"):
+            review_reasons.append("provisional/auto-generated judgment")
         material_missing = [field for field in (cluster.get("missing_fields") or [])
                             if field == "abstract" or
                             (field == "year" and time_range)]
@@ -1894,6 +2367,10 @@ def assemble(worklist, judgments, k_override=None):
                                   judgment["related_report"])
         if judgment.get("conflict_note"):
             review_reasons.append("conflict noted: %s" % judgment["conflict_note"])
+        for flag in judgment.get("conflict_flags") or []:
+            reason = "conflict: %s" % flag
+            if reason not in review_reasons:
+                review_reasons.append(reason)
         item = {
             "cluster_id": cluster["cluster_id"],
             "paper_id": cluster["canonical_record_id"],
@@ -1904,11 +2381,31 @@ def assemble(worklist, judgments, k_override=None):
             "venue": cluster.get("venue", ""),
             "doi": cluster.get("doi", ""),
             "sources": cluster.get("sources") or [],
+            "pmids": cluster.get("pmids") or [],
+            "trial_ids": cluster.get("trial_ids") or [],
             "relevance_label": label,
             "label": label,
+            "label_zh": info.get("zh", ""),
+            "decision": info.get("decision",
+                                 "keep" if label in RANKED_TIERS else
+                                 "review" if label == "pending" else "exclude"),
+            "relevance_class": info.get("relevance_class",
+                                        "direct" if label in ("core", "direct")
+                                        else "indirect"
+                                        if label in ("partial", "background")
+                                        else "unclear"
+                                        if label == "pending" else "irrelevant"),
+            "evidence_role": info.get("evidence_role",
+                                      "core_evidence" if label == "core"
+                                      else "method_reference"
+                                      if label == "partial" else "background"
+                                      if label == "background" else
+                                      "core_evidence" if label == "direct"
+                                      else "none"),
             "matched_criteria": judgment.get("matched_criteria") or [],
             "violated_criteria": judgment.get("violated_criteria") or [],
             "unknown_criteria": judgment.get("unknown_criteria") or [],
+            "criterion_status": judgment.get("criterion_status") or {},
             "evidence": judgment.get("evidence") or [],
             "reason": judgment.get("rationale", ""),
             "rationale": judgment.get("rationale", ""),
@@ -1917,7 +2414,13 @@ def assemble(worklist, judgments, k_override=None):
             "duplicate_note": judgment.get("duplicate_note", ""),
             "related_report": judgment.get("related_report") or None,
             "conflict_note": judgment.get("conflict_note") or None,
+            "conflict_flags": judgment.get("conflict_flags") or [],
+            "review_questions": judgment.get("review_questions") or [],
+            "provisional": bool(judgment.get("provisional")),
+            "auto_generated": bool(judgment.get("auto_generated")),
+            "auto_degraded": bool(judgment.get("auto_degraded")),
             "version_status": cluster.get("version_status"),
+            "possible_related_clusters": cluster.get("possible_related_clusters") or [],
             "score": score_data["score"],
             "score_breakdown": score_data["score_breakdown"],
             "evidence_strength": score_data["evidence_strength"],
@@ -1959,7 +2462,7 @@ def assemble(worklist, judgments, k_override=None):
             DESIGN_RANK.get(score_data["design_fit"], 9),
             -year,
             published_rank,
-            -min(5, completeness_score(cluster)),
+            -completeness_score(cluster, weights),
             cluster["canonical_record_id"],
         )
 
@@ -1977,7 +2480,8 @@ def assemble(worklist, judgments, k_override=None):
         item["tie_group"] = tie_group
         item["decision"] = "keep"
 
-    k = int(k_override) if k_override else int(worklist.get("k") or 10)
+    k_default = int((weights or {}).get("k_default", 10))
+    k = int(k_override) if k_override else int(worklist.get("k") or k_default)
     top_k_items = [entry[0] for entry in ranked[:max(0, k)]]
     expanded_items = []
     if ranked:
@@ -1989,6 +2493,8 @@ def assemble(worklist, judgments, k_override=None):
                 expanded_items.append(item)
     else:
         expanded_items = []
+    if not (weights or {}).get("top_k_expand_boundary_ties", True):
+        expanded_items = list(top_k_items)
     expanded = len(expanded_items) > len(top_k_items) and len(expanded_items) > 0
 
     candidates = []
@@ -2013,8 +2519,14 @@ def assemble(worklist, judgments, k_override=None):
                 "is_canonical": record["record_id"] == cluster["canonical_record_id"],
                 "relevance_label": label,
                 "label": label,
+                "label_zh": (label_info(label, taxonomy).get("zh", "")
+                             if MODULES_AVAILABLE else ""),
                 "decision": ("keep" if label in RANKED_TIERS else
                              "review" if label == "pending" else "exclude"),
+                "relevance_class": (label_info(label, taxonomy).get(
+                    "relevance_class", "") if MODULES_AVAILABLE else ""),
+                "evidence_role": (label_info(label, taxonomy).get(
+                    "evidence_role", "") if MODULES_AVAILABLE else ""),
                 "duplicate_of": (None if record["record_id"] ==
                                  cluster["canonical_record_id"] else
                                  cluster["canonical_record_id"]),
@@ -2022,6 +2534,8 @@ def assemble(worklist, judgments, k_override=None):
                                    "published" if record.get("is_published") else
                                    "unknown"),
                 "missing_fields": record.get("missing_fields") or [],
+                "pmid": record.get("pmid") or "",
+                "trial_ids": record.get("trial_ids") or [],
             })
 
     duplicate_clusters = []
@@ -2035,6 +2549,10 @@ def assemble(worklist, judgments, k_override=None):
                 "reasons": cluster.get("dedup_reasons") or [],
                 "version_status": cluster.get("version_status"),
                 "doi_list": cluster.get("doi_list") or [],
+                "pmids": cluster.get("pmids") or [],
+                "trial_ids": cluster.get("trial_ids") or [],
+                "possible_related_clusters":
+                    cluster.get("possible_related_clusters") or [],
             })
 
     evidence_log = []
@@ -2044,6 +2562,8 @@ def assemble(worklist, judgments, k_override=None):
                 "cluster_id": item["cluster_id"],
                 "paper_id": item["paper_id"],
                 "label": item["relevance_label"],
+                "relevance_class": item.get("relevance_class"),
+                "decision": item.get("decision"),
                 "evidence": item["evidence"],
             })
 
@@ -2058,6 +2578,11 @@ def assemble(worklist, judgments, k_override=None):
         if len(cluster.get("doi_list") or []) > 1:
             uncertainties.append("%s has multiple DOIs: %s" % (
                 cluster["cluster_id"], ", ".join(cluster["doi_list"])))
+        if cluster.get("possible_related_clusters"):
+            uncertainties.append("%s has possible related report(s): %s; verify "
+                                 "they are not double-counted" % (
+                                     cluster["cluster_id"],
+                                     ", ".join(cluster["possible_related_clusters"])))
     if not worklist.get("time_range"):
         uncertainties.append("no explicit time range; recency did not differentiate "
                              "the ranking")
@@ -2065,17 +2590,32 @@ def assemble(worklist, judgments, k_override=None):
         uncertainties.append("top-k boundary tie: exact top-k has %d items, the "
                              "expanded boundary group has %d items" %
                              (len(top_k_items), len(expanded_items)))
+    if auto_ids:
+        uncertainties.append("auto-filled provisional judgments: %s" %
+                             ", ".join(auto_ids))
+    high_conflicts = [conflict for conflict in all_conflicts
+                      if conflict.get("severity") in ("high", "medium")]
+    if high_conflicts:
+        uncertainties.append("%d material conflict(s) detected; see "
+                             "result.conflicts" % len(high_conflicts))
 
     counts = {label: 0 for label in ALL_LABELS}
+    relevance_counts = {}
+    evidence_role_counts = {}
     for judgment, cluster in normalized:
         counts[judgment["label"]] = counts.get(judgment["label"], 0) + 1
+        info = label_info(judgment["label"], taxonomy) if MODULES_AVAILABLE else {}
+        relevance = info.get("relevance_class", "unclear")
+        role = info.get("evidence_role", "none")
+        relevance_counts[relevance] = relevance_counts.get(relevance, 0) + 1
+        evidence_role_counts[role] = evidence_role_counts.get(role, 0) + 1
     status = "ok"
     if not clusters:
         status = "empty"
-    elif missing_judgments or any(
+    elif missing_judgments or auto_ids or provisional_ids or high_conflicts or any(
             w for w in warnings
             if "dropped an unverifiable" in w or "no canonical mapping" in w
-            or "no evidence supplied" in w):
+            or "no evidence supplied" in w or "downgraded" in w):
         status = "partial"
     elif worklist.get("warnings"):
         status = "partial" if missing_judgments else status
@@ -2106,8 +2646,11 @@ def assemble(worklist, judgments, k_override=None):
             "duplicate_clusters": len(duplicate_clusters),
             "records_merged": sum(len(cluster["record_ids"]) - 1
                                   for cluster in clusters),
-            "coverage_complete": (len(candidates) ==
-                                  sum(len(cluster["record_ids"]) for cluster in clusters)),
+            "auto_filled": len(auto_ids),
+            "conflicts": len(all_conflicts),
+            "relevance_classes": relevance_counts,
+            "evidence_roles": evidence_role_counts,
+            "coverage_complete": False,
         },
         "k": k,
         "ranked_results": [entry[0] for entry in ranked],
@@ -2121,37 +2664,64 @@ def assemble(worklist, judgments, k_override=None):
         "evidence_log": evidence_log,
         "uncertainties": uncertainties,
         "warnings": warnings,
+        "auto_filled": auto_ids,
+        "taxonomy": {
+            "version": taxonomy.get("version"),
+            "labels": taxonomy.get("labels"),
+        },
         "method": {
             "name": "evidence-grounded-screening",
             "version": VERSION,
             "pipeline": ["prepare", "judge", "assemble", "check"],
             "weights": {
-                "tier": TIER_POINTS,
-                "criteria_per_match": 4,
-                "criteria_cap": 20,
-                "evidence": EVIDENCE_POINTS,
-                "design": DESIGN_POINTS,
-                "recency": {"inside": 6, "unknown": 2, "outside": 0},
-                "completeness_cap": 5,
+                "active_profile": weights.get("active_profile", "balanced"),
+                "tier": (weights.get("tier_points") or TIER_POINTS),
+                "criteria_per_match": weights.get(
+                    "criteria_per_essential_match", 4),
+                "criteria_cap": weights.get("criteria_cap", 20),
+                "evidence": (weights.get("evidence_points") or EVIDENCE_POINTS),
+                "design": (weights.get("design_points") or DESIGN_POINTS),
+                "recency": (weights.get("recency_points") or {}),
+                "completeness_cap": weights.get("completeness_cap", 5),
             },
-            "tie_breakers": ["score", "tier", "essential_criteria", "evidence",
-                             "design", "year", "published_over_preprint",
-                             "completeness", "stable_id"],
+            "tie_breakers": weights.get("tie_breakers") or [
+                "score", "tier", "essential_criteria", "evidence", "design",
+                "year", "published_over_preprint", "completeness", "stable_id"],
             "screening_rules": [
                 "one decision per study cluster",
                 "missing abstract -> pending unless title clearly fails",
                 "explicit exclusion outranks vague inclusion",
                 "keyword-trap checks are mandatory",
+                "auto-filled judgments are provisional and force status=partial",
             ],
             "generated_by": "weekly-skill/scripts/screen.py",
         },
         "generated_at": utcnow(),
     }
-    contract_warnings = apply_output_contract(result, worklist.get("output_contract"))
+    worklist_record_ids = {record.get("record_id")
+                           for record in worklist.get("records", [])
+                           if record.get("record_id")}
+    cluster_record_ids = {record_id for cluster in clusters
+                          for record_id in cluster["record_ids"]}
+    candidate_ids = {candidate.get("record_id") for candidate in candidates}
+    if worklist_record_ids:
+        coverage_complete = (worklist_record_ids == cluster_record_ids ==
+                             candidate_ids)
+    else:
+        coverage_complete = not cluster_record_ids and not candidate_ids
+    result["summary"]["coverage_complete"] = coverage_complete
+    if MODULES_AVAILABLE:
+        result = apply_conflicts(result, all_conflicts)
+        contract_warnings = apply_contract(
+            result, worklist.get("output_contract") or {})
+    else:
+        result["conflicts"] = all_conflicts
+        contract_warnings = apply_output_contract(
+            result, worklist.get("output_contract"))
     result["warnings"].extend(contract_warnings)
     if contract_warnings:
         result["status"] = "partial" if result["status"] != "empty" else "empty"
-    if result["summary"]["coverage_complete"] is False:
+    if coverage_complete is False:
         result["warnings"].append("coverage check failed: candidate records do not "
                                   "match cluster membership")
         result["status"] = "partial"
@@ -2164,7 +2734,11 @@ def command_assemble(args):
     else:
         worklist = prepare(args.case, args.input_dir)["worklist"]
     judgments = load_judgments(args.judgments)
-    result = assemble(worklist, judgments, args.k)
+    taxonomy = load_taxonomy() if MODULES_AVAILABLE else {}
+    weights = load_weights(getattr(args, "profile", None)) if MODULES_AVAILABLE else {}
+    result = assemble(worklist, judgments, args.k,
+                      auto_missing=not getattr(args, "strict_missing", False),
+                      taxonomy=taxonomy, weights=weights)
     write_json(args.out, result)
     if args.report:
         write_text(args.report, build_report(result))
@@ -2177,6 +2751,8 @@ def command_assemble(args):
         "pending": result["summary"]["pending"],
         "excluded": result["summary"]["excluded"],
         "top_k_returned": result["summary"]["top_k_returned"],
+        "auto_filled": result["summary"].get("auto_filled", 0),
+        "conflicts": result["summary"].get("conflicts", 0),
         "output": str(args.out),
         "warnings": len(result["warnings"]),
     }, ensure_ascii=False, indent=2))
@@ -2186,7 +2762,8 @@ def command_assemble(args):
 # check
 # ---------------------------------------------------------------------------
 
-def check_result(case_path, result_path, input_dir=None):
+def check_result(case_path, result_path, input_dir=None, extra_paths=None,
+                 pdf_mode="auto"):
     problems = []
     notes = []
     try:
@@ -2194,7 +2771,8 @@ def check_result(case_path, result_path, input_dir=None):
     except Exception as exc:  # noqa: BLE001
         return ["cannot parse result.json: %s" % exc], notes
     try:
-        prepared = prepare(case_path, input_dir)
+        prepared = prepare(case_path, input_dir, extra_paths=extra_paths,
+                           pdf_mode=pdf_mode)
         expected_records = {record["record_id"] for record in prepared["worklist"]["records"]}
     except Exception as exc:  # noqa: BLE001
         expected_records = set()
@@ -2275,13 +2853,37 @@ def check_result(case_path, result_path, input_dir=None):
         if not (item.get("reason") or item.get("rationale") or
                 item.get("review_reasons") or item.get("exclusion_reasons")):
             problems.append("record %s has no decision reason" % item.get("cluster_id"))
+    for item in (result.get("ranked_results") or []) + \
+            (result.get("review_queue") or []) + (result.get("excluded") or []):
+        for field in ("decision", "relevance_class", "evidence_role"):
+            if not item.get(field):
+                problems.append("record %s missing %s" %
+                                (item.get("cluster_id"), field))
+        if item.get("decision") not in ("keep", "review", "exclude"):
+            problems.append("record %s has invalid decision %r" %
+                            (item.get("cluster_id"), item.get("decision")))
     contract = result.get("output_contract")
     if contract:
-        for name in contract_field_names(contract):
-            if name not in result:
-                problems.append("output_contract field %r missing from result" % name)
-            elif result.get(name) is None:
-                notes.append("output_contract field %r is null and needs review" % name)
+        if MODULES_AVAILABLE:
+            contract_problems, contract_notes = check_contract(result)
+            problems.extend(contract_problems)
+            notes.extend(contract_notes)
+        else:
+            for name in contract_field_names(contract):
+                if name not in result:
+                    problems.append("output_contract field %r missing from result" % name)
+                elif result.get(name) is None:
+                    notes.append("output_contract field %r is null and needs review" % name)
+    summary = result.get("summary") or {}
+    if result.get("auto_filled") and result.get("status") == "ok":
+        problems.append("auto-filled judgments present but status is ok; "
+                        "provisional output must be partial")
+    if summary.get("auto_filled") and result.get("status") == "ok":
+        problems.append("summary.auto_filled > 0 but status is ok")
+    if not isinstance(result.get("conflicts"), list):
+        problems.append("missing conflicts list")
+    if not result.get("taxonomy"):
+        problems.append("missing taxonomy block")
     if not result.get("method"):
         problems.append("missing method block")
     if not result.get("uncertainties") and not result.get("warnings"):
@@ -2290,7 +2892,10 @@ def check_result(case_path, result_path, input_dir=None):
 
 
 def command_check(args):
-    problems, notes = check_result(args.case, args.result, args.input_dir)
+    problems, notes = check_result(
+        args.case, args.result, args.input_dir,
+        extra_paths=getattr(args, "extra", None) or [],
+        pdf_mode=getattr(args, "pdf", "auto"))
     output = {
         "status": "PASS" if not problems else "FAIL",
         "problems": problems,
@@ -2299,6 +2904,275 @@ def command_check(args):
     print(json.dumps(output, ensure_ascii=False, indent=2))
     return 0 if not problems else 1
 
+
+def command_run(args):
+    workdir = Path(args.workdir)
+    workdir.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out)
+    try:
+        prepared = prepare(args.case, args.input_dir,
+                           extra_paths=getattr(args, "extra", None) or [],
+                           pdf_mode=getattr(args, "pdf", "auto"),
+                           workdir=args.workdir)
+    except Exception as exc:  # noqa: BLE001 - always leave an honest artifact
+        result = {
+            "case_id": Path(args.case).stem,
+            "status": "error",
+            "error": str(exc),
+            "warnings": ["prepare failed: %s" % exc],
+            "uncertainties": ["no screening result could be assembled"],
+            "method": {"name": "evidence-grounded-screening",
+                       "version": VERSION, "pipeline": ["run"]},
+            "generated_at": utcnow(),
+        }
+        write_json(out, result)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 1
+    worklist = prepared["worklist"]
+    template = prepared["template"]
+    write_json(workdir / "worklist.json", worklist)
+    write_json(workdir / "judgments_template.json", template)
+    write_json(workdir / "worklist_compact.json", compact_worklist(worklist))
+    write_text(workdir / "worklist.md", render_worklist_markdown(worklist))
+    write_text(workdir / "judgment_sheet.md", render_judgment_sheet(worklist))
+    write_text(workdir / "judgments_template.csv", render_template_csv(template))
+
+    judgments_path = getattr(args, "judgments", None)
+    if not judgments_path:
+        candidate = workdir / "judgments.json"
+        if candidate.exists():
+            judgments_path = str(candidate)
+    judgments = load_judgments(judgments_path) if judgments_path else []
+    if getattr(args, "no_auto", False):
+        used = judgments
+        auto_ids = []
+    else:
+        used, auto_count, auto_ids = auto_fill(worklist, judgments, TAXONOMY)
+    write_json(workdir / "judgments_used.json", {
+        "case_id": worklist.get("case_id"),
+        "auto_filled": auto_ids,
+        "judgments": used,
+    })
+    weights = load_weights(getattr(args, "profile", None)) if MODULES_AVAILABLE else {}
+    result = assemble(worklist, used, getattr(args, "k", None),
+                      auto_missing=False, taxonomy=TAXONOMY, weights=weights)
+    if auto_ids:
+        result["auto_filled"] = auto_ids
+        result["summary"]["auto_filled"] = len(auto_ids)
+        result.setdefault("warnings", []).append(
+            "auto-filled provisional judgments: %s" % ", ".join(auto_ids))
+        if result.get("status") == "ok":
+            result["status"] = "partial"
+    result["run"] = {
+        "judgments_source": str(judgments_path) if judgments_path else None,
+        "auto_filled": auto_ids,
+        "no_auto": bool(getattr(args, "no_auto", False)),
+        "workdir": str(workdir),
+    }
+    write_json(out, result)
+    if getattr(args, "report", None):
+        write_text(args.report, build_report(result))
+    problems, notes = check_result(args.case, out, args.input_dir,
+                                   extra_paths=getattr(args, "extra", None) or [],
+                                   pdf_mode=getattr(args, "pdf", "auto"))
+    print(json.dumps({
+        "status": result["status"],
+        "case_id": result["case_id"],
+        "records": result["summary"]["records_input"],
+        "clusters": result["summary"]["clusters"],
+        "ranked": result["summary"]["ranked"],
+        "pending": result["summary"]["pending"],
+        "excluded": result["summary"]["excluded"],
+        "auto_filled": result["summary"].get("auto_filled", 0),
+        "conflicts": result["summary"].get("conflicts", 0),
+        "top_k_returned": result["summary"]["top_k_returned"],
+        "check": "PASS" if not problems else "FAIL",
+        "check_problems": problems,
+        "output": str(out),
+        "workdir": str(workdir),
+        "warnings": len(result.get("warnings") or []),
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def command_finalize(args):
+    result_path = Path(args.result)
+    try:
+        result = read_json(result_path)
+    except Exception as exc:  # noqa: BLE001
+        print(json.dumps({"status": "error", "error": str(exc)},
+                         ensure_ascii=False, indent=2))
+        return 1
+    prepared = prepare(args.case, args.input_dir,
+                       extra_paths=getattr(args, "extra", None) or [],
+                       pdf_mode=getattr(args, "pdf", "auto"),
+                       workdir=getattr(args, "workdir", None))
+    worklist = prepared["worklist"]
+    taxonomy = TAXONOMY
+    result.setdefault("case_id", worklist.get("case_id"))
+    result.setdefault("research_question", worklist.get("research_question") or "")
+    result.setdefault("scope", {
+        "criteria": worklist.get("criteria") or [],
+        "time_range": worklist.get("time_range") or None,
+        "source_snapshot": worklist.get("source_files") or [],
+    })
+    result.setdefault("status", "partial")
+    result.setdefault("k", worklist.get("k") or 10)
+    result.setdefault("review_queue", [])
+    result.setdefault("excluded", [])
+    result.setdefault("duplicate_clusters", [])
+    result.setdefault("evidence_log", [])
+    result.setdefault("uncertainties", [])
+    result.setdefault("warnings", [])
+    result.setdefault("conflicts", [])
+    result.setdefault("auto_filled", [])
+    result.setdefault("taxonomy", {"version": taxonomy.get("version"),
+                                   "labels": taxonomy.get("labels")})
+    result.setdefault("method", {
+        "name": "evidence-grounded-screening",
+        "version": VERSION,
+        "pipeline": ["finalize"],
+        "generated_by": "weekly-skill/scripts/screen.py",
+    })
+    if not result.get("candidates"):
+        candidates = []
+        for cluster in worklist.get("clusters") or []:
+            for record in cluster.get("records") or []:
+                candidates.append({
+                    "record_id": record.get("record_id"),
+                    "title": record.get("title"),
+                    "year": record.get("year"),
+                    "venue": record.get("venue"),
+                    "doi": record.get("doi"),
+                    "source": record.get("source"),
+                    "source_label": record.get("source_label"),
+                    "publication_type": record.get("publication_type"),
+                    "has_full_text": bool(record.get("full_text")),
+                    "locator": record.get("locator"),
+                    "cluster_id": cluster.get("cluster_id"),
+                    "is_canonical": record.get("record_id") ==
+                    cluster.get("canonical_record_id"),
+                    "relevance_label": "pending",
+                    "label": "pending",
+                    "decision": "review",
+                    "relevance_class": "unclear",
+                    "evidence_role": "none",
+                    "duplicate_of": None if record.get("record_id") ==
+                    cluster.get("canonical_record_id") else
+                    cluster.get("canonical_record_id"),
+                    "version_status": "unknown",
+                    "missing_fields": record.get("missing_fields") or [],
+                })
+        result["candidates"] = candidates
+        result["warnings"].append("finalize reconstructed the candidate audit "
+                                  "with pending labels; human screening is still "
+                                  "required")
+        result["status"] = "partial" if result["status"] == "ok" else result["status"]
+    decided = {item.get("cluster_id")
+               for key in ("ranked_results", "review_queue", "excluded")
+               for item in (result.get(key) or [])}
+    cluster_map = {cluster["cluster_id"]: cluster
+                   for cluster in worklist.get("clusters") or []}
+    candidates_by_cluster = {}
+    for candidate in result.get("candidates") or []:
+        candidates_by_cluster.setdefault(candidate.get("cluster_id"), []).append(
+            candidate)
+    for cluster_id, cluster_candidates in candidates_by_cluster.items():
+        if cluster_id in decided:
+            continue
+        cluster = cluster_map.get(cluster_id) or {}
+        canonical = next((candidate for candidate in cluster_candidates
+                          if candidate.get("is_canonical")), cluster_candidates[0])
+        title = canonical.get("title") or cluster.get("title") or ""
+        evidence = ([{"field": "title", "quote": title,
+                      "record_id": canonical.get("record_id"),
+                      "verified": True, "match": "auto_title"}]
+                    if title else [])
+        result["review_queue"].append({
+            "cluster_id": cluster_id,
+            "paper_id": canonical.get("record_id"),
+            "id": canonical.get("record_id"),
+            "record_ids": [candidate.get("record_id")
+                           for candidate in cluster_candidates],
+            "title": title,
+            "year": canonical.get("year"),
+            "venue": canonical.get("venue"),
+            "doi": canonical.get("doi"),
+            "sources": [canonical.get("source")] if canonical.get("source") else [],
+            "relevance_label": "pending",
+            "label": "pending",
+            "decision": "review",
+            "relevance_class": "unclear",
+            "evidence_role": "none",
+            "matched_criteria": [],
+            "violated_criteria": [],
+            "unknown_criteria": [criterion["id"] for criterion in
+                                 (worklist.get("criteria") or [])
+                                 if criterion.get("essential")],
+            "evidence": evidence,
+            "reason": "finalize reconstructed a pending item; human screening "
+                      "is still required.",
+            "rationale": "finalize reconstructed a pending item; human screening "
+                         "is still required.",
+            "confidence": 0.0,
+            "needs_human": True,
+            "review_reasons": ["finalize reconstructed pending item"],
+            "provisional": True,
+            "auto_generated": True,
+            "provenance": [candidate.get("locator")
+                           for candidate in cluster_candidates],
+        })
+        decided.add(cluster_id)
+    for key in ("ranked_results", "review_queue", "excluded"):
+        for item in result.get(key) or []:
+            info = label_info(item.get("relevance_label") or item.get("label"),
+                              taxonomy) if MODULES_AVAILABLE else {}
+            item.setdefault("decision",
+                            info.get("decision",
+                                     "keep" if key == "ranked_results" else
+                                     "review" if key == "review_queue" else "exclude"))
+            item.setdefault("relevance_class",
+                            info.get("relevance_class", "unclear"))
+            item.setdefault("evidence_role", info.get("evidence_role", "none"))
+            item.setdefault("label_zh", info.get("zh", ""))
+    result.setdefault("ranked_results", [])
+    if not result.get("top_k"):
+        result["top_k"] = (result.get("ranked_results") or [])[:int(result["k"])]
+    result.setdefault("top_k_results", result["top_k"])
+    result.setdefault("top_k_expanded", result["top_k"])
+    candidates = result.get("candidates") or []
+    counts = {}
+    for candidate in candidates:
+        label = candidate.get("relevance_label") or candidate.get("label") or "pending"
+        counts[label] = counts.get(label, 0) + 1
+    result.setdefault("summary", {})
+    result["summary"].setdefault("records_input", len(candidates))
+    result["summary"].setdefault("clusters", len({c.get("cluster_id")
+                                                  for c in candidates}))
+    for label in ALL_LABELS:
+        result["summary"].setdefault(label if label != "exclude" else "excluded",
+                                     counts.get(label, 0))
+    result["summary"].setdefault("ranked", len(result.get("ranked_results") or []))
+    result["summary"].setdefault("k", result["k"])
+    result["summary"].setdefault("top_k_returned", len(result["top_k"]))
+    result["summary"].setdefault("top_k_expanded", len(result.get("top_k_expanded") or []))
+    result["summary"]["coverage_complete"] = bool(candidates)
+    if MODULES_AVAILABLE:
+        apply_contract(result, worklist.get("output_contract") or {})
+    write_json(args.out or result_path, result)
+    problems, notes = check_result(args.case, args.out or result_path,
+                                   args.input_dir,
+                                   extra_paths=getattr(args, "extra", None) or [],
+                                   pdf_mode=getattr(args, "pdf", "auto"))
+    print(json.dumps({
+        "status": result.get("status"),
+        "case_id": result.get("case_id"),
+        "output": str(args.out or result_path),
+        "check": "PASS" if not problems else "FAIL",
+        "check_problems": problems,
+        "notes": notes,
+    }, ensure_ascii=False, indent=2))
+    return 0
 
 # ---------------------------------------------------------------------------
 # selftest
@@ -2598,6 +3472,150 @@ def run_selftest():
         assert tie_result["summary"]["top_k_expanded"] == 4, \
             "tie at k boundary should expand the boundary group"
 
+        # Taxonomy, contract view, conflicts and new item fields.
+        assert result.get("taxonomy"), "taxonomy block missing"
+        assert isinstance(result.get("conflicts"), list), "conflicts missing"
+        assert result.get("contract_view"), "contract_view missing"
+        for item in result["ranked_results"]:
+            assert item.get("decision") == "keep"
+            assert item.get("relevance_class")
+            assert item.get("evidence_role")
+            assert item.get("label_zh")
+
+        # Auto fallback must cover every cluster without hand judgments.
+        auto_prepared = prepare(example_case, None)
+        auto_used, auto_count, auto_ids = auto_fill(
+            auto_prepared["worklist"], [], TAXONOMY)
+        assert auto_count == auto_prepared["worklist"]["cluster_count"]
+        auto_result = assemble(auto_prepared["worklist"], auto_used,
+                               auto_missing=False, taxonomy=TAXONOMY,
+                               weights=WEIGHTS)
+        assert auto_result["status"] == "partial"
+        assert auto_result["summary"]["coverage_complete"] is True
+        assert auto_result["ranked_results"]
+        auto_path = Path(tmp) / "auto_result.json"
+        write_json(auto_path, auto_result)
+        auto_problems, _ = check_result(example_case, auto_path)
+        assert not auto_problems, auto_problems
+
+        # A label that contradicts an essential criterion is downgraded.
+        auto_clusters = {cluster["cluster_id"]: cluster
+                         for cluster in auto_prepared["worklist"]["clusters"]}
+        auto_criteria = auto_prepared["worklist"]["criteria"]
+        conflict_raw = {
+            "cluster_id": "C001",
+            "label": "core",
+            "matched_criteria": ["I1"],
+            "violated_criteria": ["I1"],
+            "evidence": [{"field": "abstract",
+                          "quote": "We randomized 420 adults with condition Z to "
+                                   "intervention X or usual care."}],
+            "confidence": 0.9,
+        }
+        conflict_norm = normalize_judgment(conflict_raw, auto_clusters["C001"],
+                                           auto_criteria)
+        conflict_fixed, conflict_list = enforce_label_consistency(
+            conflict_norm, auto_clusters["C001"], auto_criteria, TAXONOMY)
+        assert conflict_fixed["label"] == "pending"
+        assert conflict_fixed.get("auto_degraded") is True
+        assert conflict_list
+
+        # Prefix stripping and PMID merge.
+        dedup_case = Path(tmp) / "dedup.json"
+        write_json(dedup_case, {
+            "case_id": "DEDUP-001",
+            "research_question": "q",
+            "candidates": [
+                {"record_id": "D1",
+                 "title": "Preprint: Trial of Q in adults with condition R",
+                 "abstract": "We randomized adults with condition R to Q; the "
+                             "primary outcome improved by 20%.",
+                 "authors": ["Dedup Author"], "year": 2022, "pmid": "12345678",
+                 "journal": "medRxiv", "doi": "10.1101/2022.01.01.22200002",
+                 "publication_type": "preprint"},
+                {"record_id": "D2",
+                 "title": "Trial of Q in adults with condition R",
+                 "abstract": "We randomized adults with condition R to Q; the "
+                             "primary outcome improved by 20%.",
+                 "authors": ["Dedup Author"], "year": 2023, "pmid": "12345678",
+                 "journal": "Journal of Synthetic Dedup",
+                 "doi": "10.9999/dedup.1", "publication_type": "journal-article"},
+                {"record_id": "D3",
+                 "title": "Trial of Q in adults with condition R",
+                 "abstract": "A different study with unrelated methods and a "
+                             "different cohort of older participants.",
+                 "authors": ["Other Author"], "year": 2018,
+                 "journal": "Different Journal", "doi": "10.9999/dedup.2",
+                 "publication_type": "journal-article"},
+            ],
+        })
+        dedup_prepared = prepare(dedup_case, None)
+        assert dedup_prepared["worklist"]["cluster_count"] == 2,             dedup_prepared["worklist"]["cluster_count"]
+        merged = [cluster for cluster in dedup_prepared["worklist"]["clusters"]
+                  if len(cluster["record_ids"]) == 2]
+        assert merged, "PMID/prefix duplicate was not merged"
+
+        # Nested output_contract is mirrored in contract_view.
+        nested_case = Path(tmp) / "nested.json"
+        write_json(nested_case, {
+            "case_id": "NESTED-001",
+            "research_question": "Does A help adults with Q?",
+            "inclusion_criteria": ["Adults with Q", "Randomized trial"],
+            "candidates": [
+                {"record_id": "N1",
+                 "title": "Randomized trial of A in adults with Q",
+                 "abstract": "Adults with Q were randomized to A; the outcome "
+                             "improved by 15% (95% CI 5-25).",
+                 "authors": ["Nested Author"], "year": 2021,
+                 "journal": "Nested Journal", "doi": "10.9999/nested.1",
+                 "publication_type": "journal-article"},
+            ],
+            "output_contract": {
+                "type": "object",
+                "required": ["case_id", "results"],
+                "properties": {
+                    "case_id": {"type": "string"},
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "paper_id": {"type": "string"},
+                                "relevance": {"type": "string"},
+                                "rank": {"type": "integer"},
+                                "reason": {"type": "string"},
+                            },
+                        },
+                    },
+                },
+            },
+        })
+        nested_prepared = prepare(nested_case, None)
+        nested_cluster = nested_prepared["worklist"]["clusters"][0]
+        nested_judgments = [{
+            "cluster_id": nested_cluster["cluster_id"],
+            "label": "core",
+            "matched_criteria": ["I1", "I2"],
+            "evidence": [{"field": "abstract",
+                          "quote": "Adults with Q were randomized to A; the outcome "
+                                   "improved by 15% (95% CI 5-25)."}],
+            "evidence_strength": "effect", "design_fit": "match",
+            "rationale": "Nested contract test.", "confidence": 0.9,
+            "needs_human": False,
+        }]
+        nested_result = assemble(nested_prepared["worklist"], nested_judgments,
+                                 auto_missing=False, taxonomy=TAXONOMY,
+                                 weights=WEIGHTS)
+        view = nested_result.get("contract_view") or {}
+        assert view.get("results") and view["results"][0]["paper_id"]
+        assert view["results"][0]["relevance"] == "core"
+        assert view["results"][0]["rank"] == 1
+        assert view["results"][0]["reason"]
+        nested_path = Path(tmp) / "nested_result.json"
+        write_json(nested_path, nested_result)
+        nested_problems, _ = check_result(nested_case, nested_path)
+        assert not nested_problems, nested_problems
+
     print(json.dumps({
         "status": "PASS",
         "checks": [
@@ -2607,6 +3625,11 @@ def run_selftest():
             "empty candidate set returns status empty",
             "all-tie set returns unique ranks and expands top-k at the boundary",
             "output_contract fields (results, evidence) present",
+            "taxonomy/decision/relevance_class/evidence_role present",
+            "auto fallback covers every cluster and is marked partial",
+            "label/evidence conflicts are downgraded to pending",
+            "preprint prefix + PMID duplicates are merged",
+            "nested output_contract is mirrored in contract_view",
         ],
         "example_result": str(examples_dir / "example_result.json"),
     }, ensure_ascii=False, indent=2))
@@ -2625,6 +3648,10 @@ def main(argv=None):
     prepare_parser.add_argument("--case", required=True)
     prepare_parser.add_argument("--input-dir", default=None)
     prepare_parser.add_argument("--workdir", required=True)
+    prepare_parser.add_argument("--extra", action="append", default=[])
+    prepare_parser.add_argument("--pdf", choices=["auto", "on", "off"],
+                                default="auto")
+    prepare_parser.add_argument("--profile", default=None)
 
     assemble_parser = subparsers.add_parser("assemble")
     assemble_parser.add_argument("--case", required=True)
@@ -2634,11 +3661,40 @@ def main(argv=None):
     assemble_parser.add_argument("--out", required=True)
     assemble_parser.add_argument("--report", default=None)
     assemble_parser.add_argument("--k", type=int, default=None)
+    assemble_parser.add_argument("--strict-missing", action="store_true")
+    assemble_parser.add_argument("--profile", default=None)
+
+    run_parser = subparsers.add_parser("run")
+    run_parser.add_argument("--case", required=True)
+    run_parser.add_argument("--input-dir", default=None)
+    run_parser.add_argument("--workdir", required=True)
+    run_parser.add_argument("--out", required=True)
+    run_parser.add_argument("--report", default=None)
+    run_parser.add_argument("--judgments", default=None)
+    run_parser.add_argument("--k", type=int, default=None)
+    run_parser.add_argument("--extra", action="append", default=[])
+    run_parser.add_argument("--pdf", choices=["auto", "on", "off"],
+                            default="auto")
+    run_parser.add_argument("--profile", default=None)
+    run_parser.add_argument("--no-auto", action="store_true")
 
     check_parser = subparsers.add_parser("check")
     check_parser.add_argument("--case", required=True)
     check_parser.add_argument("--result", required=True)
     check_parser.add_argument("--input-dir", default=None)
+    check_parser.add_argument("--extra", action="append", default=[])
+    check_parser.add_argument("--pdf", choices=["auto", "on", "off"],
+                              default="auto")
+
+    finalize_parser = subparsers.add_parser("finalize")
+    finalize_parser.add_argument("--case", required=True)
+    finalize_parser.add_argument("--result", required=True)
+    finalize_parser.add_argument("--out", default=None)
+    finalize_parser.add_argument("--input-dir", default=None)
+    finalize_parser.add_argument("--workdir", default=None)
+    finalize_parser.add_argument("--extra", action="append", default=[])
+    finalize_parser.add_argument("--pdf", choices=["auto", "on", "off"],
+                                 default="auto")
 
     subparsers.add_parser("selftest")
 
@@ -2647,8 +3703,12 @@ def main(argv=None):
         return command_prepare(args)
     if args.command == "assemble":
         return command_assemble(args)
+    if args.command == "run":
+        return command_run(args)
     if args.command == "check":
         return command_check(args)
+    if args.command == "finalize":
+        return command_finalize(args)
     if args.command == "selftest":
         return run_selftest()
     parser.print_help()

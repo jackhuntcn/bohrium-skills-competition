@@ -1,0 +1,198 @@
+{
+  "synthetic_example": true,
+  "notice": "SYNTHETIC benchmark case. All papers, authors, journals, DOIs and results are fictitious and must not be cited as scientific evidence. This is not an official organizer case.",
+  "case_id": "BENCH09-duplicates-conflicts",
+  "research_question": "In adults with condition R, is treatment T associated with a reduced risk of outcome O?",
+  "inclusion_criteria": [
+    "Adults with condition R",
+    "Primary observational or randomized study of treatment T",
+    "Reports outcome O"
+  ],
+  "exclusion_criteria": [
+    "Animal or in vitro study",
+    "Review, comment, or editorial",
+    "Retracted article"
+  ],
+  "time_range": "2015-2024",
+  "k": 4,
+  "output_contract": {
+    "required": [
+      "case_id",
+      "results",
+      "evidence",
+      "status",
+      "conflicts"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string"
+      },
+      "results": {
+        "type": "array"
+      },
+      "evidence": {
+        "type": "array"
+      },
+      "status": {
+        "type": "string"
+      },
+      "conflicts": {
+        "type": "array"
+      }
+    }
+  },
+  "candidates": [
+    {
+      "record_id": "B9-01",
+      "title": "Treatment T in adults with condition R: a prospective cohort study",
+      "abstract": "We followed 2,400 adults with condition R. Treatment T was associated with a reduced risk of outcome O (hazard ratio 0.62; 95% CI 0.48-0.80).",
+      "authors": [
+        "Synthetic Author N"
+      ],
+      "year": 2023,
+      "journal": "Synthetic Journal of Clinical Examples",
+      "doi": "10.9999/bench09.1",
+      "pmid": "90000001",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B9-02",
+      "title": "Treatment T in adults with condition R: a prospective cohort study",
+      "abstract": "We followed 2,400 adults with condition R. Treatment T was associated with a reduced risk of outcome O (hazard ratio 0.62; 95% CI 0.48-0.80).",
+      "authors": [
+        "Synthetic Author N"
+      ],
+      "year": 2023,
+      "journal": "Synthetic Journal of Clinical Examples",
+      "doi": "10.9999/bench09.1",
+      "pmid": "90000001",
+      "publication_type": "journal-article",
+      "source": "Embase duplicate export"
+    },
+    {
+      "record_id": "B9-03",
+      "title": "Preprint: Treatment T in adults with condition R: a prospective cohort study",
+      "abstract": "We followed 2,400 adults with condition R. Treatment T was associated with a reduced risk of outcome O (hazard ratio 0.62; 95% CI 0.48-0.80).",
+      "authors": [
+        "Synthetic Author N"
+      ],
+      "year": 2022,
+      "journal": "medRxiv",
+      "doi": "10.1101/2022.02.02.22200003",
+      "pmid": "90000001",
+      "publication_type": "preprint",
+      "source": "medRxiv"
+    },
+    {
+      "record_id": "B9-04",
+      "title": "Treatment T in adults with condition R: a prospective cohort study",
+      "abstract": "In a different cohort of adults with condition R, treatment T was not associated with outcome O after adjustment (hazard ratio 1.02; 95% CI 0.85-1.22).",
+      "authors": [
+        "Synthetic Author P"
+      ],
+      "year": 2015,
+      "journal": "Synthetic Journal of Negative Examples",
+      "doi": "10.9999/bench09.4",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B9-05",
+      "title": "Treatment T for outcome O in adults with condition R: a systematic review and meta-analysis",
+      "abstract": "We systematically reviewed observational and randomized studies of treatment T in adults with condition R and pooled outcome O; the pooled estimate was protective.",
+      "authors": [
+        "Synthetic Author Q"
+      ],
+      "year": 2021,
+      "journal": "Synthetic Reviews",
+      "doi": "10.9999/bench09.5",
+      "publication_type": "review",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B9-06",
+      "title": "RETRACTED: Treatment T for outcome O in adults with condition R: a cohort study",
+      "abstract": "This article has been retracted because the cohort could not be verified. Treatment T was reported to reduce outcome O.",
+      "authors": [
+        "Synthetic Author R"
+      ],
+      "year": 2020,
+      "journal": "Synthetic Journal of Clinical Examples",
+      "doi": "10.9999/bench09.6",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B9-07",
+      "title": "Treatment T for outcome O in adults with condition R: a cohort study",
+      "abstract": "",
+      "authors": [
+        "Synthetic Author S"
+      ],
+      "year": 2019,
+      "journal": "Synthetic Journal of Clinical Examples",
+      "doi": "10.9999/bench09.7",
+      "publication_type": "journal-article",
+      "source": "Scopus"
+    },
+    {
+      "record_id": "B9-08",
+      "title": "Treatment T for outcome O in adults with condition R: a mouse model study",
+      "abstract": "Mice with condition R received treatment T; outcome O was reduced in the treatment arm.",
+      "authors": [
+        "Synthetic Author U"
+      ],
+      "year": 2018,
+      "journal": "Synthetic Animal Models",
+      "doi": "10.9999/bench09.8",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B9-09",
+      "title": "Treatment T in adults with condition R: a prospective cohort study",
+      "abstract": "Conflicting export copy: in the same cohort of adults with condition R, treatment T showed no clear association with outcome O after adjustment (hazard ratio 0.95; 95% CI 0.80-1.13).",
+      "authors": [
+        "Synthetic Author N"
+      ],
+      "year": 2023,
+      "journal": "Synthetic Journal of Clinical Examples",
+      "doi": "10.9999/bench09.1",
+      "pmid": "90000001",
+      "publication_type": "journal-article",
+      "source": "Conflicting duplicate export"
+    },
+    {
+      "record_id": "B9-10",
+      "title": "Treatment T for outcome O in adults with condition R: an unrelated condition S study",
+      "abstract": "Adults with an unrelated condition S received treatment T in an observational study; a different outcome was reported.",
+      "authors": [
+        "Synthetic Author V"
+      ],
+      "year": 2017,
+      "journal": "Synthetic Journal of Other Examples",
+      "doi": "10.9999/bench09.10",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    }
+  ],
+  "gold": {
+    "record_labels": {
+      "B9-01": "core",
+      "B9-02": "core",
+      "B9-03": "core",
+      "B9-04": "pending",
+      "B9-05": "background",
+      "B9-06": "exclude",
+      "B9-07": "pending",
+      "B9-08": "exclude",
+      "B9-09": "core",
+      "B9-10": "exclude"
+    },
+    "key_records": [
+      "B9-01"
+    ],
+    "notes": "B9-01/02/03/09 are one study exported multiple times (published, duplicate, preprint, conflicting copy). B9-04 has the same title but is a different study with a conflicting result; keep separate and review. B9-05 is a review (background). B9-06 is retracted. B9-07 lacks an abstract. B9-08 is animal. B9-10 is off-topic."
+  }
+}

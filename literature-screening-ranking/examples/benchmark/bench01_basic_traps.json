@@ -1,0 +1,161 @@
+{
+  "synthetic_example": true,
+  "notice": "SYNTHETIC benchmark case. All papers, authors, journals, DOIs and results are fictitious and must not be cited as scientific evidence. This is not an official organizer case.",
+  "case_id": "BENCH01-basic-traps",
+  "research_question": "In adults with condition Z, does intervention X reduce outcome Y compared with usual care?",
+  "inclusion_criteria": [
+    "Adults (18 years or older) with condition Z",
+    "Randomized controlled trial of intervention X versus usual care",
+    "Reports outcome Y"
+  ],
+  "exclusion_criteria": [
+    "Pediatric or animal population",
+    "Not a primary randomized study"
+  ],
+  "time_range": "2015-2024",
+  "k": 3,
+  "output_contract": {
+    "required": [
+      "case_id",
+      "results",
+      "evidence",
+      "status"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string"
+      },
+      "results": {
+        "type": "array"
+      },
+      "evidence": {
+        "type": "array"
+      },
+      "status": {
+        "type": "string"
+      }
+    }
+  },
+  "candidates": [
+    {
+      "record_id": "B1-01",
+      "title": "A randomized trial of intervention X in adults with condition Z",
+      "abstract": "We randomized 420 adults with condition Z to intervention X or usual care. At 12 weeks, outcome Y improved by 18% (95% CI 9-27; p=0.001) with X versus usual care.",
+      "authors": [
+        "Synthetic Author A"
+      ],
+      "year": 2023,
+      "journal": "Synthetic Journal of Examples",
+      "doi": "10.9999/bench01.1",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B1-02",
+      "title": "Preprint: A randomized trial of intervention X in adults with condition Z",
+      "abstract": "We randomized 420 adults with condition Z to intervention X or usual care. At 12 weeks, outcome Y improved by 18% (95% CI 9-27) with X versus usual care.",
+      "authors": [
+        "Synthetic Author A"
+      ],
+      "year": 2022,
+      "journal": "medRxiv",
+      "doi": "10.1101/2022.01.01.22200001",
+      "publication_type": "preprint",
+      "source": "medRxiv"
+    },
+    {
+      "record_id": "B1-03",
+      "title": "A randomized trial of intervention X in adults with condition Z",
+      "abstract": "We randomized 420 adults with condition Z to intervention X or usual care. At 12 weeks, outcome Y improved by 18% (95% CI 9-27; p=0.001) with X versus usual care.",
+      "authors": [
+        "Synthetic Author A"
+      ],
+      "year": 2023,
+      "journal": "Synthetic Journal of Examples",
+      "doi": "10.9999/bench01.1",
+      "publication_type": "journal-article",
+      "source": "Scopus duplicate export"
+    },
+    {
+      "record_id": "B1-04",
+      "title": "Intervention X for outcome Y in adults with condition Z: a mouse model study",
+      "abstract": "Mice with condition Z received intervention X. Outcome Y improved in the treatment arm, suggesting a mechanism.",
+      "authors": [
+        "Synthetic Author B"
+      ],
+      "year": 2021,
+      "journal": "Synthetic Animal Models",
+      "doi": "10.9999/bench01.4",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B1-05",
+      "title": "Intervention X for outcome Y in adults with condition Z: a systematic review and meta-analysis",
+      "abstract": "We systematically reviewed randomized trials of intervention X in adults with condition Z and pooled outcome Y; the pooled effect was positive.",
+      "authors": [
+        "Synthetic Author C"
+      ],
+      "year": 2020,
+      "journal": "Synthetic Reviews",
+      "doi": "10.9999/bench01.5",
+      "publication_type": "review",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B1-06",
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+      "abstract": "",
+      "authors": [
+        "Synthetic Author D"
+      ],
+      "year": 2019,
+      "journal": "Synthetic Journal of Examples",
+      "doi": "10.9999/bench01.6",
+      "publication_type": "journal-article",
+      "source": "Scopus"
+    },
+    {
+      "record_id": "B1-07",
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial measuring outcome W",
+      "abstract": "Adults with condition Z received intervention X in a randomized trial; outcome W changed, but outcome Y was not measured.",
+      "authors": [
+        "Synthetic Author E"
+      ],
+      "year": 2018,
+      "journal": "Synthetic Journal of Examples",
+      "doi": "10.9999/bench01.7",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B1-08",
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial in an unrelated disease area",
+      "abstract": "Adults with an unrelated disease received intervention X in a randomized trial; a different outcome improved.",
+      "authors": [
+        "Synthetic Author F"
+      ],
+      "year": 2017,
+      "journal": "Synthetic Journal of Examples",
+      "doi": "10.9999/bench01.8",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    }
+  ],
+  "gold": {
+    "record_labels": {
+      "B1-01": "core",
+      "B1-02": "core",
+      "B1-03": "core",
+      "B1-04": "exclude",
+      "B1-05": "background",
+      "B1-06": "pending",
+      "B1-07": "partial",
+      "B1-08": "exclude"
+    },
+    "key_records": [
+      "B1-01"
+    ],
+    "notes": "B1-01/02/03 are one study (published + preprint + duplicate export). B1-04 is a mouse keyword trap. B1-05 is background only. B1-06 lacks an abstract. B1-07 measures a different outcome. B1-08 is off-topic."
+  }
+}
