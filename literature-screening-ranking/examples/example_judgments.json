@@ -1,0 +1,131 @@
+{
+  "case_id": "EXAMPLE-synthetic-001",
+  "judgments": [
+    {
+      "cluster_id": "C001",
+      "label": "core",
+      "matched_criteria": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "violated_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care."
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)"
+        }
+      ],
+      "evidence_strength": "effect",
+      "design_fit": "match",
+      "within_time_range": true,
+      "rationale": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "confidence": 0.95,
+      "needs_human": false,
+      "duplicate_note": "Published version preferred; preprint and second-export IDs retained."
+    },
+    {
+      "cluster_id": "C002",
+      "label": "exclude",
+      "matched_criteria": [],
+      "violated_criteria": [
+        "E1"
+      ],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Intervention X for outcome Y in a mouse model of condition Z"
+        },
+        {
+          "field": "abstract",
+          "quote": "Mice with condition Z received intervention X."
+        }
+      ],
+      "evidence_strength": "method",
+      "design_fit": "mismatch",
+      "within_time_range": true,
+      "rationale": "Keyword trap: correct intervention and outcome terms, but the object is a mouse model, not adults; explicit exclusion E1.",
+      "confidence": 0.95,
+      "needs_human": false,
+      "duplicate_note": ""
+    },
+    {
+      "cluster_id": "C003",
+      "label": "background",
+      "matched_criteria": [
+        "I1",
+        "I3"
+      ],
+      "violated_criteria": [
+        "E2"
+      ],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis"
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z"
+        }
+      ],
+      "evidence_strength": "method",
+      "design_fit": "weaker",
+      "within_time_range": true,
+      "rationale": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "confidence": 0.8,
+      "needs_human": false,
+      "duplicate_note": ""
+    },
+    {
+      "cluster_id": "C004",
+      "label": "pending",
+      "matched_criteria": [],
+      "violated_criteria": [],
+      "unknown_criteria": [
+        "I2"
+      ],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Intervention X for outcome Y in adults with condition Z: a randomized trial"
+        }
+      ],
+      "evidence_strength": "title_only",
+      "design_fit": "unclear",
+      "within_time_range": true,
+      "rationale": "Title suggests a randomized trial in the right population, but the abstract is missing; cannot verify outcome Y or the design from supplied text.",
+      "confidence": 0.3,
+      "needs_human": true,
+      "duplicate_note": ""
+    },
+    {
+      "cluster_id": "C005",
+      "label": "partial",
+      "matched_criteria": [
+        "I1"
+      ],
+      "violated_criteria": [
+        "I3"
+      ],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured."
+        }
+      ],
+      "evidence_strength": "method",
+      "design_fit": "acceptable",
+      "within_time_range": true,
+      "rationale": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "confidence": 0.75,
+      "needs_human": false,
+      "duplicate_note": ""
+    }
+  ],
+  "global_notes": "Synthetic example only. Not a real paper and not an official case answer."
+}

@@ -1,0 +1,108 @@
+{
+  "case_id": "EXAMPLE-synthetic-001",
+  "research_question": "In adults with condition Z, does intervention X reduce outcome Y compared with usual care?",
+  "inclusion_criteria": [
+    "Adults (18 years or older) with condition Z",
+    "Randomized controlled trial of intervention X versus usual care",
+    "Reports outcome Y"
+  ],
+  "exclusion_criteria": [
+    "Pediatric or animal population",
+    "Not a primary randomized study"
+  ],
+  "time_range": "2015-2024",
+  "k": 3,
+  "candidates": [
+    {
+      "record_id": "SYN-001",
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "abstract": "We randomized 420 adults with condition Z to intervention X or usual care. At 12 weeks, outcome Y improved by 18% (95% CI 9-27; p=0.001) with X versus usual care.",
+      "authors": [
+        "Example A"
+      ],
+      "year": 2023,
+      "journal": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "publication_type": "journal-article"
+    },
+    {
+      "record_id": "SYN-001-PREPRINT",
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "abstract": "We randomized 420 adults with condition Z to intervention X or usual care. At 12 weeks, outcome Y improved by 18%.",
+      "authors": [
+        "Example A"
+      ],
+      "year": 2022,
+      "journal": "medRxiv",
+      "doi": "10.1101/2022.01.01.22200001",
+      "publication_type": "preprint"
+    },
+    {
+      "record_id": "SYN-001-EXPORT2",
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "abstract": "We randomized 420 adults with condition Z to intervention X or usual care. At 12 weeks, outcome Y improved by 18% (95% CI 9-27; p=0.001).",
+      "authors": [
+        "Example A"
+      ],
+      "year": 2023,
+      "journal": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "publication_type": "journal-article",
+      "source": "Second export"
+    },
+    {
+      "record_id": "SYN-002",
+      "title": "Intervention X for outcome Y in a mouse model of condition Z",
+      "abstract": "Mice with condition Z received intervention X. Outcome Y improved in the treatment arm, suggesting a mechanism.",
+      "authors": [
+        "Example B"
+      ],
+      "year": 2021,
+      "journal": "Journal of Synthetic Animal Models",
+      "doi": "10.9999/syn.002",
+      "publication_type": "journal-article"
+    },
+    {
+      "record_id": "SYN-003",
+      "title": "Intervention X for condition Z: a systematic review and meta-analysis",
+      "abstract": "We systematically reviewed randomized trials of intervention X in adults with condition Z and pooled outcome Y; the pooled effect was positive.",
+      "authors": [
+        "Example C"
+      ],
+      "year": 2020,
+      "journal": "Synthetic Reviews",
+      "doi": "10.9999/syn.003",
+      "publication_type": "review"
+    },
+    {
+      "record_id": "SYN-004",
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+      "abstract": "",
+      "authors": [
+        "Example D"
+      ],
+      "year": 2019,
+      "journal": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.004",
+      "publication_type": "journal-article"
+    },
+    {
+      "record_id": "SYN-005",
+      "title": "Intervention X and a different outcome W in adults with condition Z",
+      "abstract": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+      "authors": [
+        "Example E"
+      ],
+      "year": 2018,
+      "journal": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.005",
+      "publication_type": "journal-article"
+    }
+  ],
+  "output_contract": {
+    "case_id": "string",
+    "status": "string",
+    "results": "ranked list",
+    "evidence": "list of evidence records"
+  }
+}

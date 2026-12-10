@@ -1,0 +1,2005 @@
+{
+  "case_id": "EXAMPLE-synthetic-001",
+  "status": "ok",
+  "research_question": "In adults with condition Z, does intervention X reduce outcome Y compared with usual care?",
+  "scope": {
+    "criteria": [
+      {
+        "id": "I1",
+        "type": "inclusion",
+        "text": "Adults (18 years or older) with condition Z",
+        "essential": true,
+        "source_path": "inclusion_criteria[0]",
+        "keywords": [
+          "adults",
+          "years",
+          "older",
+          "condition"
+        ]
+      },
+      {
+        "id": "I2",
+        "type": "inclusion",
+        "text": "Randomized controlled trial of intervention X versus usual care",
+        "essential": true,
+        "source_path": "inclusion_criteria[1]",
+        "keywords": [
+          "randomized",
+          "controlled",
+          "trial",
+          "intervention",
+          "usual",
+          "care"
+        ]
+      },
+      {
+        "id": "I3",
+        "type": "inclusion",
+        "text": "Reports outcome Y",
+        "essential": true,
+        "source_path": "inclusion_criteria[2]",
+        "keywords": [
+          "reports",
+          "outcome"
+        ]
+      },
+      {
+        "id": "E1",
+        "type": "exclusion",
+        "text": "Pediatric or animal population",
+        "essential": true,
+        "source_path": "exclusion_criteria[0]",
+        "keywords": [
+          "pediatric",
+          "animal",
+          "population"
+        ]
+      },
+      {
+        "id": "E2",
+        "type": "exclusion",
+        "text": "Not a primary randomized study",
+        "essential": true,
+        "source_path": "exclusion_criteria[1]",
+        "keywords": [
+          "primary",
+          "randomized"
+        ]
+      },
+      {
+        "id": "S1",
+        "type": "scope",
+        "text": "2015-2024",
+        "essential": true,
+        "source_path": "time_range",
+        "keywords": []
+      }
+    ],
+    "time_range": "2015-2024",
+    "source_snapshot": [
+      "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json"
+    ]
+  },
+  "summary": {
+    "records_input": 7,
+    "clusters": 5,
+    "core": 1,
+    "direct": 0,
+    "partial": 1,
+    "background": 1,
+    "pending": 1,
+    "excluded": 1,
+    "ranked": 3,
+    "k": 3,
+    "top_k_returned": 3,
+    "top_k_expanded": 3,
+    "top_k_boundary_expanded": false,
+    "duplicate_clusters": 1,
+    "records_merged": 2,
+    "coverage_complete": true
+  },
+  "k": 3,
+  "ranked_results": [
+    {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "id": "SYN-001-EXPORT2",
+      "record_ids": [
+        "SYN-001",
+        "SYN-001-PREPRINT",
+        "SYN-001-EXPORT2"
+      ],
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2023,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "sources": [
+        "Second export"
+      ],
+      "relevance_label": "core",
+      "label": "core",
+      "matched_criteria": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "violated_criteria": [],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "rationale": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "confidence": 0.95,
+      "needs_human": false,
+      "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "preprint_and_published",
+      "score": 92,
+      "score_breakdown": {
+        "tier": 45,
+        "criteria": 12,
+        "evidence": 12,
+        "design": 12,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "effect",
+      "design_fit": "match",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[0]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[1]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[2]"
+        }
+      ],
+      "rank": 1,
+      "tie_group": "T1",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "id": "SYN-005",
+      "record_ids": [
+        "SYN-005"
+      ],
+      "title": "Intervention X and a different outcome W in adults with condition Z",
+      "year": 2018,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.005",
+      "sources": [],
+      "relevance_label": "partial",
+      "label": "partial",
+      "matched_criteria": [
+        "I1"
+      ],
+      "violated_criteria": [
+        "I3"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "rationale": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "confidence": 0.75,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 55,
+      "score_breakdown": {
+        "tier": 24,
+        "criteria": 4,
+        "evidence": 8,
+        "design": 8,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "acceptable",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[6]"
+        }
+      ],
+      "rank": 2,
+      "tie_group": "T2",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "id": "SYN-003",
+      "record_ids": [
+        "SYN-003"
+      ],
+      "title": "Intervention X for condition Z: a systematic review and meta-analysis",
+      "year": 2020,
+      "venue": "Synthetic Reviews",
+      "doi": "10.9999/syn.003",
+      "sources": [],
+      "relevance_label": "background",
+      "label": "background",
+      "matched_criteria": [
+        "I1",
+        "I3"
+      ],
+      "violated_criteria": [
+        "E2"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "rationale": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "confidence": 0.8,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 41,
+      "score_breakdown": {
+        "tier": 10,
+        "criteria": 8,
+        "evidence": 8,
+        "design": 4,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "weaker",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[4]"
+        }
+      ],
+      "rank": 3,
+      "tie_group": "T3",
+      "decision": "keep"
+    }
+  ],
+  "top_k": [
+    {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "id": "SYN-001-EXPORT2",
+      "record_ids": [
+        "SYN-001",
+        "SYN-001-PREPRINT",
+        "SYN-001-EXPORT2"
+      ],
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2023,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "sources": [
+        "Second export"
+      ],
+      "relevance_label": "core",
+      "label": "core",
+      "matched_criteria": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "violated_criteria": [],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "rationale": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "confidence": 0.95,
+      "needs_human": false,
+      "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "preprint_and_published",
+      "score": 92,
+      "score_breakdown": {
+        "tier": 45,
+        "criteria": 12,
+        "evidence": 12,
+        "design": 12,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "effect",
+      "design_fit": "match",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[0]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[1]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[2]"
+        }
+      ],
+      "rank": 1,
+      "tie_group": "T1",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "id": "SYN-005",
+      "record_ids": [
+        "SYN-005"
+      ],
+      "title": "Intervention X and a different outcome W in adults with condition Z",
+      "year": 2018,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.005",
+      "sources": [],
+      "relevance_label": "partial",
+      "label": "partial",
+      "matched_criteria": [
+        "I1"
+      ],
+      "violated_criteria": [
+        "I3"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "rationale": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "confidence": 0.75,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 55,
+      "score_breakdown": {
+        "tier": 24,
+        "criteria": 4,
+        "evidence": 8,
+        "design": 8,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "acceptable",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[6]"
+        }
+      ],
+      "rank": 2,
+      "tie_group": "T2",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "id": "SYN-003",
+      "record_ids": [
+        "SYN-003"
+      ],
+      "title": "Intervention X for condition Z: a systematic review and meta-analysis",
+      "year": 2020,
+      "venue": "Synthetic Reviews",
+      "doi": "10.9999/syn.003",
+      "sources": [],
+      "relevance_label": "background",
+      "label": "background",
+      "matched_criteria": [
+        "I1",
+        "I3"
+      ],
+      "violated_criteria": [
+        "E2"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "rationale": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "confidence": 0.8,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 41,
+      "score_breakdown": {
+        "tier": 10,
+        "criteria": 8,
+        "evidence": 8,
+        "design": 4,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "weaker",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[4]"
+        }
+      ],
+      "rank": 3,
+      "tie_group": "T3",
+      "decision": "keep"
+    }
+  ],
+  "top_k_results": [
+    {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "id": "SYN-001-EXPORT2",
+      "record_ids": [
+        "SYN-001",
+        "SYN-001-PREPRINT",
+        "SYN-001-EXPORT2"
+      ],
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2023,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "sources": [
+        "Second export"
+      ],
+      "relevance_label": "core",
+      "label": "core",
+      "matched_criteria": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "violated_criteria": [],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "rationale": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "confidence": 0.95,
+      "needs_human": false,
+      "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "preprint_and_published",
+      "score": 92,
+      "score_breakdown": {
+        "tier": 45,
+        "criteria": 12,
+        "evidence": 12,
+        "design": 12,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "effect",
+      "design_fit": "match",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[0]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[1]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[2]"
+        }
+      ],
+      "rank": 1,
+      "tie_group": "T1",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "id": "SYN-005",
+      "record_ids": [
+        "SYN-005"
+      ],
+      "title": "Intervention X and a different outcome W in adults with condition Z",
+      "year": 2018,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.005",
+      "sources": [],
+      "relevance_label": "partial",
+      "label": "partial",
+      "matched_criteria": [
+        "I1"
+      ],
+      "violated_criteria": [
+        "I3"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "rationale": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "confidence": 0.75,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 55,
+      "score_breakdown": {
+        "tier": 24,
+        "criteria": 4,
+        "evidence": 8,
+        "design": 8,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "acceptable",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[6]"
+        }
+      ],
+      "rank": 2,
+      "tie_group": "T2",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "id": "SYN-003",
+      "record_ids": [
+        "SYN-003"
+      ],
+      "title": "Intervention X for condition Z: a systematic review and meta-analysis",
+      "year": 2020,
+      "venue": "Synthetic Reviews",
+      "doi": "10.9999/syn.003",
+      "sources": [],
+      "relevance_label": "background",
+      "label": "background",
+      "matched_criteria": [
+        "I1",
+        "I3"
+      ],
+      "violated_criteria": [
+        "E2"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "rationale": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "confidence": 0.8,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 41,
+      "score_breakdown": {
+        "tier": 10,
+        "criteria": 8,
+        "evidence": 8,
+        "design": 4,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "weaker",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[4]"
+        }
+      ],
+      "rank": 3,
+      "tie_group": "T3",
+      "decision": "keep"
+    }
+  ],
+  "top_k_expanded": [
+    {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "id": "SYN-001-EXPORT2",
+      "record_ids": [
+        "SYN-001",
+        "SYN-001-PREPRINT",
+        "SYN-001-EXPORT2"
+      ],
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2023,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "sources": [
+        "Second export"
+      ],
+      "relevance_label": "core",
+      "label": "core",
+      "matched_criteria": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "violated_criteria": [],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "rationale": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "confidence": 0.95,
+      "needs_human": false,
+      "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "preprint_and_published",
+      "score": 92,
+      "score_breakdown": {
+        "tier": 45,
+        "criteria": 12,
+        "evidence": 12,
+        "design": 12,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "effect",
+      "design_fit": "match",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[0]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[1]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[2]"
+        }
+      ],
+      "rank": 1,
+      "tie_group": "T1",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "id": "SYN-005",
+      "record_ids": [
+        "SYN-005"
+      ],
+      "title": "Intervention X and a different outcome W in adults with condition Z",
+      "year": 2018,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.005",
+      "sources": [],
+      "relevance_label": "partial",
+      "label": "partial",
+      "matched_criteria": [
+        "I1"
+      ],
+      "violated_criteria": [
+        "I3"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "rationale": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "confidence": 0.75,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 55,
+      "score_breakdown": {
+        "tier": 24,
+        "criteria": 4,
+        "evidence": 8,
+        "design": 8,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "acceptable",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[6]"
+        }
+      ],
+      "rank": 2,
+      "tie_group": "T2",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "id": "SYN-003",
+      "record_ids": [
+        "SYN-003"
+      ],
+      "title": "Intervention X for condition Z: a systematic review and meta-analysis",
+      "year": 2020,
+      "venue": "Synthetic Reviews",
+      "doi": "10.9999/syn.003",
+      "sources": [],
+      "relevance_label": "background",
+      "label": "background",
+      "matched_criteria": [
+        "I1",
+        "I3"
+      ],
+      "violated_criteria": [
+        "E2"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "rationale": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "confidence": 0.8,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 41,
+      "score_breakdown": {
+        "tier": 10,
+        "criteria": 8,
+        "evidence": 8,
+        "design": 4,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "weaker",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[4]"
+        }
+      ],
+      "rank": 3,
+      "tie_group": "T3",
+      "decision": "keep"
+    }
+  ],
+  "review_queue": [
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "id": "SYN-003",
+      "record_ids": [
+        "SYN-003"
+      ],
+      "title": "Intervention X for condition Z: a systematic review and meta-analysis",
+      "year": 2020,
+      "venue": "Synthetic Reviews",
+      "doi": "10.9999/syn.003",
+      "sources": [],
+      "relevance_label": "background",
+      "label": "background",
+      "matched_criteria": [
+        "I1",
+        "I3"
+      ],
+      "violated_criteria": [
+        "E2"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "rationale": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "confidence": 0.8,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 41,
+      "score_breakdown": {
+        "tier": 10,
+        "criteria": 8,
+        "evidence": 8,
+        "design": 4,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "weaker",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[4]"
+        }
+      ],
+      "decision": "review",
+      "review_reasons": [
+        "violated criteria on a retained record"
+      ]
+    },
+    {
+      "cluster_id": "C004",
+      "paper_id": "SYN-004",
+      "id": "SYN-004",
+      "record_ids": [
+        "SYN-004"
+      ],
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2019,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.004",
+      "sources": [],
+      "relevance_label": "pending",
+      "label": "pending",
+      "matched_criteria": [],
+      "violated_criteria": [],
+      "unknown_criteria": [
+        "I2"
+      ],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+          "record_id": "SYN-004",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Title suggests a randomized trial in the right population, but the abstract is missing; cannot verify outcome Y or the design from supplied text.",
+      "rationale": "Title suggests a randomized trial in the right population, but the abstract is missing; cannot verify outcome Y or the design from supplied text.",
+      "confidence": 0.3,
+      "needs_human": true,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 20,
+      "score_breakdown": {
+        "tier": 0,
+        "criteria": 0,
+        "evidence": 8,
+        "design": 2,
+        "recency": 6,
+        "completeness": 4
+      },
+      "evidence_strength": "method",
+      "design_fit": "unclear",
+      "within_time_range": true,
+      "missing_fields": [
+        "abstract"
+      ],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[5]"
+        }
+      ],
+      "decision": "review",
+      "provisional_label": "pending",
+      "review_reasons": [
+        "label pending",
+        "flagged for human review",
+        "low confidence (0.30)",
+        "missing material metadata: abstract",
+        "unresolved essential criteria: I2"
+      ]
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "id": "SYN-005",
+      "record_ids": [
+        "SYN-005"
+      ],
+      "title": "Intervention X and a different outcome W in adults with condition Z",
+      "year": 2018,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.005",
+      "sources": [],
+      "relevance_label": "partial",
+      "label": "partial",
+      "matched_criteria": [
+        "I1"
+      ],
+      "violated_criteria": [
+        "I3"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "rationale": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "confidence": 0.75,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 55,
+      "score_breakdown": {
+        "tier": 24,
+        "criteria": 4,
+        "evidence": 8,
+        "design": 8,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "acceptable",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[6]"
+        }
+      ],
+      "decision": "review",
+      "review_reasons": [
+        "violated criteria on a retained record"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "cluster_id": "C002",
+      "paper_id": "SYN-002",
+      "id": "SYN-002",
+      "record_ids": [
+        "SYN-002"
+      ],
+      "title": "Intervention X for outcome Y in a mouse model of condition Z",
+      "year": 2021,
+      "venue": "Journal of Synthetic Animal Models",
+      "doi": "10.9999/syn.002",
+      "sources": [],
+      "relevance_label": "exclude",
+      "label": "exclude",
+      "matched_criteria": [],
+      "violated_criteria": [
+        "E1"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Intervention X for outcome Y in a mouse model of condition Z",
+          "record_id": "SYN-002",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "Mice with condition Z received intervention X.",
+          "record_id": "SYN-002",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Keyword trap: correct intervention and outcome terms, but the object is a mouse model, not adults; explicit exclusion E1.",
+      "rationale": "Keyword trap: correct intervention and outcome terms, but the object is a mouse model, not adults; explicit exclusion E1.",
+      "confidence": 0.95,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 19,
+      "score_breakdown": {
+        "tier": 0,
+        "criteria": 0,
+        "evidence": 8,
+        "design": 0,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "mismatch",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[3]"
+        }
+      ],
+      "decision": "exclude",
+      "exclusion_reasons": [
+        "Keyword trap: correct intervention and outcome terms, but the object is a mouse model, not adults; explicit exclusion E1.",
+        "violated: E1"
+      ],
+      "review_reasons": []
+    }
+  ],
+  "candidates": [
+    {
+      "record_id": "SYN-001",
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2023,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "source": "",
+      "source_label": null,
+      "publication_type": "journal-article",
+      "has_full_text": false,
+      "locator": {
+        "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+        "path": "candidates[0]"
+      },
+      "cluster_id": "C001",
+      "is_canonical": false,
+      "relevance_label": "core",
+      "label": "core",
+      "decision": "keep",
+      "duplicate_of": "SYN-001-EXPORT2",
+      "version_status": "published",
+      "missing_fields": []
+    },
+    {
+      "record_id": "SYN-001-PREPRINT",
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2022,
+      "venue": "medRxiv",
+      "doi": "10.1101/2022.01.01.22200001",
+      "source": "",
+      "source_label": null,
+      "publication_type": "preprint",
+      "has_full_text": false,
+      "locator": {
+        "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+        "path": "candidates[1]"
+      },
+      "cluster_id": "C001",
+      "is_canonical": false,
+      "relevance_label": "core",
+      "label": "core",
+      "decision": "keep",
+      "duplicate_of": "SYN-001-EXPORT2",
+      "version_status": "preprint",
+      "missing_fields": []
+    },
+    {
+      "record_id": "SYN-001-EXPORT2",
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2023,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "source": "Second export",
+      "source_label": null,
+      "publication_type": "journal-article",
+      "has_full_text": false,
+      "locator": {
+        "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+        "path": "candidates[2]"
+      },
+      "cluster_id": "C001",
+      "is_canonical": true,
+      "relevance_label": "core",
+      "label": "core",
+      "decision": "keep",
+      "duplicate_of": null,
+      "version_status": "published",
+      "missing_fields": []
+    },
+    {
+      "record_id": "SYN-002",
+      "title": "Intervention X for outcome Y in a mouse model of condition Z",
+      "year": 2021,
+      "venue": "Journal of Synthetic Animal Models",
+      "doi": "10.9999/syn.002",
+      "source": "",
+      "source_label": null,
+      "publication_type": "journal-article",
+      "has_full_text": false,
+      "locator": {
+        "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+        "path": "candidates[3]"
+      },
+      "cluster_id": "C002",
+      "is_canonical": true,
+      "relevance_label": "exclude",
+      "label": "exclude",
+      "decision": "exclude",
+      "duplicate_of": null,
+      "version_status": "published",
+      "missing_fields": []
+    },
+    {
+      "record_id": "SYN-003",
+      "title": "Intervention X for condition Z: a systematic review and meta-analysis",
+      "year": 2020,
+      "venue": "Synthetic Reviews",
+      "doi": "10.9999/syn.003",
+      "source": "",
+      "source_label": null,
+      "publication_type": "review",
+      "has_full_text": false,
+      "locator": {
+        "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+        "path": "candidates[4]"
+      },
+      "cluster_id": "C003",
+      "is_canonical": true,
+      "relevance_label": "background",
+      "label": "background",
+      "decision": "keep",
+      "duplicate_of": null,
+      "version_status": "published",
+      "missing_fields": []
+    },
+    {
+      "record_id": "SYN-004",
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2019,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.004",
+      "source": "",
+      "source_label": null,
+      "publication_type": "journal-article",
+      "has_full_text": false,
+      "locator": {
+        "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+        "path": "candidates[5]"
+      },
+      "cluster_id": "C004",
+      "is_canonical": true,
+      "relevance_label": "pending",
+      "label": "pending",
+      "decision": "review",
+      "duplicate_of": null,
+      "version_status": "published",
+      "missing_fields": [
+        "abstract"
+      ]
+    },
+    {
+      "record_id": "SYN-005",
+      "title": "Intervention X and a different outcome W in adults with condition Z",
+      "year": 2018,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.005",
+      "source": "",
+      "source_label": null,
+      "publication_type": "journal-article",
+      "has_full_text": false,
+      "locator": {
+        "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+        "path": "candidates[6]"
+      },
+      "cluster_id": "C005",
+      "is_canonical": true,
+      "relevance_label": "partial",
+      "label": "partial",
+      "decision": "keep",
+      "duplicate_of": null,
+      "version_status": "published",
+      "missing_fields": []
+    }
+  ],
+  "duplicate_clusters": [
+    {
+      "cluster_id": "C001",
+      "canonical_record_id": "SYN-001-EXPORT2",
+      "record_ids": [
+        "SYN-001",
+        "SYN-001-PREPRINT",
+        "SYN-001-EXPORT2"
+      ],
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "reasons": [
+        "duplicate export or multiple sources",
+        "preprint/published version",
+        "same normalized title",
+        "same title + author/year support",
+        "shared DOI"
+      ],
+      "version_status": "preprint_and_published",
+      "doi_list": [
+        "10.1101/2022.01.01.22200001",
+        "10.9999/syn.001"
+      ]
+    }
+  ],
+  "evidence_log": [
+    {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "label": "core",
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "label": "partial",
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "label": "background",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "label": "background",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C004",
+      "paper_id": "SYN-004",
+      "label": "pending",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+          "record_id": "SYN-004",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "label": "partial",
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C002",
+      "paper_id": "SYN-002",
+      "label": "exclude",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Intervention X for outcome Y in a mouse model of condition Z",
+          "record_id": "SYN-002",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "Mice with condition Z received intervention X.",
+          "record_id": "SYN-002",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    }
+  ],
+  "uncertainties": [
+    "C001 merges preprint and published versions; verify the published record",
+    "C001 has multiple DOIs: 10.1101/2022.01.01.22200001, 10.9999/syn.001",
+    "C004 missing abstract"
+  ],
+  "warnings": [],
+  "method": {
+    "name": "evidence-grounded-screening",
+    "version": "1.0.0",
+    "pipeline": [
+      "prepare",
+      "judge",
+      "assemble",
+      "check"
+    ],
+    "weights": {
+      "tier": {
+        "core": 45,
+        "direct": 38,
+        "partial": 24,
+        "background": 10,
+        "pending": 0,
+        "exclude": 0
+      },
+      "criteria_per_match": 4,
+      "criteria_cap": 20,
+      "evidence": {
+        "effect": 12,
+        "method": 8,
+        "population": 6,
+        "title_only": 2,
+        "none": 0
+      },
+      "design": {
+        "match": 12,
+        "acceptable": 8,
+        "weaker": 4,
+        "unclear": 2,
+        "mismatch": 0
+      },
+      "recency": {
+        "inside": 6,
+        "unknown": 2,
+        "outside": 0
+      },
+      "completeness_cap": 5
+    },
+    "tie_breakers": [
+      "score",
+      "tier",
+      "essential_criteria",
+      "evidence",
+      "design",
+      "year",
+      "published_over_preprint",
+      "completeness",
+      "stable_id"
+    ],
+    "screening_rules": [
+      "one decision per study cluster",
+      "missing abstract -> pending unless title clearly fails",
+      "explicit exclusion outranks vague inclusion",
+      "keyword-trap checks are mandatory"
+    ],
+    "generated_by": "weekly-skill/scripts/screen.py"
+  },
+  "generated_at": "2026-12-10T02:36:05Z",
+  "output_contract": {
+    "case_id": "string",
+    "status": "string",
+    "results": "ranked list",
+    "evidence": "list of evidence records"
+  },
+  "results": [
+    {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "id": "SYN-001-EXPORT2",
+      "record_ids": [
+        "SYN-001",
+        "SYN-001-PREPRINT",
+        "SYN-001-EXPORT2"
+      ],
+      "title": "Intervention X versus usual care for outcome Y in adults with condition Z: a randomized trial",
+      "year": 2023,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.001",
+      "sources": [
+        "Second export"
+      ],
+      "relevance_label": "core",
+      "label": "core",
+      "matched_criteria": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "violated_criteria": [],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "rationale": "Randomized adults with condition Z; reports outcome Y with an effect estimate. Preprint and duplicate export merged into this cluster.",
+      "confidence": 0.95,
+      "needs_human": false,
+      "duplicate_note": "Published version preferred; preprint and second-export IDs retained.",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "preprint_and_published",
+      "score": 92,
+      "score_breakdown": {
+        "tier": 45,
+        "criteria": 12,
+        "evidence": 12,
+        "design": 12,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "effect",
+      "design_fit": "match",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[0]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[1]"
+        },
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[2]"
+        }
+      ],
+      "rank": 1,
+      "tie_group": "T1",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "id": "SYN-005",
+      "record_ids": [
+        "SYN-005"
+      ],
+      "title": "Intervention X and a different outcome W in adults with condition Z",
+      "year": 2018,
+      "venue": "Journal of Synthetic Examples",
+      "doi": "10.9999/syn.005",
+      "sources": [],
+      "relevance_label": "partial",
+      "label": "partial",
+      "matched_criteria": [
+        "I1"
+      ],
+      "violated_criteria": [
+        "I3"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "rationale": "Right population and intervention, but outcome Y was not measured; indirect only.",
+      "confidence": 0.75,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 55,
+      "score_breakdown": {
+        "tier": 24,
+        "criteria": 4,
+        "evidence": 8,
+        "design": 8,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "acceptable",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[6]"
+        }
+      ],
+      "rank": 2,
+      "tie_group": "T2",
+      "decision": "keep"
+    },
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "id": "SYN-003",
+      "record_ids": [
+        "SYN-003"
+      ],
+      "title": "Intervention X for condition Z: a systematic review and meta-analysis",
+      "year": 2020,
+      "venue": "Synthetic Reviews",
+      "doi": "10.9999/syn.003",
+      "sources": [],
+      "relevance_label": "background",
+      "label": "background",
+      "matched_criteria": [
+        "I1",
+        "I3"
+      ],
+      "violated_criteria": [
+        "E2"
+      ],
+      "unknown_criteria": [],
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ],
+      "reason": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "rationale": "Review of the right question is useful background but is not a primary randomized study (E2).",
+      "confidence": 0.8,
+      "needs_human": false,
+      "duplicate_note": "",
+      "related_report": null,
+      "conflict_note": null,
+      "version_status": "published",
+      "score": 41,
+      "score_breakdown": {
+        "tier": 10,
+        "criteria": 8,
+        "evidence": 8,
+        "design": 4,
+        "recency": 6,
+        "completeness": 5
+      },
+      "evidence_strength": "method",
+      "design_fit": "weaker",
+      "within_time_range": true,
+      "missing_fields": [],
+      "provenance": [
+        {
+          "file": "/home/zhengheng/bohrium/challenge-2dd1f64c/outputs/examples/example_case.json",
+          "path": "candidates[4]"
+        }
+      ],
+      "rank": 3,
+      "tie_group": "T3",
+      "decision": "keep"
+    }
+  ],
+  "evidence": [
+    {
+      "cluster_id": "C001",
+      "paper_id": "SYN-001-EXPORT2",
+      "label": "core",
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "We randomized 420 adults with condition Z to intervention X or usual care.",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "outcome Y improved by 18% (95% CI 9-27; p=0.001)",
+          "record_id": "SYN-001-EXPORT2",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "label": "partial",
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "label": "background",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C003",
+      "paper_id": "SYN-003",
+      "label": "background",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "a systematic review and meta-analysis",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "We systematically reviewed randomized trials of intervention X in adults with condition Z",
+          "record_id": "SYN-003",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C004",
+      "paper_id": "SYN-004",
+      "label": "pending",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+          "record_id": "SYN-004",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C005",
+      "paper_id": "SYN-005",
+      "label": "partial",
+      "evidence": [
+        {
+          "field": "abstract",
+          "quote": "Adults with condition Z received intervention X; outcome W changed, but outcome Y was not measured.",
+          "record_id": "SYN-005",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "C002",
+      "paper_id": "SYN-002",
+      "label": "exclude",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Intervention X for outcome Y in a mouse model of condition Z",
+          "record_id": "SYN-002",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        },
+        {
+          "field": "abstract",
+          "quote": "Mice with condition Z received intervention X.",
+          "record_id": "SYN-002",
+          "verified": true,
+          "match": "exact",
+          "locator": null
+        }
+      ]
+    }
+  ]
+}
