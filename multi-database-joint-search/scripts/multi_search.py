@@ -583,6 +583,101 @@ def load_case_data(case_path):
         return {}
 
 
+def minimal_union(worklist):
+    works = []
+    cluster_by_record = {}
+    for index, cluster in enumerate(worklist.get("clusters") or [], 1):
+        work_id = "W%03d" % index
+        for record_id in cluster.get("record_ids") or []:
+            cluster_by_record[record_id] = work_id
+        works.append({
+            "work_id": work_id,
+            "canonical_record_id": cluster.get("canonical_record_id"),
+            "record_ids": cluster.get("record_ids") or [],
+            "sources": cluster.get("sources") or [],
+            "title": cluster.get("title") or "",
+            "abstract": cluster.get("abstract") or "",
+            "authors": cluster.get("authors") or [],
+            "doi": cluster.get("doi") or "",
+            "pmids": cluster.get("pmids") or [],
+            "trial_ids": cluster.get("trial_ids") or [],
+            "field_provenance": {},
+            "references": [],
+            "reference_count": 0,
+        })
+    source_records = []
+    for record in worklist.get("records") or []:
+        item = dict(record)
+        item["work_id"] = cluster_by_record.get(record.get("record_id"))
+        item["source_system"] = record.get("source_system") or record.get("source") or "Unknown"
+        source_records.append(item)
+    return {
+        "works": works,
+        "source_records": source_records,
+        "queries": [{"source": "fallback", "status": "assemble_failed",
+                     "records_read": len(source_records)}],
+        "coverage": {},
+        "reference_graph": {"nodes": [], "edges": [], "edge_count": 0,
+                            "internal_edges": 0, "external_references": 0},
+        "iterations": [],
+        "gaps": [{"type": "assemble_failed",
+                  "detail": "fallback union built without screening"}],
+    }
+
+
+def fallback_union_result(worklist, case_data, exc):
+    try:
+        union = build_union(worklist, None)
+    except Exception:
+        union = minimal_union(worklist)
+    result = {
+        "case_id": worklist.get("case_id"),
+        "status": "partial",
+        "error": str(exc),
+        "research_question": worklist.get("research_question") or "",
+        "scope": {
+            "criteria": worklist.get("criteria") or [],
+            "time_range": worklist.get("time_range") or None,
+            "source_snapshot": worklist.get("source_files") or [],
+        },
+        "summary": {
+            "records_input": len(union.get("source_records") or []),
+            "works": len(union.get("works") or []),
+            "clusters": len(worklist.get("clusters") or []),
+            "coverage_complete": bool(union.get("works")),
+        },
+        "works": union.get("works") or [],
+        "source_records": union.get("source_records") or [],
+        "queries": union.get("queries") or [],
+        "query_trace": worklist.get("query_trace") or {},
+        "coverage": union.get("coverage") or {},
+        "reference_graph": union.get("reference_graph") or {},
+        "iterations": union.get("iterations") or [],
+        "gaps": (union.get("gaps") or []) + [
+            {"type": "assemble_failed", "detail": str(exc)}],
+        "conflicts": [],
+        "change_records": [{"type": "assemble_failed", "message": str(exc)}],
+        "uncertainties": ["assemble/build failed: %s" % exc],
+        "warnings": ["assemble/build failed: %s" % exc],
+        "auto_filled": [],
+        "taxonomy": {"version": screen.TAXONOMY.get("version")
+                     if isinstance(getattr(screen, "TAXONOMY", None), dict) else None,
+                     "labels": (screen.TAXONOMY or {}).get("labels")
+                     if isinstance(getattr(screen, "TAXONOMY", None), dict) else {}},
+        "method": {"name": "multi-source-union", "version": VERSION,
+                   "pipeline": ["prepare", "fallback"]},
+        "generated_at": screen.utcnow(),
+    }
+    contract = worklist.get("output_contract") or {}
+    if contract:
+        try:
+            from contract_adapter import apply_contract as _apply_contract
+            _apply_contract(result, contract)
+        except Exception:
+            result["output_contract"] = contract
+    return result
+
+
 def command_run(args):
     workdir = Path(args.workdir)
     workdir.mkdir(parents=True, exist_ok=True)
@@ -634,18 +729,22 @@ def command_run(args):
         "auto_filled": auto_ids,
         "judgments": used,
     })
-    screen_result = screen.assemble(
-        worklist, used, getattr(args, "k", None), auto_missing=False,
-        taxonomy=taxonomy, weights=weights)
-    if auto_ids:
-        screen_result["auto_filled"] = auto_ids
-        screen_result["summary"]["auto_filled"] = len(auto_ids)
-        screen_result.setdefault("warnings", []).append(
-            "auto-filled provisional judgments: %s" % ", ".join(auto_ids))
-        if screen_result.get("status") == "ok":
-            screen_result["status"] = "partial"
-    result = build_result(worklist, screen_result, case_data,
-                          args.case, args.input_dir)
+    try:
+        screen_result = screen.assemble(
+            worklist, used, getattr(args, "k", None), auto_missing=False,
+            taxonomy=taxonomy, weights=weights)
+        if auto_ids:
+            screen_result["auto_filled"] = auto_ids
+            screen_result["summary"]["auto_filled"] = len(auto_ids)
+            screen_result.setdefault("warnings", []).append(
+                "auto-filled provisional judgments: %s" % ", ".join(auto_ids))
+            if screen_result.get("status") == "ok":
+                screen_result["status"] = "partial"
+        result = build_result(worklist, screen_result, case_data,
+                              args.case, args.input_dir)
+    except Exception as exc:  # noqa: BLE001 - never crash without an artifact
+        result = fallback_union_result(worklist, case_data, exc)
+        auto_ids = []
     result["run"] = {
         "judgments_source": str(judgments_path) if judgments_path else None,
         "auto_filled": auto_ids,

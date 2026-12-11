@@ -616,6 +616,16 @@ def discover_lists(obj, path="", out=None, skip_ids=None):
         out = []
     if skip_ids is None:
         skip_ids = set()
+    if isinstance(obj, str):
+        stripped = obj.strip()
+        if stripped.startswith("{") or stripped.startswith("["):
+            try:
+                parsed = json.loads(stripped)
+            except Exception:
+                return out
+            if parsed is not obj:
+                return discover_lists(parsed, path, out, skip_ids)
+        return out
     if isinstance(obj, dict):
         record_values = [(key, value) for key, value in obj.items()
                          if isinstance(value, dict) and looks_like_candidate(value)]
@@ -1762,8 +1772,12 @@ def prepare(case_path, input_dir=None, extra_paths=None, pdf_mode="auto",
         except Exception as exc:  # noqa: BLE001
             warnings.append("could not read case file: %s" % exc)
             case = {}
-    raw_records, source_files, discovery_warnings = discover_records(
-        case, case_path, input_dir)
+    try:
+        raw_records, source_files, discovery_warnings = discover_records(
+            case, case_path, input_dir)
+    except Exception as exc:  # noqa: BLE001 - discovery must not crash the run
+        raw_records, source_files = [], []
+        discovery_warnings = ["discovery failed: %s" % exc]
     warnings.extend(discovery_warnings)
     pdf_info = None
     if MODULES_AVAILABLE and pdf_mode in ("on", "auto") and input_dir and \
@@ -3617,6 +3631,153 @@ def command_check(args):
     return 0 if not problems else 1
 
 
+def fallback_screen_result(worklist, exc):
+    """Build an honest partial screening result when assemble fails."""
+    clusters = worklist.get("clusters") or []
+    candidates = []
+    review_queue = []
+    duplicate_clusters = []
+    for cluster in clusters:
+        title = cluster.get("title") or ""
+        evidence = ([{"field": "title", "quote": title,
+                      "record_id": cluster.get("canonical_record_id"),
+                      "verified": True, "match": "auto_title"}]
+                    if title else [])
+        review_queue.append({
+            "cluster_id": cluster["cluster_id"],
+            "paper_id": cluster.get("canonical_record_id"),
+            "id": cluster.get("canonical_record_id"),
+            "record_ids": cluster.get("record_ids") or [],
+            "title": title,
+            "year": cluster.get("year"),
+            "venue": cluster.get("venue"),
+            "doi": cluster.get("doi"),
+            "sources": cluster.get("sources") or [],
+            "relevance_label": "pending",
+            "label": "pending",
+            "label_zh": "待定",
+            "decision": "review",
+            "relevance_class": "unclear",
+            "evidence_role": "none",
+            "matched_criteria": [],
+            "violated_criteria": [],
+            "unknown_criteria": [criterion["id"] for criterion in
+                                 (worklist.get("criteria") or [])
+                                 if criterion.get("essential")],
+            "criterion_status": {},
+            "criterion_evidence": [],
+            "unsupported_criteria": [],
+            "evidence": evidence,
+            "reason": "assemble failed; record held for review",
+            "rationale": "assemble failed; record held for review",
+            "confidence": 0.0,
+            "needs_human": True,
+            "provisional": True,
+            "auto_generated": False,
+            "review_reasons": ["assemble_failed"],
+            "provenance": [record.get("locator")
+                           for record in cluster.get("records") or []],
+        })
+        if len(cluster.get("record_ids") or []) > 1:
+            duplicate_clusters.append({
+                "cluster_id": cluster["cluster_id"],
+                "canonical_record_id": cluster.get("canonical_record_id"),
+                "record_ids": cluster.get("record_ids") or [],
+                "title": cluster.get("title"),
+                "reasons": cluster.get("dedup_reasons") or [],
+                "version_status": cluster.get("version_status"),
+                "doi_list": cluster.get("doi_list") or [],
+                "pmids": cluster.get("pmids") or [],
+                "trial_ids": cluster.get("trial_ids") or [],
+            })
+        for record in cluster.get("records") or []:
+            candidates.append({
+                "record_id": record.get("record_id"),
+                "title": record.get("title"),
+                "year": record.get("year"),
+                "venue": record.get("venue"),
+                "doi": record.get("doi"),
+                "source": record.get("source"),
+                "source_label": record.get("source_label"),
+                "publication_type": record.get("publication_type"),
+                "has_full_text": bool(record.get("full_text")),
+                "locator": record.get("locator"),
+                "cluster_id": cluster["cluster_id"],
+                "is_canonical": record.get("record_id") ==
+                cluster.get("canonical_record_id"),
+                "relevance_label": "pending",
+                "label": "pending",
+                "decision": "review",
+                "relevance_class": "unclear",
+                "evidence_role": "none",
+                "duplicate_of": None if record.get("record_id") ==
+                cluster.get("canonical_record_id") else
+                cluster.get("canonical_record_id"),
+                "version_status": ("preprint" if record.get("is_preprint") else
+                                   "published" if record.get("is_published")
+                                   else "unknown"),
+                "missing_fields": record.get("missing_fields") or [],
+            })
+    result = {
+        "case_id": worklist.get("case_id"),
+        "status": "partial",
+        "error": str(exc),
+        "research_question": worklist.get("research_question") or "",
+        "scope": {
+            "criteria": worklist.get("criteria") or [],
+            "time_range": worklist.get("time_range") or None,
+            "source_snapshot": worklist.get("source_files") or [],
+        },
+        "summary": {
+            "records_input": len(candidates),
+            "clusters": len(clusters),
+            "pending": len(clusters),
+            "ranked": 0,
+            "k": worklist.get("k") or 10,
+            "top_k_returned": 0,
+            "top_k_expanded": 0,
+            "coverage_complete": bool(candidates),
+        },
+        "k": worklist.get("k") or 10,
+        "ranked_results": [],
+        "top_k": [],
+        "top_k_results": [],
+        "top_k_expanded": [],
+        "review_queue": review_queue,
+        "excluded": [],
+        "candidates": candidates,
+        "duplicate_clusters": duplicate_clusters,
+        "recall_audit": build_recall_audit(worklist, []),
+        "query_trace": worklist.get("query_trace") or {},
+        "evidence_log": [{"cluster_id": item["cluster_id"],
+                          "paper_id": item["paper_id"],
+                          "label": "pending",
+                          "evidence": item["evidence"]}
+                         for item in review_queue if item.get("evidence")],
+        "conflicts": [],
+        "change_records": [{"type": "assemble_failed",
+                            "message": str(exc)}],
+        "uncertainties": ["assemble failed: %s" % exc],
+        "warnings": ["assemble failed: %s" % exc],
+        "auto_filled": [],
+        "taxonomy": {"version": TAXONOMY.get("version") if isinstance(TAXONOMY, dict) else None,
+                     "labels": TAXONOMY.get("labels") if isinstance(TAXONOMY, dict) else {}},
+        "method": {"name": "evidence-grounded-screening",
+                   "version": VERSION,
+                   "pipeline": ["prepare", "fallback"],
+                   "generated_by": "weekly-skill/scripts/screen.py"},
+        "generated_at": utcnow(),
+    }
+    contract = worklist.get("output_contract") or {}
+    if contract:
+        try:
+            from contract_adapter import apply_contract as _apply_contract
+            _apply_contract(result, contract)
+        except Exception:
+            result["output_contract"] = contract
+    return result
+
+
 def command_run(args):
     workdir = Path(args.workdir)
     workdir.mkdir(parents=True, exist_ok=True)
@@ -3666,9 +3827,13 @@ def command_run(args):
         "judgments": used,
     })
     weights = load_weights(getattr(args, "profile", None)) if MODULES_AVAILABLE else {}
-    result = assemble(worklist, used, getattr(args, "k", None),
-                      auto_missing=False, taxonomy=TAXONOMY, weights=weights)
-    if auto_ids:
+    try:
+        result = assemble(worklist, used, getattr(args, "k", None),
+                          auto_missing=False, taxonomy=TAXONOMY, weights=weights)
+    except Exception as exc:  # noqa: BLE001 - never crash without an artifact
+        result = fallback_screen_result(worklist, exc)
+        auto_ids = []
+    if auto_ids and result.get("status") != "partial":
         result["auto_filled"] = auto_ids
         result["summary"]["auto_filled"] = len(auto_ids)
         result.setdefault("warnings", []).append(
