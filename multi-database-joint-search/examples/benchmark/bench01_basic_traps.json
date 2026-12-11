@@ -1,0 +1,280 @@
+{
+  "synthetic_example": true,
+  "notice": "SYNTHETIC benchmark. Fictitious papers/authors/journals/DOIs; not official cases or evidence.",
+  "case_id": "MULTI-BENCH01-basic",
+  "research_question": "In adults with condition Z, does intervention X reduce outcome Y compared with usual care?",
+  "inclusion_criteria": [
+    "Adults (18 years or older) with condition Z",
+    "Randomized controlled trial of intervention X versus usual care",
+    "Reports outcome Y"
+  ],
+  "exclusion_criteria": [
+    "Pediatric or animal population",
+    "Not a primary randomized study"
+  ],
+  "time_range": "2015-2024",
+  "k": 3,
+  "output_contract": {
+    "required": [
+      "case_id",
+      "works",
+      "source_records",
+      "coverage",
+      "status"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string"
+      },
+      "works": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "work_id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "doi": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "source_records": {
+        "type": "array"
+      },
+      "coverage": {
+        "type": "object"
+      },
+      "status": {
+        "type": "string"
+      }
+    }
+  },
+  "queries": [
+    {
+      "source": "Crossref",
+      "query": "intervention X condition Z outcome Y"
+    },
+    {
+      "source": "EuropePMC",
+      "query": "AUTH:\"X\" AND condition Z"
+    }
+  ],
+  "sources": {
+    "crossref_response": {
+      "message": {
+        "items": [
+          {
+            "record_id": "B1-01",
+            "DOI": "10.9999/multi01.1",
+            "title": [
+              "A randomized trial of intervention X in adults with condition Z"
+            ],
+            "author": [
+              {
+                "given": "Synthetic",
+                "family": "Author A"
+              }
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2023,
+                  1,
+                  15
+                ]
+              ]
+            },
+            "container-title": [
+              "Journal of Synthetic Examples"
+            ],
+            "type": "journal-article",
+            "abstract": "<jats:p>We randomized 420 adults with condition Z to intervention X or usual care. At 12 weeks, outcome Y improved by 18% (95% CI 9-27).</jats:p>",
+            "reference": [
+              {
+                "key": "ref1",
+                "article-title": "Synthetic background paper",
+                "author": "Background Author",
+                "year": "2020"
+              }
+            ]
+          },
+          {
+            "record_id": "B1-02",
+            "DOI": "10.1101/2022.01.01.22200001",
+            "title": [
+              "Preprint: A randomized trial of intervention X in adults with condition Z"
+            ],
+            "author": [
+              {
+                "given": "Synthetic",
+                "family": "Author A"
+              }
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2022,
+                  1,
+                  2
+                ]
+              ]
+            },
+            "container-title": [
+              "medRxiv"
+            ],
+            "type": "posted-content",
+            "abstract": "We randomized 420 adults with condition Z to intervention X. Outcome Y improved."
+          },
+          {
+            "record_id": "B1-04",
+            "DOI": "10.9999/multi01.4",
+            "title": [
+              "Intervention X for outcome Y in adults with condition Z: a mouse model study"
+            ],
+            "author": [
+              {
+                "given": "Synthetic",
+                "family": "Author B"
+              }
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2021,
+                  5,
+                  1
+                ]
+              ]
+            },
+            "container-title": [
+              "Synthetic Animal Models"
+            ],
+            "type": "journal-article",
+            "abstract": "Mice with condition Z received intervention X. Outcome Y improved in the treatment arm."
+          }
+        ]
+      }
+    },
+    "europepmc_response": {
+      "resultList": {
+        "result": [
+          {
+            "id": "90000001",
+            "pmid": "90000001",
+            "pmcid": "PMC90000001",
+            "doi": "10.9999/multi01.1",
+            "title": "A randomized trial of intervention X in adults with condition Z",
+            "authorString": "Synthetic Author A, Synthetic Author B",
+            "journalInfo": {
+              "journal": {
+                "title": "Journal of Synthetic Examples",
+                "isoabbrev": "J Synth Ex"
+              },
+              "volume": "1",
+              "issue": "2"
+            },
+            "pubYear": "2023",
+            "abstractText": "We randomized 420 adults with condition Z to intervention X. Outcome Y improved by 18%."
+          },
+          {
+            "id": "90000005",
+            "pmid": "90000005",
+            "title": "Intervention X for outcome Y in adults with condition Z: a systematic review and meta-analysis",
+            "authorString": "Synthetic Author C",
+            "journalInfo": {
+              "journal": {
+                "title": "Synthetic Reviews"
+              }
+            },
+            "pubYear": "2020",
+            "abstractText": "We systematically reviewed randomized trials of intervention X in adults with condition Z and pooled outcome Y."
+          }
+        ]
+      }
+    }
+  },
+  "candidates": [
+    {
+      "record_id": "B1-06",
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+      "abstract": "",
+      "authors": [
+        "Synthetic Author D"
+      ],
+      "year": 2019,
+      "journal": "Synthetic Journal of Examples",
+      "doi": "10.9999/multi01.6",
+      "publication_type": "journal-article",
+      "source": "Scopus"
+    },
+    {
+      "record_id": "B1-07",
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial measuring outcome W",
+      "abstract": "Adults with condition Z received intervention X in a randomized trial; outcome W changed, but outcome Y was not measured.",
+      "authors": [
+        "Synthetic Author E"
+      ],
+      "year": 2018,
+      "journal": "Synthetic Journal of Examples",
+      "doi": "10.9999/multi01.7",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    },
+    {
+      "record_id": "B1-08",
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial in an unrelated disease area",
+      "abstract": "Adults with an unrelated disease received intervention X in a randomized trial; a different outcome improved.",
+      "authors": [
+        "Synthetic Author F"
+      ],
+      "year": 2017,
+      "journal": "Synthetic Journal of Examples",
+      "doi": "10.9999/multi01.8",
+      "publication_type": "journal-article",
+      "source": "PubMed"
+    }
+  ],
+  "gold": {
+    "record_labels": {
+      "B1-01": "core",
+      "B1-02": "core",
+      "90000001": "core",
+      "B1-04": "exclude",
+      "90000005": "background",
+      "B1-06": "pending",
+      "B1-07": "partial",
+      "B1-08": "exclude"
+    },
+    "key_records": [
+      "B1-01"
+    ],
+    "clusters": [
+      [
+        "B1-01",
+        "B1-02",
+        "90000001"
+      ],
+      [
+        "B1-04"
+      ],
+      [
+        "90000005"
+      ],
+      [
+        "B1-06"
+      ],
+      [
+        "B1-07"
+      ],
+      [
+        "B1-08"
+      ]
+    ],
+    "notes": "Crossref/EuropePMC duplicates and a preprint form one work. Mouse record is a title-keyword trap. Review is background."
+  }
+}

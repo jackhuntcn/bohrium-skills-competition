@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "description": "Layered screening labels mapped to the task's decision, relevance-class and evidence-role vocabularies. Edit this file to adapt the skill; the script falls back to the same defaults when it is missing.",
+  "labels": {
+    "core": {
+      "zh": "核心证据",
+      "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
+      "ranked": true,
+      "tier": 0
+    },
+    "direct": {
+      "zh": "直接相关",
+      "decision": "keep",
+      "relevance_class": "direct",
+      "evidence_role": "core_evidence",
+      "ranked": true,
+      "tier": 1
+    },
+    "partial": {
+      "zh": "间接相关",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "method_reference",
+      "ranked": true,
+      "tier": 2
+    },
+    "background": {
+      "zh": "背景资料",
+      "decision": "keep",
+      "relevance_class": "indirect",
+      "evidence_role": "background",
+      "ranked": true,
+      "tier": 3
+    },
+    "pending": {
+      "zh": "待定",
+      "decision": "review",
+      "relevance_class": "unclear",
+      "evidence_role": "none",
+      "ranked": false,
+      "tier": 4
+    },
+    "exclude": {
+      "zh": "排除",
+      "decision": "exclude",
+      "relevance_class": "irrelevant",
+      "evidence_role": "none",
+      "ranked": false,
+      "tier": 5
+    }
+  },
+  "aliases": {
+    "core": [
+      "core",
+      "关键",
+      "核心",
+      "核心证据",
+      "key",
+      "primary evidence"
+    ],
+    "direct": [
+      "direct",
+      "直接相关",
+      "relevant",
+      "include",
+      "retain",
+      "keep",
+      "保留"
+    ],
+    "partial": [
+      "partial",
+      "间接相关",
+      "indirect",
+      "部分相关",
+      "method reference",
+      "方法参考",
+      "adjacent"
+    ],
+    "background": [
+      "background",
+      "背景",
+      "背景资料",
+      "context",
+      "review background"
+    ],
+    "pending": [
+      "pending",
+      "review",
+      "待定",
+      "待复核",
+      "maybe",
+      "uncertain",
+      "needs_review",
+      "unclear"
+    ],
+    "exclude": [
+      "exclude",
+      "excluded",
+      "排除",
+      "irrelevant",
+      "不相关",
+      "reject",
+      "off-topic"
+    ]
+  },
+  "review_rules": {
+    "pending_labels": [
+      "pending"
+    ],
+    "always_review_if_confidence_below": 0.5,
+    "downgrade_ranked_on_violated_essential": true,
+    "downgrade_ranked_on_unknown_essential": false,
+    "downgrade_exclude_on_matched_essential": true,
+    "require_text_for_core": true,
+    "require_per_criterion_evidence": true
+  }
+}

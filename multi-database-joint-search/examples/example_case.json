@@ -1,0 +1,111 @@
+{
+  "synthetic_example": true,
+  "notice": "SYNTHETIC interface example. All papers, authors, journals, DOIs and results are fictitious. It is not an official organizer case.",
+  "case_id": "EXAMPLE-multi-db-001",
+  "research_question": "In adults with condition Z, does intervention X reduce outcome Y compared with usual care?",
+  "inclusion_criteria": [
+    "Adults (18 years or older) with condition Z",
+    "Randomized controlled trial of intervention X versus usual care",
+    "Reports outcome Y"
+  ],
+  "exclusion_criteria": [
+    "Pediatric or animal population",
+    "Not a primary randomized study"
+  ],
+  "time_range": "2015-2024",
+  "k": 3,
+  "queries": [
+    {"source": "Crossref", "query": "intervention X condition Z outcome Y"},
+    {"source": "EuropePMC", "query": "AUTH:\"X\" AND condition Z"},
+    {"source": "Local import", "query": "collection:condition-z exported notes"}
+  ],
+  "sources": {
+    "crossref_response": {
+      "message": {
+        "items": [
+          {
+            "record_id": "EX-01",
+            "DOI": "10.9999/example.1",
+            "title": ["A randomized trial of intervention X in adults with condition Z"],
+            "author": [
+              {"given": "Synthetic", "family": "Author A"},
+              {"given": "Synthetic", "family": "Author B"}
+            ],
+            "published": {"date-parts": [[2023, 1, 15]]},
+            "container-title": ["Journal of Synthetic Examples"],
+            "type": "journal-article",
+            "abstract": "<jats:p>We randomized 420 adults with condition Z to intervention X or usual care. At 12 weeks, outcome Y improved by 18% (95% CI 9-27).</jats:p>",
+            "reference": [
+              {"key": "ref1", "article-title": "Synthetic background paper", "author": "Background Author", "year": "2020"}
+            ]
+          },
+          {
+            "record_id": "EX-04",
+            "DOI": "10.9999/example.4",
+            "title": ["Intervention X for outcome Y in adults with condition Z: a mouse model study"],
+            "author": [{"given": "Synthetic", "family": "Author C"}],
+            "published": {"date-parts": [[2021, 5, 1]]},
+            "container-title": ["Synthetic Animal Models"],
+            "type": "journal-article",
+            "abstract": "Mice with condition Z received intervention X. Outcome Y improved in the treatment arm."
+          }
+        ]
+      }
+    },
+    "europepmc_response": {
+      "resultList": {
+        "result": [
+          {
+            "id": "90000099",
+            "pmid": "90000099",
+            "pmcid": "PMC90000099",
+            "doi": "10.9999/example.1",
+            "title": "A randomized trial of intervention X in adults with condition Z",
+            "authorString": "Synthetic Author A, Synthetic Author B",
+            "journalInfo": {
+              "journal": {"title": "Journal of Synthetic Examples", "isoabbrev": "J Synth Ex"},
+              "volume": "1",
+              "issue": "2"
+            },
+            "pubYear": "2023",
+            "abstractText": "We randomized 420 adults with condition Z to intervention X. Outcome Y improved by 18%."
+          },
+          {
+            "id": "90000105",
+            "pmid": "90000105",
+            "title": "Intervention X for outcome Y in adults with condition Z: a systematic review and meta-analysis",
+            "authorString": "Synthetic Author D",
+            "journalInfo": {"journal": {"title": "Synthetic Reviews"}},
+            "pubYear": "2020",
+            "abstractText": "We systematically reviewed randomized trials of intervention X in adults with condition Z and pooled outcome Y."
+          }
+        ]
+      }
+    }
+  },
+  "candidates": [
+    {
+      "record_id": "EX-06",
+      "title": "Intervention X for outcome Y in adults with condition Z: a randomized trial",
+      "abstract": "",
+      "authors": ["Synthetic Author E"],
+      "year": 2019,
+      "journal": "Synthetic Journal of Examples",
+      "doi": "10.9999/example.6",
+      "publication_type": "journal-article",
+      "source": "Local import",
+      "collections": ["condition-z"],
+      "tags": ["synthetic"]
+    }
+  ],
+  "output_contract": {
+    "required": ["case_id", "works", "source_records", "coverage", "status"],
+    "properties": {
+      "case_id": {"type": "string"},
+      "works": {"type": "array"},
+      "source_records": {"type": "array"},
+      "coverage": {"type": "object"},
+      "status": {"type": "string"}
+    }
+  }
+}

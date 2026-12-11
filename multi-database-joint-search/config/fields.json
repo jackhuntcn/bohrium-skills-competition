@@ -1,0 +1,93 @@
+{
+  "version": "1.0.0",
+  "description": "Canonical bibliographic fields, source priorities and known source schemas. screen.py still normalizes common aliases; this file is the human/agent reference and the merge policy used by multi_search.py defaults.",
+  "canonical_fields": [
+    "title",
+    "abstract",
+    "full_text",
+    "authors",
+    "first_author",
+    "year",
+    "published_date",
+    "venue",
+    "journal_abbr",
+    "volume",
+    "issue",
+    "pages",
+    "publisher",
+    "doi",
+    "pmid",
+    "pmcid",
+    "trial_ids",
+    "publication_type",
+    "language",
+    "keywords",
+    "references"
+  ],
+  "field_priority": {
+    "title": ["Publisher", "Crossref", "EuropePMC", "PubMed", "LocalImport", "Unknown"],
+    "abstract": ["Publisher", "EuropePMC", "Crossref", "PubMed", "LocalImport", "Unknown"],
+    "doi": ["Crossref", "Publisher", "EuropePMC", "PubMed", "LocalImport", "Unknown"],
+    "pmid": ["EuropePMC", "PubMed", "Crossref", "Publisher", "LocalImport", "Unknown"],
+    "pmcid": ["EuropePMC", "PubMed", "Crossref", "Publisher", "LocalImport", "Unknown"],
+    "authors": ["Publisher", "Crossref", "EuropePMC", "PubMed", "LocalImport", "Unknown"],
+    "year": ["Crossref", "EuropePMC", "Publisher", "PubMed", "LocalImport", "Unknown"],
+    "published_date": ["Crossref", "EuropePMC", "Publisher", "PubMed", "LocalImport", "Unknown"],
+    "venue": ["Publisher", "Crossref", "EuropePMC", "PubMed", "LocalImport", "Unknown"],
+    "volume": ["Crossref", "Publisher", "EuropePMC", "PubMed", "LocalImport", "Unknown"],
+    "issue": ["Crossref", "Publisher", "EuropePMC", "PubMed", "LocalImport", "Unknown"],
+    "pages": ["Crossref", "Publisher", "EuropePMC", "PubMed", "LocalImport", "Unknown"],
+    "publisher": ["Publisher", "Crossref", "EuropePMC", "PubMed", "LocalImport", "Unknown"],
+    "publication_type": ["Publisher", "Crossref", "EuropePMC", "PubMed", "LocalImport", "Unknown"],
+    "language": ["Publisher", "Crossref", "EuropePMC", "PubMed", "LocalImport", "Unknown"]
+  },
+  "source_schemas": {
+    "Crossref": {
+      "list_paths": ["message.items", "items", "works"],
+      "doi": "DOI",
+      "title": "title[] + subtitle[]",
+      "authors": "author[] {given, family, name}",
+      "year": "published / published-print / published-online / issued date-parts",
+      "venue": "container-title[]",
+      "abstract": "abstract (often JATS XML; may be absent)"
+    },
+    "EuropePMC": {
+      "list_paths": ["resultList.result", "results", "hits"],
+      "doi": "doi",
+      "pmid": "pmid",
+      "pmcid": "pmcid",
+      "title": "title",
+      "authors": "authorString (comma-separated Lastname Initials) or authorList",
+      "year": "pubYear / firstPublicationDate",
+      "venue": "journalInfo.journal.title / journalInfo.journal.isoabbrev",
+      "abstract": "abstractText"
+    },
+    "PubMed": {
+      "list_paths": ["articles", "records", "pubmed"],
+      "doi": "doi / articleId (doi)",
+      "pmid": "pmid / id",
+      "title": "title / articleTitle",
+      "authors": "authors / authorList",
+      "year": "pubYear / year / date",
+      "venue": "journal / source"
+    },
+    "Publisher": {
+      "list_paths": ["pages", "html", "pdf metadata"],
+      "doi": "citation_doi / DOI in page or PDF",
+      "title": "citation_title / h1 / PDF title",
+      "authors": "citation_author / byline",
+      "year": "citation_date / citation_publication_date",
+      "venue": "citation_journal_title / container"
+    },
+    "LocalImport": {
+      "list_paths": ["collections", "items", "records"],
+      "notes": "preserve key, collections, tags, dateAdded, libraryCatalog/user fields as source provenance; do not overwrite canonical bibliographic fields with local-only values unless no source exists"
+    }
+  },
+  "missing_vs_unknown": {
+    "missing": "the source record has no value for the field",
+    "unknown": "the field cannot be determined from the supplied material",
+    "not_applicable": "the field does not apply to this record type",
+    "rule": "never convert missing/unknown to an inferred value; coverage reports them explicitly"
+  }
+}

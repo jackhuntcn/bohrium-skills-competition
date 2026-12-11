@@ -1,0 +1,111 @@
+{
+  "version": "1.0.0",
+  "description": "Transparent ranking weights. The tier dominates; evidence and design refine within a tier. Edit and re-run evaluate.py to see the effect.",
+  "k_default": 10,
+  "top_k_expand_boundary_ties": true,
+  "tier_points": {
+    "core": 45,
+    "direct": 38,
+    "partial": 24,
+    "background": 10,
+    "pending": 0,
+    "exclude": 0
+  },
+  "criteria_per_essential_match": 4,
+  "criteria_cap": 20,
+  "evidence_points": {
+    "effect": 12,
+    "method": 8,
+    "population": 6,
+    "title_only": 2,
+    "none": 0
+  },
+  "design_points": {
+    "match": 12,
+    "acceptable": 8,
+    "weaker": 4,
+    "unclear": 2,
+    "mismatch": 0
+  },
+  "recency_points": {
+    "inside": 6,
+    "unknown": 2,
+    "outside": 0,
+    "no_range": 6
+  },
+  "completeness_fields": [
+    "doi",
+    "year",
+    "venue",
+    "abstract",
+    "first_author"
+  ],
+  "completeness_cap": 5,
+  "tie_breakers": [
+    "score",
+    "tier",
+    "essential_criteria",
+    "evidence",
+    "design",
+    "year",
+    "published_over_preprint",
+    "completeness",
+    "stable_id"
+  ],
+  "profiles": {
+    "balanced": {},
+    "evidence_first": {
+      "tier_points": {
+        "core": 40,
+        "direct": 34,
+        "partial": 22,
+        "background": 8,
+        "pending": 0,
+        "exclude": 0
+      },
+      "criteria_per_essential_match": 5,
+      "criteria_cap": 20,
+      "evidence_points": {
+        "effect": 18,
+        "method": 10,
+        "population": 6,
+        "title_only": 1,
+        "none": 0
+      }
+    },
+    "conservative_review": {
+      "tier_points": {
+        "core": 42,
+        "direct": 36,
+        "partial": 20,
+        "background": 8,
+        "pending": 0,
+        "exclude": 0
+      },
+      "criteria_per_essential_match": 5,
+      "criteria_cap": 20,
+      "evidence_points": {
+        "effect": 12,
+        "method": 9,
+        "population": 6,
+        "title_only": 1,
+        "none": 0
+      }
+    }
+  },
+  "key_paper_bonus": 4,
+  "vector_weights": {
+    "population_match": 3,
+    "population_match_penalty": 1,
+    "object_match": 2,
+    "object_match_penalty": 1,
+    "intervention_match": 3,
+    "intervention_match_penalty": 1,
+    "primary_outcome_match": 4,
+    "primary_outcome_match_penalty": 1,
+    "evidence_directness_direct": 1,
+    "evidence_directness_indirect": 1,
+    "conflict_free": 0,
+    "conflict_free_penalty": 1
+  }
+}
